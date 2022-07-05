@@ -1,0 +1,90 @@
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 02_08_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.exe.config
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 02_08_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.exe
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 02_08_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.pdb
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 02_08_2013\Digestor Suplente y Colon\bin\Release\NationalInstruments.Common.dll
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 02_08_2013\Digestor Suplente y Colon\bin\Release\NationalInstruments.DAQmx.dll
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 02_08_2013\Digestor Suplente y Colon\bin\Release\ZedGraph.dll
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 02_08_2013\Digestor Suplente y Colon\obj\Release\ResolveAssemblyReference.cache
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 02_08_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmDigestoryColon.resources
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 02_08_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmSeleccion.resources
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 02_08_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmTestColon.resources
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 02_08_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmTestDigestorSuplente.resources
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 02_08_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.csproj.GenerateResource.Cache
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 02_08_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.exe
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 02_08_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.pdb
+C:\Documents and Settings\jlge\Escritorio\Copia de Digestor Suplente y Colon 04_12_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.exe.config
+C:\Documents and Settings\jlge\Escritorio\Copia de Digestor Suplente y Colon 04_12_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.exe
+C:\Documents and Settings\jlge\Escritorio\Copia de Digestor Suplente y Colon 04_12_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.pdb
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 04_12_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.exe.config
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 04_12_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.exe
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 04_12_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.pdb
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 04_12_2013\Digestor Suplente y Colon\obj\Release\ResolveAssemblyReference.cache
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 04_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmDigestoryColon.resources
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 04_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmSeleccion.resources
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 04_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmTestColon.resources
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 04_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmTestDigestorSuplente.resources
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 04_12_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.csproj.GenerateResource.Cache
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 04_12_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.exe
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 04_12_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.pdb
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 04_12_2013\Digestor Suplente y Colon\bin\Release\NationalInstruments.Common.dll
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 04_12_2013\Digestor Suplente y Colon\bin\Release\NationalInstruments.DAQmx.dll
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 04_12_2013\Digestor Suplente y Colon\bin\Release\ZedGraph.dll
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 09_12_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.exe.config
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 09_12_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.exe
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 09_12_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.pdb
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 09_12_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.exe
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 09_12_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.pdb
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 09_12_2013\Digestor Suplente y Colon\bin\Release\NationalInstruments.Common.dll
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 09_12_2013\Digestor Suplente y Colon\bin\Release\NationalInstruments.DAQmx.dll
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 09_12_2013\Digestor Suplente y Colon\bin\Release\ZedGraph.dll
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 09_12_2013\Digestor Suplente y Colon\obj\Release\ResolveAssemblyReference.cache
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 09_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmDigestoryColon.resources
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 09_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmSeleccion.resources
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 09_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmTestColon.resources
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 09_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmTestDigestorSuplente.resources
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 09_12_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.csproj.GenerateResource.Cache
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 11_12_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.exe.config
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 11_12_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.exe
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 11_12_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.pdb
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 11_12_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.exe
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 11_12_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.pdb
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 11_12_2013\Digestor Suplente y Colon\bin\Release\NationalInstruments.Common.dll
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 11_12_2013\Digestor Suplente y Colon\bin\Release\NationalInstruments.DAQmx.dll
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 11_12_2013\Digestor Suplente y Colon\bin\Release\ZedGraph.dll
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 11_12_2013\Digestor Suplente y Colon\obj\Release\ResolveAssemblyReference.cache
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 11_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmDigestoryColon.resources
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 11_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmSeleccion.resources
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 11_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmTestColon.resources
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 11_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmTestDigestorSuplente.resources
+C:\Documents and Settings\jlge\Escritorio\Digestor Suplente y Colon 11_12_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.csproj.GenerateResource.Cache
+N:\Automatica\Ejecucion\Colon Artificial (10-P00617)\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.exe.config
+N:\Automatica\Ejecucion\Colon Artificial (10-P00617)\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.exe
+N:\Automatica\Ejecucion\Colon Artificial (10-P00617)\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.pdb
+C:\Documents and Settings\jagf\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.exe.config
+C:\Documents and Settings\jagf\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.exe
+C:\Documents and Settings\jagf\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.pdb
+C:\Documents and Settings\jagf\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.exe
+C:\Documents and Settings\jagf\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.pdb
+C:\Documents and Settings\jagf\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\bin\Release\NationalInstruments.Common.dll
+C:\Documents and Settings\jagf\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\bin\Release\NationalInstruments.DAQmx.dll
+C:\Documents and Settings\jagf\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\bin\Release\ZedGraph.dll
+C:\Documents and Settings\jagf\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\obj\Release\ResolveAssemblyReference.cache
+C:\Documents and Settings\jagf\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmDigestoryColon.resources
+C:\Documents and Settings\jagf\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmSeleccion.resources
+C:\Documents and Settings\jagf\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmTestColon.resources
+C:\Documents and Settings\jagf\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmTestDigestorSuplente.resources
+C:\Documents and Settings\jagf\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.csproj.GenerateResource.Cache
+C:\Documents and Settings\dt2\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.exe.config
+C:\Documents and Settings\dt2\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.exe
+C:\Documents and Settings\dt2\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.pdb
+C:\Documents and Settings\dt2\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.exe
+C:\Documents and Settings\dt2\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\bin\Release\Digestor Suplente y Colon.pdb
+C:\Documents and Settings\dt2\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\bin\Release\NationalInstruments.Common.dll
+C:\Documents and Settings\dt2\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\bin\Release\NationalInstruments.DAQmx.dll
+C:\Documents and Settings\dt2\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\bin\Release\ZedGraph.dll
+C:\Documents and Settings\dt2\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\obj\Release\ResolveAssemblyReference.cache
+C:\Documents and Settings\dt2\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmDigestoryColon.resources
+C:\Documents and Settings\dt2\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmSeleccion.resources
+C:\Documents and Settings\dt2\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmTestColon.resources
+C:\Documents and Settings\dt2\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\obj\Release\Digestor_Suplente_y_Colon.frmTestDigestorSuplente.resources
+C:\Documents and Settings\dt2\Escritorio\Digestor Suplente y Colon 17_12_2013\Digestor Suplente y Colon\obj\Release\Digestor Suplente y Colon.csproj.GenerateResource.Cache

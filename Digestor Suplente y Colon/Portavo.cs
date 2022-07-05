@@ -1,0 +1,142 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Runtime.InteropServices;
+
+namespace Digestor_Suplente_y_Colon
+{
+    public class Portavo
+    {
+        byte handledev = 0;
+        byte handledevs = 0;
+        byte statusReading = 0;
+        byte[] address = new byte[16];
+        byte[] sernoList = new byte[170];
+        byte[] reading = new byte[8];
+        public string SN;
+        public double PH;                                       //Último PH leido
+        public double TemperaturaPhmetro;                       //Última Temperaturaleida 
+
+        byte sizeout = 0;
+
+
+        [DllImport("portavo.dll", EntryPoint = "PortavoInitDll", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+        public static extern void PortavoInitDll();
+        [DllImport("portavo.dll", EntryPoint = "PortavoGetNumDevices", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+        public static extern int PortavoGetNumDevices();
+        [DllImport("portavo.dll", EntryPoint = "PortavoConnect", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+        public static unsafe extern byte PortavoConnect(string str);
+        [DllImport("portavo.dll", EntryPoint = "PortavoSetTimingParam", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+        public static extern void PortavoSetTimingParam(ushort to, byte trial);
+        [DllImport("portavo.dll", EntryPoint = "PortavoGetSernoList", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+        public static unsafe extern byte PortavoGetSernoList(byte* aux);
+        [DllImport("portavo.dll", EntryPoint = "PortavoDisconnect", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+        public static unsafe extern byte PortavoDisconnect(byte handledev);
+        [DllImport("portavo.dll", EntryPoint = "PortavoReadWrite", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+        public static unsafe extern byte PortavoReadWrite(byte handledev, byte slot, byte index, byte access, string dataIn, byte sizeIn, byte* dataOut, byte* sizeOut);
+
+        public Portavo(string SerialNumber)
+        {
+            SN = SerialNumber;
+            PortavoInitDll();
+            PortavoSetTimingParam(100, 1);
+        }
+
+
+        public int Conectar()
+        {
+             handledev = PortavoConnect(SN + "          ");
+        if (handledev < 101)
+            return 1;
+        else
+            return 0;
+        }
+
+        public unsafe void DetectSensors()
+        {
+            string texto = "";
+            fixed (byte* aux = &sernoList[0])
+            {
+                handledevs = PortavoGetSernoList(aux);
+            }
+            for (int i = 1; i <= handledevs / 17; i++)
+            {
+                texto += Encoding.UTF8.GetString(sernoList, (i - 1) * 17, 7) + "\n";
+            }
+        }
+
+        public void Desconectar()
+        {
+            PortavoDisconnect(handledev);
+        }
+
+        public unsafe double ReadSensorPH()
+        {
+
+            fixed (byte* aux = &reading[0])
+            {
+                fixed (byte* aux2 = &sizeout)
+                {
+                    byte[] lectura = new byte[4];
+                    statusReading = PortavoReadWrite(handledev, 4, 84, 0, "", 0, aux, aux2);
+                    if (statusReading == 0)
+                    {
+                        lectura[0] = reading[0];
+                        lectura[1] = reading[1];
+                        lectura[2] = reading[2];
+                        lectura[3] = reading[3];
+                        PH = BitConverter.ToSingle(lectura, 0);
+                        return PH;
+                    }
+                    else
+                    {
+                        //Conectar();
+                        //Si no se puede leer el método nos devolverá -1
+                        Console.WriteLine("No se pueder leer el Phmetro {0}", SN);
+                        PH = -1;
+                        return PH;
+                    }
+                }
+            }            
+        }
+
+        public unsafe double ReadSensorTemperature()
+        {
+
+                fixed (byte* aux = &reading[0])
+                {
+                    fixed (byte* aux2 = &sizeout)
+                    {
+                        byte[] lectura = new byte[4];
+                        if (statusReading == 0)
+                        {
+                            statusReading = PortavoReadWrite(handledev, 5, 60, 0, "", 0, aux, aux2);
+                            lectura[0] = reading[0];
+                            lectura[1] = reading[1];
+                            lectura[2] = reading[2];
+                            lectura[3] = reading[3];
+                            TemperaturaPhmetro = BitConverter.ToSingle(lectura, 0);
+                            return TemperaturaPhmetro;
+                        }
+                        else
+                        {
+                            //Si no se puede leer el método nos devolverá -1
+                            Console.WriteLine("No se pueder leer el Phmetro {0}", SN);
+                            TemperaturaPhmetro = -1;
+                            return TemperaturaPhmetro;
+                        }
+                    }
+                }
+            
+
+        }
+        
+        // Metodo vacio de Dispose (se necesita?)
+        public void Dispose()
+        {
+
+        }
+    }
+}

@@ -1,0 +1,31 @@
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\Digestor Suplente y Colon.exe.config
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\Digestor Suplente y Colon.exe
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\Digestor Suplente y Colon.pdb
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\NationalInstruments.Common.dll
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\NationalInstruments.DAQmx.dll
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\ZedGraph.dll
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\NationalInstruments.NiLmClientDLL.dll
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\NationalInstruments.MStudioCLM.dll
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\ZedGraph.xml
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\de\ZedGraph.resources.dll
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\es\ZedGraph.resources.dll
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\fr\ZedGraph.resources.dll
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\hu\ZedGraph.resources.dll
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\it\ZedGraph.resources.dll
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\ja\ZedGraph.resources.dll
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\pt\ZedGraph.resources.dll
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\ru\ZedGraph.resources.dll
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\sk\ZedGraph.resources.dll
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\sv\ZedGraph.resources.dll
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\tr\ZedGraph.resources.dll
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\zh-cn\ZedGraph.resources.dll
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\bin\x86\Debug\zh-tw\ZedGraph.resources.dll
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\obj\x86\Debug\Digestor_Suplente_y_Colon.frmDigestoryColon.resources
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\obj\x86\Debug\Digestor_Suplente_y_Colon.frmSeleccion.resources
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\obj\x86\Debug\Digestor_Suplente_y_Colon.frmTestColon.resources
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\obj\x86\Debug\Digestor_Suplente_y_Colon.frmTestDigestorSuplente.resources
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\obj\x86\Debug\Digestor Suplente y Colon.csproj.GenerateResource.cache
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\obj\x86\Debug\Digestor Suplente y Colon.csproj.CoreCompileInputs.cache
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\obj\x86\Debug\Digestor Suplente y Colon.csproj.CopyComplete
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\obj\x86\Debug\Digestor Suplente y Colon.exe
+C:\Samuel\Digestor Suplente y Colon 17_12_2013_Actualizacion\Digestor Suplente y Colon\obj\x86\Debug\Digestor Suplente y Colon.pdb

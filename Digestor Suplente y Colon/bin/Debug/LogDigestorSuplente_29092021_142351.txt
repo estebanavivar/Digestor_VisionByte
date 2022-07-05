@@ -1,0 +1,5 @@
+Id	BombaCultivo	BombaHClEstomago	BombaTrasvaseE_I	BombaPancreatinaIntestino	BombaNaOHIntestino	PHmetroEstomago	PHmetroIntestino	PHEref	PHIref	Ciclo	Hora	BombaPepsina	Fecha	
+0	0	0	1	1	1	-1	-1	2	6,5	0	29/09/2021 13:23:51	1	29/09/2021	
+0	0	0	1	1	1	-1	-1	2	6,5	0	29/09/2021 13:23:52	1	29/09/2021	
+1	0	0	1	1	1	-1	-1	2	6,5	0	29/09/2021 13:23:52	1	29/09/2021	
+2	0	0	1	1	1	-1	-1	2	6,5	0	29/09/2021 13:23:53	1	29/09/2021	

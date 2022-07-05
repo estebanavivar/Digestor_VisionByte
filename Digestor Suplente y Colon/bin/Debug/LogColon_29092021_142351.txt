@@ -1,0 +1,5 @@
+Id	BombaEntrada	Bomba0_1	Bomba1_2	BombaSalida	BombaPH0	BombaPH1	BombaPH2	SensorNivel0	SensorNivel1	SensorNivel2	Phmetro0	Phmetro1	Phmetro2	PH0ref	PH1ref	PH2ref	Ciclo	Hora	Fecha	
+0	1	0	0	0	0	0	0	0	0	0	-1	-1	-1	0	0	0	0	29/09/2021 13:23:51	29/09/2021	
+0	1	0	0	0	0	0	0	0	0	0	-1	-1	-1	0	0	0	0	29/09/2021 13:23:52	29/09/2021	
+1	1	0	0	0	0	0	0	0	0	0	-1	-1	-1	0	0	0	0	29/09/2021 13:23:52	29/09/2021	
+2	1	0	0	0	0	0	0	0	0	0	-1	-1	-1	0	0	0	0	29/09/2021 13:23:53	29/09/2021	
