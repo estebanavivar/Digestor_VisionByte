@@ -1,1 +1,0 @@
-Id	BombaEntrada	Bomba0_1	Bomba1_2	BombaSalida	BombaPH0	BombaPH1	BombaPH2	SensorNivel0	SensorNivel1	SensorNivel2	Phmetro0	Phmetro1	Phmetro2	PH0ref	PH1ref	PH2ref	Ciclo	Hora	Fecha	

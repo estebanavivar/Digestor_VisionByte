@@ -1,1 +1,0 @@
-Id	BombaCultivo	BombaHClEstomago	BombaTrasvaseE_I	BombaPancreatinaIntestino	BombaNaOHIntestino	PHmetroEstomago	PHmetroIntestino	PHEref	PHIref	Ciclo	Hora	BombaPepsina	Fecha	
