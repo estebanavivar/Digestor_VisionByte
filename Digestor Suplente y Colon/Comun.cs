@@ -799,19 +799,15 @@ namespace Digestor_Suplente_y_Colon
 
     }
 
-    class classLogger
+    class Logger
     {
-
-        static public System.IO.StreamWriter w;
-        string pathainiaoutput;
-        string NombreArchivo;
-        string[] Cabecera;
-        string FileName;
-        string path;
+        readonly string[] Cabecera;
+        readonly string FileName;
+        readonly string path;
 
         string[] Fields;
 
-        public classLogger(string path_, string FileName_,string[] Fields_)
+        public Logger(string path_, string FileName_,string[] Fields_)
         {
 
             Fields = Fields_;
@@ -875,26 +871,5 @@ namespace Digestor_Suplente_y_Colon
                 Console.WriteLine("Error");
             }
         }
-        
-        public void Close()
-        {
-            w.Close();
-        }
-
-        public void KillStreamWriter()
-        {
-            w.Dispose();
-        }
-
-
-        public void AppendCabecera(string[] Cabecera)
-        {
-
-            //w = File.AppendText(pathainiaoutput);
-
-            w.WriteLine(Cabecera[0] + "\t" + Cabecera[1] + "\t" + Cabecera[2] + "\t" + Cabecera[3] + "\t" + Cabecera[4] + "\t" + Cabecera[5] + "\t" + Cabecera[6] + "\t" + Cabecera[7] + "\t" + Cabecera[8] + "\t" + Cabecera[9] + "\t" + Cabecera[10] + "\t");
-            w.Flush();
-        }
-
     }
 }
