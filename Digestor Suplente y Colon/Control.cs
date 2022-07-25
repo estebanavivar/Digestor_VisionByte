@@ -46,14 +46,14 @@ namespace Digestor_Suplente_y_Colon
         #region DECLARACIÓN DE LOGGERS
 
         //Logger Digestor Suplente
-        classLogger LoggerDigestorSuplente;                     //Objeto logger digestor Suplente
+        Logger LoggerDigestorSuplente;                     //Objeto logger digestor Suplente
 
         string[] FieldsDigestorSuplente = new string[14];       //Array string con los 12 campos del digestor suplente a registrar
 
         string[] RegistroDigestorSuplenteT = new string[14];    //Array con los 12 registros del periodo de muestreo T
 
         //Logger Colon
-        classLogger LoggerColon;                                //Objeto logger Colon
+        Logger LoggerColon;                                //Objeto logger Colon
 
         string[] FieldsColon = new string[20];                  //Array string con los 19 campos del colon a registrar
 
@@ -975,8 +975,8 @@ namespace Digestor_Suplente_y_Colon
                 else
                     timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, listActions[listActions.Count - 1].time, 0));
 
-                LoggerDigestorSuplente = new classLogger(System.Environment.CurrentDirectory, "LogDigestorSuplente", FieldsDigestorSuplente);
-                LoggerColon = new classLogger(System.Environment.CurrentDirectory, "LogColon", FieldsColon);
+                LoggerDigestorSuplente = new Logger(System.Environment.CurrentDirectory, "LogDigestorSuplente", FieldsDigestorSuplente);
+                LoggerColon = new Logger(System.Environment.CurrentDirectory, "LogColon", FieldsColon);
 
                 Start_Colon = true;                                 // Empieza el proceso
             }

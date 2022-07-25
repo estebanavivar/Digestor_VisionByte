@@ -18,6 +18,8 @@ namespace Digestor_Suplente_y_Colon
         public string SN;
         public double PH;                                       //Último PH leido
         public double TemperaturaPhmetro;                       //Última Temperaturaleida 
+        string[] Fields = new string[] { "Fecha", "Serial Number", "Excepcion" };
+        Logger PHMetroLogger;
 
         byte sizeout = 0;
 
@@ -40,6 +42,7 @@ namespace Digestor_Suplente_y_Colon
         public Portavo(string SerialNumber)
         {
             SN = SerialNumber;
+            PHMetroLogger = new Logger(@"C:\AINIA\Logs", "PHMetro_" + SN, Fields);
             PortavoInitDll();
             PortavoSetTimingParam(100, 1);
         }
@@ -92,9 +95,17 @@ namespace Digestor_Suplente_y_Colon
                     }
                     else
                     {
-                        //Conectar();
-                        //Si no se puede leer el método nos devolverá -1
-                        Console.WriteLine("No se pueder leer el Phmetro {0}", SN);
+                        try
+                        {
+                            Conectar();
+                        }
+                        catch (Exception ex)
+                        {
+                            PHMetroLogger.AppendLineaRegistro(new string[] { DateTime.Now.ToString(), SN, "Fallo al reconectar: " + ex.Message });
+                        }
+                        string errorMessage = "No se puede leer el PHmetro " + SN.ToString();
+                        PHMetroLogger.AppendLineaRegistro(new string[] { DateTime.Now.ToString(), SN, errorMessage });
+                        Console.WriteLine(errorMessage);
                         PH = -1;
                         return PH;
                     }
