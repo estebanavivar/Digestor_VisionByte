@@ -1,13 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Xml;
 using System.IO;
 
 namespace Digestor_Suplente_y_Colon
@@ -70,7 +63,7 @@ namespace Digestor_Suplente_y_Colon
             buttonOK.DialogResult = DialogResult.OK;
             // Make button2's dialog result Cancel.
             buttonNOK.DialogResult = DialogResult.Cancel;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            StartPosition = FormStartPosition.CenterScreen;
             control = control_;
         }
 
@@ -79,27 +72,30 @@ namespace Digestor_Suplente_y_Colon
             LoadFile();
         }
 
-        public void LoadFile()
+        private void LoadFile()
         {
-            OpenFileDialog theDialog = new OpenFileDialog();
-            theDialog.Title = "Open actions File";
-            theDialog.Filter = "Digestor y Colon Action files|*.DigestorColon";
-            if (theDialog.ShowDialog() == DialogResult.OK)
+            OpenFileDialog dialog = new OpenFileDialog
             {
-                string Path = theDialog.FileName;
+                Title = "Open actions File",
+                Filter = "Digestor y Colon Action files|*.DigestorColon"
+            };
+
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                string Path = dialog.FileName;
                 listActions = manageXML.LoadXML(Path, out titulo);
-                fileName = theDialog.FileName;
+                fileName = dialog.FileName;
 
                 label1.Text = fileName;
                 label2.Text = titulo;
 
                 string content = File.ReadAllText(Path);
                 richTextBox1.Text = content;
-                updateGUI();
+                UpdateGUI();
             }
         }
 
-        public void updateGUI()
+        private void UpdateGUI()
         {
             for (int i = 0; i < listActions.Count; i++)
             {
@@ -154,8 +150,8 @@ namespace Digestor_Suplente_y_Colon
             List<Instruction> instructions = new List<Instruction>();
             Instruction instruction = new Instruction();
 
-            actionModify.ID = Int32.Parse(textBoxID.Text);
-            actionModify.time = Int32.Parse(textBoxTime.Text);
+            actionModify.ID = int.Parse(textBoxID.Text);
+            actionModify.time = int.Parse(textBoxTime.Text);
             
             int i = 0;
             foreach (DataGridViewRow row in dataGridView1.Rows)
