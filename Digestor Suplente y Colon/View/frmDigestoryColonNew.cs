@@ -79,18 +79,9 @@ namespace Digestor_Suplente_y_Colon
             }));
         }
 
-        private void UTCToLocalTime()
-        {
-            labelhora.Text = control.TimeNow.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
-            labelHoraInicio.Text = control.timeStart.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
-            labelInicioCiclo.Text = control.timeStartCiclo.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
-            labelNextAccion.Text = control.timeNextAction.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
-            labelFinCiclo.Text = control.timeFinCiclo.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
-        }
-
         public void RefreshDigestorSuplenteGui()     //Refresca indicadores Digestor Suplente
         {
-            this.BeginInvoke((MethodInvoker)(() =>
+            BeginInvoke((MethodInvoker)(() =>
             {
 
                 labelPHE.Text = control.PHmetroEstomago.PH.ToString("0.00");
@@ -99,6 +90,7 @@ namespace Digestor_Suplente_y_Colon
                 labelVaciadoE_V.Text = control.Bomba_Vaciado_Estomago.voltaje.ToString("0.00");
                 labelVaciadoE_RPM.Text = control.Bomba_Vaciado_Estomago.rpm.ToString("0.00");
                 labelVaciadoE_Q.Text = control.Bomba_Vaciado_Estomago.caudal.ToString("0.00");
+
 
                 try
                 {
@@ -131,7 +123,6 @@ namespace Digestor_Suplente_y_Colon
                 RefreshButton(buttonTrasvaseE_I, control.BombaTrasvaseE_I.Estado);
 
 
-
                 labelPHI.Text = control.PHmetroIntestino.PH.ToString("0.00");
                 labelPHIref.Text = control.PHI.ToString();
 
@@ -139,26 +130,10 @@ namespace Digestor_Suplente_y_Colon
                 labelVaciadoI_RPM.Text = control.Bomba_Vaciado_Intestino.rpm.ToString("0.00");
                 labelVaciadoI_Q.Text = control.Bomba_Vaciado_Intestino.caudal.ToString("0.00");
 
-                try
-                {
-                    labelControlActivoI.Text = control.MiControlPHIntestino.ControlActivo.ToString();
-                }
-                catch
-                {
-                    labelControlActivoI.Text = "false";
-                }
 
-                try
-                {
-                    if (control.MiControlPHIntestino.ControlAcido)
-                        labelTipoControlI.Text = "ÁCIDO";
-                    else
-                        labelTipoControlI.Text = "BÁSICO";
-                }
-                catch
-                {
-                    labelTipoControlI.Text = "false";
-                }
+                UpdateActiveControl(labelControlActivoI, control?.MiControlPHIntestino);
+                RefreshPHControl(labelTipoControlI, control?.MiControlPHIntestino);
+
 
                 RefreshButton(buttonBiliar2, control.Bomba_Extracto_Biliar2.Estado);
                 RefreshButton(buttonBiliar4, control.Bomba_Extracto_Biliar4.Estado);
@@ -174,7 +149,7 @@ namespace Digestor_Suplente_y_Colon
 
         public void RefreshColonGui()                 //Refresca indicadores del Colon
         {
-            this.BeginInvoke((MethodInvoker)(() =>
+            BeginInvoke((MethodInvoker)(() =>
             {
                 RefreshButton(buttonBombaIntestino, control.BombaEntrada.Estado);
                 RefreshButton(buttonBombaEntrada, control.BombaEntrada.Estado);
@@ -189,11 +164,9 @@ namespace Digestor_Suplente_y_Colon
                 RefreshButton(buttonNivel1, control.SensorNivel1.Estado);
                 RefreshButton(buttonNivel2, control.SensorNivel2.Estado);
 
-
                 GraficaPH0.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetro0.PH);
                 GraficaPH1.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetro1.PH);
                 GraficaPH2.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetro2.PH);
-
 
                 labelPH0.Text = control.PHmetro0.PH.ToString("0.00");
                 labelPH1.Text = control.PHmetro1.PH.ToString("0.00");
@@ -203,68 +176,14 @@ namespace Digestor_Suplente_y_Colon
                 labelPH1ref.Text = control.PHC1.ToString();
                 labelPH2ref.Text = control.PHC2.ToString();
 
-                try
-                {
-                    labelControlActivo0.Text = control.MiControlPH0.ControlActivo.ToString();
-                }
-                catch
-                {
-                    labelControlActivo0.Text = "false";
-                }
+                // TODO: Check if this causes malfunction, using and changing labels inside a func.
+                UpdateActiveControl(labelControlActivo0, control?.MiControlPH0);
+                UpdateActiveControl(labelControlActivo1, control?.MiControlPH1);
+                UpdateActiveControl(labelControlActivo2, control?.MiControlPH2);
 
-                try
-                {
-                    labelControlActivo1.Text = control.MiControlPH1.ControlActivo.ToString();
-                }
-                catch
-                {
-                    labelControlActivo1.Text = "false";
-                }
-
-                try
-                {
-                    labelControlActivo2.Text = control.MiControlPH2.ControlActivo.ToString();
-                }
-                catch
-                {
-                    labelControlActivo2.Text = "false";
-                }
-
-                try
-                {
-                    if (control.MiControlPH0.ControlAcido)
-                        labelTipoControl0.Text = "ÁCIDO";
-                    else
-                        labelTipoControl0.Text = "BÁSICO";
-                }
-                catch
-                {
-                    labelTipoControl0.Text = "false";
-                }
-
-                try
-                {
-                    if (control.MiControlPH1.ControlAcido)
-                        labelTipoControl1.Text = "ÁCIDO";
-                    else
-                        labelTipoControl1.Text = "BÁSICO";
-                }
-                catch
-                {
-                    labelTipoControl1.Text = "false";
-                }
-
-                try
-                {
-                    if (control.MiControlPH2.ControlAcido)
-                        labelTipoControl2.Text = "ÁCIDO";
-                    else
-                        labelTipoControl2.Text = "BÁSICO";
-                }
-                catch
-                {
-                    labelTipoControl2.Text = "false";
-                }
+                RefreshPHControl(labelTipoControl0, control?.MiControlPH0);
+                RefreshPHControl(labelTipoControl1, control?.MiControlPH1);
+                RefreshPHControl(labelTipoControl2, control?.MiControlPH2);
             }));
 
         }
@@ -280,10 +199,13 @@ namespace Digestor_Suplente_y_Colon
             GraficaPH2.ClearCurve();
         }
 
-        private void frmDigestoryColonNew_Load(object sender, EventArgs e)
+        private void UTCToLocalTime()
         {
-            //buttonSTART.Enabled = true;
-            //buttonSTOP.Enabled = true;
+            labelhora.Text = control.TimeNow.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+            labelHoraInicio.Text = control.timeStart.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+            labelInicioCiclo.Text = control.timeStartCiclo.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+            labelNextAccion.Text = control.timeNextAction.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+            labelFinCiclo.Text = control.timeFinCiclo.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
         }
 
         private void frmDigestoryColonNew_FormClosing(object sender, FormClosingEventArgs e)
@@ -312,7 +234,7 @@ namespace Digestor_Suplente_y_Colon
             BlockInterface();
         }
 
-        public void BlockInterface()
+        private void BlockInterface()
         {
             tabControl.Enabled = !tabControl.Enabled;
             pictureBoxSTARTSTOP.Enabled = !pictureBoxSTARTSTOP.Enabled;
@@ -324,24 +246,36 @@ namespace Digestor_Suplente_y_Colon
                 Properties.Resources.icons8_lock_240;
         }
 
-        private void buttonMODO_Click(object sender, EventArgs e)
+        private void UpdateActiveControl(Label label, ControlPHSerie controlPH)
         {
-            control.buttonMODO_Click();
+            try
+            {
+                label.Text = controlPH.ControlActivo.ToString();
+            }
+            catch
+            {
+                label.Text = "false";
+            }
+        }
+
+        private void RefreshPHControl(Label labelControl, ControlPHSerie controlPH)
+        {
+            try
+            {
+                if (controlPH.ControlAcido)
+                    labelControl.Text = "ÁCIDO";
+                else
+                    labelControl.Text = "BÁSICO";
+            }
+            catch
+            {
+                labelControl.Text = "false";
+            }
         }
         
         private void pictureBoxMODO_Click(object sender, EventArgs e)
         {
             control.buttonMODO_Click();
-        }
-
-        private void buttonNiñoAdulto_Click(object sender, EventArgs e)
-        {
-            control.buttonNiñoAdulto_Click();
-        }
-
-        private void buttonConfigurar_Click(object sender, EventArgs e)
-        {
-            control.buttonConfigurar_Click();
         }
         
         private void pictureBoxConfigurar_Click(object sender, EventArgs e)
@@ -368,7 +302,6 @@ namespace Digestor_Suplente_y_Colon
         {
             control.buttonLipasa_Click();
         }
-
 
         private void buttonTrasvaseE_I_Click(object sender, EventArgs e)
         {
@@ -444,18 +377,6 @@ namespace Digestor_Suplente_y_Colon
         private void buttonBombaSalida_Click(object sender, EventArgs e)
         {
             control.buttonBombaSalida_Click();
-        }
-
-        private void buttonNivel0_Click(object sender, EventArgs e)
-        {
-        }
-
-        private void buttonNivel1_Click(object sender, EventArgs e)
-        {
-        }
-
-        private void buttonNivel2_Click(object sender, EventArgs e)
-        {
         }
 
         private void labelTipoControl0_Click(object sender, EventArgs e)

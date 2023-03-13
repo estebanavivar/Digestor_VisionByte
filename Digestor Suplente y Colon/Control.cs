@@ -333,17 +333,14 @@ namespace Digestor_Suplente_y_Colon
             CTCTimerT = new CodeTimeChecker("TimerT");
             CTCTimerRefresh = new CodeTimeChecker("TimerRefresh");
 
-            #region CARGAMOS CONFIGURACIÓN DEL DIGESTOR SUPLENTE Y DEL COLON
             conexions = conexionsXML.LoadXML(Config.configIOFile);
             defineIO();
-            #endregion
 
             TimerT2.Elapsed += new ElapsedEventHandler(OnTimedEvent);// Hook up the Elapsed event for the timer.
             TimerT2.Interval = 700; // Check the action each 700 ms (dont lose any second)
             TimerT2.Start();
         }
 
-        #region CONTROL LOOP & ACTIONS
 
         public void controlBombaONOFF(NIDO bombaONOFF, Instruction instruction)
         {
@@ -659,10 +656,6 @@ namespace Digestor_Suplente_y_Colon
             RefreshGuiColon();
             RefreshGuiDigestorSuplente();            
         }
-
-        #endregion
-
-        #region METHODS
 
         public void ClearGraphs()
         {

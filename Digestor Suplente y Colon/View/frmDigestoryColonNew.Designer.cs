@@ -1404,7 +1404,6 @@
             this.buttonNivel2.TabIndex = 20;
             this.buttonNivel2.Text = "Sensor Nivel 2";
             this.buttonNivel2.UseVisualStyleBackColor = false;
-            this.buttonNivel2.Click += new System.EventHandler(this.buttonNivel2_Click);
             // 
             // zedGraphControlPH2
             // 
@@ -1485,7 +1484,6 @@
             this.buttonNivel0.TabIndex = 18;
             this.buttonNivel0.Text = "Sensor Nivel 0";
             this.buttonNivel0.UseVisualStyleBackColor = false;
-            this.buttonNivel0.Click += new System.EventHandler(this.buttonNivel0_Click);
             // 
             // tableLayoutPanel23
             // 
@@ -1901,7 +1899,6 @@
             this.buttonNivel1.TabIndex = 19;
             this.buttonNivel1.Text = "Sensor Nivel 1";
             this.buttonNivel1.UseVisualStyleBackColor = false;
-            this.buttonNivel1.Click += new System.EventHandler(this.buttonNivel1_Click);
             // 
             // zedGraphControlPH1
             // 
@@ -2524,7 +2521,6 @@
             this.Text = "frmDigestoryColonNew";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmDigestoryColonNew_FormClosing);
-            this.Load += new System.EventHandler(this.frmDigestoryColonNew_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.tabControl.ResumeLayout(false);
             this.tabPageDigestor.ResumeLayout(false);
