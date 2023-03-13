@@ -514,19 +514,19 @@ namespace Digestor_Suplente_y_Colon
 
                     #region Controles sistema
                     case "RESTART":
-                        RESTART();
+                        Restart();
                         break;
                     case "STOP_ESTOMAGO":
-                        STOP_ESTOMAGO();
+                        StopEstomago();
                         break;
                     case "STOP_INTESTINO":
-                        STOP_INTESTINO();
+                        StopIntestino();
                         break;
                     case "STOP_COLON":
-                        STOP_COLON();
+                        StopColon();
                         break;
                     case "STOP_SISTEMA":
-                        STOP_SISTEMA();
+                        StopSystem();
                         break;
                     #endregion
 
@@ -655,40 +655,40 @@ namespace Digestor_Suplente_y_Colon
 
             #endregion
 
-            REFRESH_GUI_GENERAL();
-            REFRESH_GUI_COLON();
-            REFRESH_GUI_DIGESTOR_SUPLENTE();            
+            RefreshGuiGeneral();
+            RefreshGuiColon();
+            RefreshGuiDigestorSuplente();            
         }
 
         #endregion
 
         #region METHODS
 
-        public void CLEAR_GRAPHS()
+        public void ClearGraphs()
         {
             frmDigestoryColonNew.ClearGraphs();
         }
 
-        public void REFRESH_GUI_GENERAL()
+        public void RefreshGuiGeneral()
         {
             frmDigestoryColonNew.RefreshGuiGeneral();
         }
 
-        public void REFRESH_GUI_DIGESTOR_SUPLENTE()     //Refresca indicadores Digestor Suplente
+        public void RefreshGuiDigestorSuplente()     //Refresca indicadores Digestor Suplente
         {
             frmDigestoryColonNew.RefreshDigestorSuplenteGui();
         }
 
-        public void REFRESH_GUI_COLON()                 //Refresca indicadores del Colon
+        public void RefreshGuiColon()                 //Refresca indicadores del Colon
         {
             frmDigestoryColonNew.RefreshColonGui();
         }
         
-        public void RESTART()                           //Restart de ciclo
+        public void Restart()                           //Restart de ciclo
         {
             Console.WriteLine("RESTART: NUEVO CICLO");
 
-            CLEAR_GRAPHS();
+            ClearGraphs();
 
             NumeroCiclo++;
             nextAction = 0;
@@ -700,7 +700,7 @@ namespace Digestor_Suplente_y_Colon
                 timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, listActions[listActions.Count - 1].time, 0));
         }
 
-        public void STOP_ESTOMAGO()                     //Para los objetos del estómago
+        public void StopEstomago()                     //Para los objetos del estómago
         {
             try
             {
@@ -725,7 +725,7 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        public void STOP_INTESTINO()                    //Para los objetos del intestino
+        public void StopIntestino()                    //Para los objetos del intestino
         {
             try
             {
@@ -751,7 +751,7 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        public void STOP_COLON()                        //Para los objetos del colon
+        public void StopColon()                        //Para los objetos del colon
         {
             try
             {
@@ -775,8 +775,6 @@ namespace Digestor_Suplente_y_Colon
             }
             catch
             {
-                #region CERRAMOS TODAS LAS BOMBAS POR SI SE HAN QUEDADO ABIERTAS EN EL ÚLTIMO CONTROL
-
                 BombaEntrada.SetDO(false);
                 Bomba0_1.SetDO(false);
                 Bomba1_2.SetDO(false);
@@ -784,12 +782,10 @@ namespace Digestor_Suplente_y_Colon
                 BombaPH0.SetDO(false);
                 BombaPH1.SetDO(false);
                 BombaPH2.SetDO(false);
-
-                #endregion
             }
         }
 
-        public void STOP_PHMETROS()                     //Cierra conexións serie con Phmetros
+        public void StopPhmeters()                     //Cierra conexións serie con Phmetros
         {
             PHmetroEstomago.Desconectar();
             PHmetroIntestino.Desconectar();
@@ -798,7 +794,7 @@ namespace Digestor_Suplente_y_Colon
             PHmetro2.Desconectar();
         }
 
-        public void STOP_SISTEMA()
+        public void StopSystem()
         {
             Start_Colon = false;                            //Paramos el proceso                      
 
@@ -808,36 +804,23 @@ namespace Digestor_Suplente_y_Colon
             NumeroPeriodo = 0;                              //Reseteamos NumeroPeriodo
             NumeroCiclo = 0;                                //Reseteamos NumeroCiclo
 
-            #region PARAR CONTROLES DE NIVEL
             MiControlNivel0.Stop();
             MiControlNivel1.Stop();
             MiControlNivel2.Stop();
-            #endregion
 
-            #region PARAR CONTROLES DE PH
             MiControlPHEstomago.Stop();
             MiControlPHIntestino.Stop();
             MiControlPH0.Stop();
             MiControlPH1.Stop();
             MiControlPH2.Stop();
-            #endregion
 
-            #region PARAMOS DIGESTOR
-            STOP_ESTOMAGO();                                //Paramos el estómago
-            STOP_INTESTINO();                               //Paramos el intestino            
-            #endregion
+            StopEstomago();                                //Paramos el estómago
+            StopIntestino();                               //Paramos el intestino            
 
-            #region PARAMOS COLON
-            STOP_COLON();
-            #endregion
-
-            //MessageBox.Show("PROCESO PARADO");
-
-            //CTCTimerT.StoreTimesToFile();
-            //CTCTimerRefresh.StoreTimesToFile();
+            StopColon();
         }
 
-        public void DISPOSE_ESTOMAGO()                  //Dispose de los objetos del estómago
+        public void DisposeEstomago()                  //Dispose de los objetos del estómago
         {
             MiControlPHEstomago.Dispose();
 
@@ -846,7 +829,7 @@ namespace Digestor_Suplente_y_Colon
             BombaHClEstomago.Dispose();
         }
 
-        public void DISPOSE_INTESTINO()                 //Dispose de los objetos del intestino
+        public void DisposeIntestino()                 //Dispose de los objetos del intestino
         {
             MiControlPHIntestino.Dispose();
 
@@ -857,7 +840,7 @@ namespace Digestor_Suplente_y_Colon
             BombaNaOHIntestino.Dispose();
         }
 
-        public void DISPOSE_COLON()                     //Dispose de los objetos del colon
+        public void DisposeColon()                     //Dispose de los objetos del colon
         {
             MiControlPH0.Dispose();
             MiControlPH1.Dispose();
@@ -876,7 +859,7 @@ namespace Digestor_Suplente_y_Colon
             BombaPH2.Dispose();
         }
 
-        public void DISPOSE_PHMETROS()                  //Dispose de los phmetros
+        public void DisposePhmeters()                  //Dispose de los phmetros
         {
             PHmetroEstomago.Dispose();
             PHmetroIntestino.Dispose();
@@ -885,19 +868,19 @@ namespace Digestor_Suplente_y_Colon
             PHmetro2.Dispose();
         }
 
-        public void CLOSE_APPLICATION()
+        public void CloseApp()
         {
             Start_Colon = false;
 
-            STOP_ESTOMAGO();                            //Stop bombas y controles estómago
-            STOP_INTESTINO();                           //Stop bombas y controles intestino
-            STOP_COLON();                               //Stop bombas y controles del colon
-            STOP_PHMETROS();                            //Close conexión con phmetros serie
+            StopEstomago();                            //Stop bombas y controles estómago
+            StopIntestino();                           //Stop bombas y controles intestino
+            StopColon();                               //Stop bombas y controles del colon
+            StopPhmeters();                            //Close conexión con phmetros serie
 
-            DISPOSE_ESTOMAGO();                         //Dispose objetos estómago
-            DISPOSE_INTESTINO();                        //Dispose objetos intestino
-            DISPOSE_COLON();                            //Dispose objetos colon
-            DISPOSE_PHMETROS();                         //Dispose objetos phmetros serie
+            DisposeEstomago();                         //Dispose objetos estómago
+            DisposeIntestino();                        //Dispose objetos intestino
+            DisposeColon();                            //Dispose objetos colon
+            DisposePhmeters();                         //Dispose objetos phmetros serie
 
             TimerT2.Enabled = false;
             nextAction = 0;
@@ -908,15 +891,11 @@ namespace Digestor_Suplente_y_Colon
 
             MessageBox.Show("PROCESO PARADO");
         }
-        #endregion
 
-        #region EVENTOS frmDigestoryColon
         
-        #region BUTTONS GENERAL
-
         public void buttonSTART_Click()
         {
-            STOP_SISTEMA(); // Paramos todo por si habia algo encendido
+            StopSystem(); // Paramos todo por si habia algo encendido
 
             if (listActions.Count > 0)
             {
@@ -951,33 +930,22 @@ namespace Digestor_Suplente_y_Colon
             NumeroPeriodo = 0;                              //Reseteamos NumeroPeriodo
             NumeroCiclo = 0;                                //Reseteamos NumeroCiclo
                        
-            #region PARAR CONTROLES DE NIVEL
             MiControlNivel0.Stop();
             MiControlNivel1.Stop();
             MiControlNivel2.Stop();
-            #endregion
 
-            #region PARAR CONTROLES DE PH
             MiControlPHEstomago.Stop();
             MiControlPHIntestino.Stop();
             MiControlPH0.Stop();
             MiControlPH1.Stop();
             MiControlPH2.Stop();
-            #endregion
             
-            #region PARAMOS DIGESTOR
-            STOP_ESTOMAGO();                                //Paramos el estómago
-            STOP_INTESTINO();                               //Paramos el intestino            
-            #endregion
+            StopEstomago();                                //Paramos el estómago
+            StopIntestino();                               //Paramos el intestino            
 
-            #region PARAMOS COLON
-            STOP_COLON();
-            #endregion
+            StopColon();
 
             MessageBox.Show("PROCESO PARADO");
-
-            //CTCTimerT.StoreTimesToFile();
-            //CTCTimerRefresh.StoreTimesToFile();
         }
 
         public void buttonMODO_Click()
@@ -991,11 +959,6 @@ namespace Digestor_Suplente_y_Colon
         public void buttonNiñoAdulto_Click()
         {
             AdultoNiño = !AdultoNiño;
-        }
-        
-        public void buttonBloqueoC_Click()
-        {
-
         }
 
         public void buttonConfigurar_Click()
@@ -1012,32 +975,29 @@ namespace Digestor_Suplente_y_Colon
             else
                 MessageBox.Show("PROCESO EN EJECUCION");    
         }
-        #endregion
-
-        #region BUTTONS DIGESTOR
 
         public void buttonBombaCultivo_Click()
         {
             BombaCultivo.SetDO(!BombaCultivo.Estado);
-            REFRESH_GUI_DIGESTOR_SUPLENTE();
+            RefreshGuiDigestorSuplente();
         }
 
         public void buttonBombaHCl_Click()
         {
             BombaHClEstomago.SetDO(!BombaHClEstomago.Estado);
-            REFRESH_GUI_DIGESTOR_SUPLENTE();
+            RefreshGuiDigestorSuplente();
         }
 
         public void buttonPepsina_Click()
         {
             BombaPepsina.SetDO(!BombaPepsina.Estado);
-            REFRESH_GUI_DIGESTOR_SUPLENTE();
+            RefreshGuiDigestorSuplente();
         }
         
         public void buttonLipasa_Click()
         {
             Bomba_Lipasa.SetDO(!Bomba_Lipasa.Estado);
-            REFRESH_GUI_DIGESTOR_SUPLENTE();
+            RefreshGuiDigestorSuplente();
         }
 
         public void buttonTrasvaseE_I_Click()
@@ -1051,32 +1011,32 @@ namespace Digestor_Suplente_y_Colon
             else
             {
                 BombaTrasvaseE_I.SetDO(!BombaTrasvaseE_I.Estado);
-                REFRESH_GUI_DIGESTOR_SUPLENTE();
+                RefreshGuiDigestorSuplente();
             }
         }
+
         public void buttonBiliar4_Click()
         {
             Bomba_Extracto_Biliar4.SetDO(!Bomba_Extracto_Biliar4.Estado);
-            REFRESH_GUI_DIGESTOR_SUPLENTE();
+            RefreshGuiDigestorSuplente();
         }
 
         public void buttonBiliar2_Click()
         {
             Bomba_Extracto_Biliar2.SetDO(!Bomba_Extracto_Biliar2.Estado);
-            REFRESH_GUI_DIGESTOR_SUPLENTE();
+            RefreshGuiDigestorSuplente();
         }
-
 
         public void buttonPancreatina_Click()
         {
             BombaPancreatinaIntestino.SetDO(!BombaPancreatinaIntestino.Estado);
-            REFRESH_GUI_DIGESTOR_SUPLENTE();
+            RefreshGuiDigestorSuplente();
         }
 
         public void buttonNaOH_Click()
         {
             BombaNaOHIntestino.SetDO(!BombaNaOHIntestino.Estado);
-            REFRESH_GUI_DIGESTOR_SUPLENTE();
+            RefreshGuiDigestorSuplente();
         }
 
         public void labelTipoControlE_Click()
@@ -1084,7 +1044,7 @@ namespace Digestor_Suplente_y_Colon
             try
             {
                 MiControlPHEstomago.ControlAcido = !MiControlPHEstomago.ControlAcido;
-                REFRESH_GUI_DIGESTOR_SUPLENTE();
+                RefreshGuiDigestorSuplente();
             }
             catch
             {
@@ -1097,7 +1057,7 @@ namespace Digestor_Suplente_y_Colon
             try
             {
                 MiControlPHIntestino.ControlAcido = !MiControlPHIntestino.ControlAcido;
-                REFRESH_GUI_DIGESTOR_SUPLENTE();
+                RefreshGuiDigestorSuplente();
             }
             catch
             {
@@ -1105,9 +1065,6 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        #endregion
-
-        #region BUTTONS COLON
         public void buttonBombaEntrada_Click()
         {
             if (Bomba_Vaciado_Intestino.Simulacion == false)
@@ -1118,45 +1075,45 @@ namespace Digestor_Suplente_y_Colon
             else
             {
                 BombaEntrada.SetDO(!BombaEntrada.Estado);
-                REFRESH_GUI_DIGESTOR_SUPLENTE();
-                REFRESH_GUI_COLON();
+                RefreshGuiDigestorSuplente();
+                RefreshGuiColon();
             }
         }
 
         public void buttonBombaPH0_Click()
         {
             BombaPH0.SetDO(!BombaPH0.Estado);
-            REFRESH_GUI_COLON();
+            RefreshGuiColon();
         }
 
         public void buttonBomba0_1_Click()
         {
             Bomba0_1.SetDO(!Bomba0_1.Estado);
-            REFRESH_GUI_COLON();
+            RefreshGuiColon();
         }
 
         public void buttonBombaPH1_Click()
         {
             BombaPH1.SetDO(!BombaPH1.Estado);
-            REFRESH_GUI_COLON();
+            RefreshGuiColon();
         }
 
         public void buttonBomba1_2_Click()
         {
             Bomba1_2.SetDO(!Bomba1_2.Estado);
-            REFRESH_GUI_COLON();
+            RefreshGuiColon();
         }
 
         public void buttonBombaPH2_Click()
         {
             BombaPH2.SetDO(!BombaPH2.Estado);
-            REFRESH_GUI_COLON();
+            RefreshGuiColon();
         }
 
         public void buttonBombaSalida_Click()
         {
             BombaSalida.SetDO(!BombaSalida.Estado);
-            REFRESH_GUI_COLON();
+            RefreshGuiColon();
         }
 
         public void labelTipoControl0_Click()
@@ -1164,7 +1121,7 @@ namespace Digestor_Suplente_y_Colon
             try
             {
                 MiControlPH0.ControlAcido = !MiControlPH0.ControlAcido;
-                REFRESH_GUI_COLON();
+                RefreshGuiColon();
             }
             catch
             {
@@ -1177,7 +1134,7 @@ namespace Digestor_Suplente_y_Colon
             try
             {
                 MiControlPH1.ControlAcido = !MiControlPH1.ControlAcido;
-                REFRESH_GUI_COLON();
+                RefreshGuiColon();
             }
             catch
             {
@@ -1190,17 +1147,12 @@ namespace Digestor_Suplente_y_Colon
             try
             {
                 MiControlPH2.ControlAcido = !MiControlPH2.ControlAcido;
-                REFRESH_GUI_COLON();
+                RefreshGuiColon();
             }
             catch
             {
                 MessageBox.Show("No se puede cambiar el tipo de control hasta que se inicie el proceso");
             }
         }
-
-        #endregion
-
-        #endregion
-
     }
 }

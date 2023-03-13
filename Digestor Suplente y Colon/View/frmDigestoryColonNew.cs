@@ -17,6 +17,9 @@ namespace Digestor_Suplente_y_Colon
         MyZedGraph GraficaPH1;                          //Gráfica para mostrar el PH1 Colon transversal
         MyZedGraph GraficaPH2;                          //Gráfica para mostrar el PH2 Colon Descendente
 
+        private readonly string Time = "time";
+        private readonly string PH = "PH";
+
         public frmDigestoryColonNew()
         {
             InitializeComponent();
@@ -27,25 +30,22 @@ namespace Digestor_Suplente_y_Colon
 
             control = new Control(this);
 
-            GraficaPHE = new MyZedGraph(zedGraphControlPHE, "PHE", "time", "PH");
-            GraficaPHI = new MyZedGraph(zedGraphControlPHI, "PHI", "time", "PH");
+            GraficaPHE = new MyZedGraph(zedGraphControlPHE, "PHE", Time, PH);
+            GraficaPHI = new MyZedGraph(zedGraphControlPHI, "PHI", Time, PH);
             
-            GraficaPH0 = new MyZedGraph(zedGraphControlPH0, "PH0", "time", "PH");
-            GraficaPH1 = new MyZedGraph(zedGraphControlPH1, "PH1", "time", "PH");
-            GraficaPH2 = new MyZedGraph(zedGraphControlPH2, "PH2", "time", "PH");
+            GraficaPH0 = new MyZedGraph(zedGraphControlPH0, "PH0", Time, PH);
+            GraficaPH1 = new MyZedGraph(zedGraphControlPH1, "PH1", Time, PH);
+            GraficaPH2 = new MyZedGraph(zedGraphControlPH2, "PH2", Time, PH);
         }
 
-        public void RefreshButton(Button button, bool estate)
+        public void RefreshButton(Button button, bool active)
         {
-            if (estate)
-                button.BackColor = Color.Orange;
-            else
-                button.BackColor = Color.WhiteSmoke;
+            button.BackColor = active ? Color.Orange : Color.WhiteSmoke;
         }
 
         public void RefreshGuiGeneral()
         {
-            this.BeginInvoke((MethodInvoker)(() =>
+            BeginInvoke((MethodInvoker)(() =>
             {
                 if(control.Start_Colon)
                     labelProgSelccionado.Text = "Ejecutando: " + control.tituloAcciones;
@@ -56,24 +56,9 @@ namespace Digestor_Suplente_y_Colon
                 labelCiclo.Text = control.NumeroCiclo.ToString();
                 labelT.Text = control.NumeroPeriodo.ToString();
                 labelminutes.Text = (Convert.ToDouble(control.NumeroPeriodo) / 60).ToString("0.00");
-                
-                // Pasamos la hora UTC a LOCAL
-                labelhora.Text = control.TimeNow.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
-                labelHoraInicio.Text = control.timeStart.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);        //Variable para inicio global del start aunque lleve X ciclos
-                labelInicioCiclo.Text = control.timeStartCiclo.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
-                labelNextAccion.Text = control.timeNextAction.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8); 
-                labelFinCiclo.Text = control.timeFinCiclo.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
 
-                //if (control.Start_Colon)
-                //{
-                //    buttonSTART.Enabled = false;
-                //    buttonSTOP.Enabled = true;
-                //}
-                //else
-                //{
-                //    buttonSTART.Enabled = true;
-                //    buttonSTOP.Enabled = false;
-                //}
+                UTCToLocalTime();
+
                 if (control.Start_Colon)
                 {
                     pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_toggle_on_240;
@@ -85,25 +70,22 @@ namespace Digestor_Suplente_y_Colon
 
                 if (control.Modo)
                 {
-                    //buttonMODO.Text = "MODO RÁPIDO";
                     pictureBoxMODO.Image = Properties.Resources.icons8_exercise_80;
                 }
                 else
                 {
-                    //buttonMODO.Text = "MODO NORMAL";
                     pictureBoxMODO.Image = Properties.Resources.icons8_walking_80;
                 }
-
-                //if (control.AdultoNiño)
-                //{
-                //    buttonNiñoAdulto.Text = "ADULTO";
-                //}
-                //else
-                //{
-                //    buttonNiñoAdulto.Text = "NIÑO";
-                //}
             }));
-            
+        }
+
+        private void UTCToLocalTime()
+        {
+            labelhora.Text = control.TimeNow.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+            labelHoraInicio.Text = control.timeStart.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+            labelInicioCiclo.Text = control.timeStartCiclo.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+            labelNextAccion.Text = control.timeNextAction.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+            labelFinCiclo.Text = control.timeFinCiclo.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
         }
 
         public void RefreshDigestorSuplenteGui()     //Refresca indicadores Digestor Suplente
@@ -306,7 +288,7 @@ namespace Digestor_Suplente_y_Colon
 
         private void frmDigestoryColonNew_FormClosing(object sender, FormClosingEventArgs e)
         {
-            control.CLOSE_APPLICATION();
+            control.CloseApp();
         }
         
         private void pictureBoxSTARTSTOP_Click(object sender, EventArgs e)
