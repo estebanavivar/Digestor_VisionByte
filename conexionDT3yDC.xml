@@ -21,9 +21,9 @@
             <Conexion name="BombaNaOHIntestino" simulacion="false" ni_device="1" port="0" line="6"/>
             <Conexion name="BombaPancreatinaIntestino" simulacion="false" ni_device="1" port="0" line="7"/>
             <Conexion name="Bomba_Electrolitos" simulacion="false" ni_device="1" port="0" line="3"/>
-            <Conexion name="Bomba_Lipasa" simulacion="false" ni_device="1" port="0" line="3"/>
-            <Conexion name="Bomba_Extracto_Biliar4" simulacion="false" ni_device="1" port="2" line="6"/>
+			<Conexion name="Bomba_Lipasa" simulacion="false" ni_device="1" port="2" line="5"/>
             <Conexion name="Bomba_Extracto_Biliar2" simulacion="false" ni_device="1" port="2" line="7"/>
+			<Conexion name="Bomba_Extracto_Biliar4" simulacion="false" ni_device="1" port="2" line="6"/>
             <Conexion name="Vaciado_Estomago_Auto_Manual" simulacion="false" ni_device="1" port="2" line="0"/>
             <Conexion name="Vaciado_Estomago_Stop_Start" simulacion="false" ni_device="1" port="2" line="1"/>
             <Conexion name="Vaciado_Estomago_Sentido_Giro" simulacion="true" ni_device="1" port="2" line="1"/>
