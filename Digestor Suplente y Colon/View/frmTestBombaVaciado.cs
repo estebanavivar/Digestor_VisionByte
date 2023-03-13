@@ -1,15 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
 using System.Windows.Forms;
 
 namespace Digestor_Suplente_y_Colon
 {   
-
     public partial class frmTestBombaVaciado : Form
     {
 
@@ -20,21 +13,16 @@ namespace Digestor_Suplente_y_Colon
         {
             InitializeComponent();
 
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            StartPosition = FormStartPosition.CenterScreen;
 
             MiBombaVaciado = MiBombaVaciado_;
             BombaTension = BombaTension_;
 
-            this.labelNombre.Text = MiBombaVaciado.Nombre;
-            this.labelmrpm.Text = MiBombaVaciado.mrpm.ToString();
-            this.labelnrpm.Text = MiBombaVaciado.nrpm.ToString();
-            this.labelmcaudal.Text = MiBombaVaciado.mcaudal.ToString();
-            this.labelncaudal.Text = MiBombaVaciado.ncaudal.ToString();
-        }
-
-        private void frmTestBombaVaciado_Load(object sender, EventArgs e)
-        {
-
+            labelNombre.Text = MiBombaVaciado.Nombre;
+            labelmrpm.Text = MiBombaVaciado.mrpm.ToString();
+            labelnrpm.Text = MiBombaVaciado.nrpm.ToString();
+            labelmcaudal.Text = MiBombaVaciado.mcaudal.ToString();
+            labelncaudal.Text = MiBombaVaciado.ncaudal.ToString();
         }
 
         private void buttonStart_Click(object sender, EventArgs e)
@@ -51,7 +39,6 @@ namespace Digestor_Suplente_y_Colon
             catch
             {
                 MessageBox.Show("Introduce un valor entre 0 y 10");
-
             }
         }
 
@@ -65,6 +52,5 @@ namespace Digestor_Suplente_y_Colon
         {
             textBoxVoltaje.Text = trackBarV.Value.ToString();
         }
-
     }
 }
