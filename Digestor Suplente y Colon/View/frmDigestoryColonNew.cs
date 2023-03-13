@@ -1,11 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Digestor_Suplente_y_Colon
@@ -13,8 +7,6 @@ namespace Digestor_Suplente_y_Colon
     public partial class frmDigestoryColonNew : Form
     {
         Control control;
-        bool bloqueo = false;
-        #region DECLARACIÓN DE GRÁFICAS 
         // SE DECLARAN Y ACTUALIZAN EN EL FORM
 
         //Digestor
@@ -25,18 +17,15 @@ namespace Digestor_Suplente_y_Colon
         MyZedGraph GraficaPH1;                          //Gráfica para mostrar el PH1 Colon transversal
         MyZedGraph GraficaPH2;                          //Gráfica para mostrar el PH2 Colon Descendente
 
-        #endregion
-
         public frmDigestoryColonNew()
         {
             InitializeComponent();
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            StartPosition = FormStartPosition.CenterScreen;
+            WindowState = FormWindowState.Maximized;
 
             Config.LoadConfig();
 
             control = new Control(this);
-            #region GENERACIÓN E INICIALIZACIÓN DE ZEDGRAPHS
 
             GraficaPHE = new MyZedGraph(zedGraphControlPHE, "PHE", "time", "PH");
             GraficaPHI = new MyZedGraph(zedGraphControlPHI, "PHI", "time", "PH");
@@ -44,13 +33,9 @@ namespace Digestor_Suplente_y_Colon
             GraficaPH0 = new MyZedGraph(zedGraphControlPH0, "PH0", "time", "PH");
             GraficaPH1 = new MyZedGraph(zedGraphControlPH1, "PH1", "time", "PH");
             GraficaPH2 = new MyZedGraph(zedGraphControlPH2, "PH2", "time", "PH");
-
-            #endregion
         }
 
-        #region REFRESH GUI
-
-        public void refreshButton(Button button, bool estate)
+        public void RefreshButton(Button button, bool estate)
         {
             if (estate)
                 button.BackColor = Color.Orange;
@@ -58,12 +43,10 @@ namespace Digestor_Suplente_y_Colon
                 button.BackColor = Color.WhiteSmoke;
         }
 
-        public void REFRESH_GUI_GENERAL()
+        public void RefreshGuiGeneral()
         {
             this.BeginInvoke((MethodInvoker)(() =>
             {
-                #region REFRESCAMOS GUI
-
                 if(control.Start_Colon)
                     labelProgSelccionado.Text = "Ejecutando: " + control.tituloAcciones;
                 else
@@ -119,16 +102,14 @@ namespace Digestor_Suplente_y_Colon
                 //{
                 //    buttonNiñoAdulto.Text = "NIÑO";
                 //}
-                #endregion
             }));
             
         }
 
-        public void REFRESH_GUI_DIGESTOR_SUPLENTE()     //Refresca indicadores Digestor Suplente
+        public void RefreshDigestorSuplenteGui()     //Refresca indicadores Digestor Suplente
         {
             this.BeginInvoke((MethodInvoker)(() =>
             {
-                #region REFRESCAMOS INDICADORES ESTÓMAGO
 
                 labelPHE.Text = control.PHmetroEstomago.PH.ToString("0.00");
                 labelPHEref.Text = control.PHE.ToString();
@@ -158,20 +139,16 @@ namespace Digestor_Suplente_y_Colon
                     labelTipoControlE.Text = "false";
                 }
 
-                #region REFRESCAMOS BOMBAS ESTOMAGO                
-                refreshButton(buttonBombaCultivo, control.BombaCultivo.Estado);
-                refreshButton(buttonBombaHCl, control.BombaHClEstomago.Estado);
-                refreshButton(buttonPepsina, control.BombaPepsina.Estado);
+                RefreshButton(buttonBombaCultivo, control.BombaCultivo.Estado);
+                RefreshButton(buttonBombaHCl, control.BombaHClEstomago.Estado);
+                RefreshButton(buttonPepsina, control.BombaPepsina.Estado);
                 if (control.Bomba_Electrolitos.Estado || control.Bomba_Lipasa.Estado)
-                    refreshButton(buttonLipasa, true);
+                    RefreshButton(buttonLipasa, true);
                 else
-                    refreshButton(buttonLipasa, false);
-                refreshButton(buttonTrasvaseE_I, control.BombaTrasvaseE_I.Estado);
-                #endregion
+                    RefreshButton(buttonLipasa, false);
+                RefreshButton(buttonTrasvaseE_I, control.BombaTrasvaseE_I.Estado);
 
-                #endregion
 
-                #region REFRESCAMOS INDICADORES INTESTINO
 
                 labelPHI.Text = control.PHmetroIntestino.PH.ToString("0.00");
                 labelPHIref.Text = control.PHI.ToString();
@@ -201,61 +178,41 @@ namespace Digestor_Suplente_y_Colon
                     labelTipoControlI.Text = "false";
                 }
 
-                #region REFRESCAMOS BOMBAS INTESTINO
-                refreshButton(buttonBiliar2, control.Bomba_Extracto_Biliar2.Estado);
-                refreshButton(buttonBiliar4, control.Bomba_Extracto_Biliar4.Estado);
-                refreshButton(buttonPancreatina, control.BombaPancreatinaIntestino.Estado);
-                refreshButton(buttonNaOH, control.BombaNaOHIntestino.Estado);
-                refreshButton(buttonBombaIntestino, control.BombaEntrada.Estado);
-                refreshButton(buttonBombaEntrada, control.BombaEntrada.Estado);
-                #endregion
-                #endregion
-
-                #region REFRESCAMOS GRÁFICAS DIGESTOR SUPLENTE
+                RefreshButton(buttonBiliar2, control.Bomba_Extracto_Biliar2.Estado);
+                RefreshButton(buttonBiliar4, control.Bomba_Extracto_Biliar4.Estado);
+                RefreshButton(buttonPancreatina, control.BombaPancreatinaIntestino.Estado);
+                RefreshButton(buttonNaOH, control.BombaNaOHIntestino.Estado);
+                RefreshButton(buttonBombaIntestino, control.BombaEntrada.Estado);
+                RefreshButton(buttonBombaEntrada, control.BombaEntrada.Estado);
 
                 GraficaPHE.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetroEstomago.PH);
                 GraficaPHI.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetroIntestino.PH);
-
-                #endregion
-
             }));
         }
 
-        public void REFRESH_GUI_COLON()                 //Refresca indicadores del Colon
+        public void RefreshColonGui()                 //Refresca indicadores del Colon
         {
             this.BeginInvoke((MethodInvoker)(() =>
             {
+                RefreshButton(buttonBombaIntestino, control.BombaEntrada.Estado);
+                RefreshButton(buttonBombaEntrada, control.BombaEntrada.Estado);
+                RefreshButton(buttonBombaPH0, control.BombaPH0.Estado);
+                RefreshButton(buttonBombaPH1, control.BombaPH1.Estado);
+                RefreshButton(buttonBombaPH2, control.BombaPH2.Estado);
+                RefreshButton(buttonBomba0_1, control.Bomba0_1.Estado);
+                RefreshButton(buttonBomba1_2, control.Bomba1_2.Estado);
+                RefreshButton(buttonBombaSalida, control.BombaSalida.Estado);
 
-                #region REFRESCAMOS BOMBAS
+                RefreshButton(buttonNivel0, control.SensorNivel0.Estado);
+                RefreshButton(buttonNivel1, control.SensorNivel1.Estado);
+                RefreshButton(buttonNivel2, control.SensorNivel2.Estado);
 
-                refreshButton(buttonBombaIntestino, control.BombaEntrada.Estado);
-                refreshButton(buttonBombaEntrada, control.BombaEntrada.Estado);
-                refreshButton(buttonBombaPH0, control.BombaPH0.Estado);
-                refreshButton(buttonBombaPH1, control.BombaPH1.Estado);
-                refreshButton(buttonBombaPH2, control.BombaPH2.Estado);
-                refreshButton(buttonBomba0_1, control.Bomba0_1.Estado);
-                refreshButton(buttonBomba1_2, control.Bomba1_2.Estado);
-                refreshButton(buttonBombaSalida, control.BombaSalida.Estado);
-
-                #endregion
-
-                #region REFRESCAMOS SENSORES DE NIVEL
-
-                refreshButton(buttonNivel0, control.SensorNivel0.Estado);
-                refreshButton(buttonNivel1, control.SensorNivel1.Estado);
-                refreshButton(buttonNivel2, control.SensorNivel2.Estado);
-
-                #endregion
-
-                #region GRAFICAMOS LOS PHS
 
                 GraficaPH0.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetro0.PH);
                 GraficaPH1.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetro1.PH);
                 GraficaPH2.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetro2.PH);
 
-                #endregion
 
-                #region REFRESCAMOS INDICADORES PH
                 labelPH0.Text = control.PHmetro0.PH.ToString("0.00");
                 labelPH1.Text = control.PHmetro1.PH.ToString("0.00");
                 labelPH2.Text = control.PHmetro2.PH.ToString("0.00");
@@ -326,13 +283,11 @@ namespace Digestor_Suplente_y_Colon
                 {
                     labelTipoControl2.Text = "false";
                 }
-                #endregion
-
             }));
 
         }
 
-        public void CLEAR_GRAPHS()
+        public void ClearGraphs()
         {
             //Digestor
             GraficaPHE.ClearCurve();
@@ -343,36 +298,15 @@ namespace Digestor_Suplente_y_Colon
             GraficaPH2.ClearCurve();
         }
 
-        #endregion
-
-        #region EVENTOS frmDigestoryColon
-
         private void frmDigestoryColonNew_Load(object sender, EventArgs e)
         {
-
-            #region ONLOAD COLON
             //buttonSTART.Enabled = true;
             //buttonSTOP.Enabled = true;
-            
-            #endregion
-
         }
 
         private void frmDigestoryColonNew_FormClosing(object sender, FormClosingEventArgs e)
         {
-            this.control.CLOSE_APPLICATION();
-        }
-
-        #region BUTTONS GENERAL
-
-        private void buttonSTART_Click(object sender, EventArgs e)
-        {
-            control.buttonSTART_Click();
-        }
-
-        private void buttonSTOP_Click(object sender, EventArgs e)
-        {
-            control.buttonSTOP_Click();
+            control.CLOSE_APPLICATION();
         }
         
         private void pictureBoxSTARTSTOP_Click(object sender, EventArgs e)
@@ -387,39 +321,25 @@ namespace Digestor_Suplente_y_Colon
                 control.buttonSTART_Click();
                 pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_toggle_on_240;
 
-                CLEAR_GRAPHS();
+                ClearGraphs();
             }
-        }
-
-        private void buttonBloqueoC_Click(object sender, EventArgs e)
-        {        
-            //if (buttonBloqueoC.Text == "PANTALLA DESBLOQUEADA")
-            //    buttonBloqueoC.Text = "PANTALLA BLOQUEADA";
-            //else
-            //    buttonBloqueoC.Text = "PANTALLA DESBLOQUEADA";
-            bloquearInterface();
-        }        
+        }    
 
         private void pictureBoxBloqueo_Click(object sender, EventArgs e)
         {
-            bloqueo = !bloqueo;
-            if (bloqueo)
-                pictureBoxBloqueo.Image = Properties.Resources.icons8_lock_240;
-            else
-                pictureBoxBloqueo.Image = Properties.Resources.icons8_padlock_240;
-            bloquearInterface();
+            BlockInterface();
         }
 
-        public void bloquearInterface()
+        public void BlockInterface()
         {
-            tabControl.Enabled = !bloqueo;
-            //buttonSTART.Enabled = !bloqueo;
-            //buttonSTOP.Enabled = !bloqueo;
-            pictureBoxSTARTSTOP.Enabled = !bloqueo;
-            //buttonMODO.Enabled = !bloqueo;
-            pictureBoxMODO.Enabled = !bloqueo;
-            //buttonConfigurar.Enabled = !bloqueo;
-            pictureBoxConfigurar.Enabled = !bloqueo;
+            tabControl.Enabled = !tabControl.Enabled;
+            pictureBoxSTARTSTOP.Enabled = !pictureBoxSTARTSTOP.Enabled;
+            pictureBoxMODO.Enabled = !pictureBoxMODO.Enabled;
+            pictureBoxConfigurar.Enabled = !pictureBoxConfigurar.Enabled;
+
+            pictureBoxBloqueo.Image = tabControl.Enabled ?
+                Properties.Resources.icons8_padlock_240 :
+                Properties.Resources.icons8_lock_240;
         }
 
         private void buttonMODO_Click(object sender, EventArgs e)
@@ -446,11 +366,6 @@ namespace Digestor_Suplente_y_Colon
         {
             control.buttonConfigurar_Click();
         }
-
-        #endregion
-
-        #region BUTTONS DIGESTOR
-
 
         private void buttonBombaCultivo_Click(object sender, EventArgs e)
         {
@@ -513,9 +428,6 @@ namespace Digestor_Suplente_y_Colon
         {
             control.buttonBombaEntrada_Click();
         }
-        #endregion
-
-        #region BUTTONS COLON
 
         private void buttonBombaEntrada_Click(object sender, EventArgs e)
         {
@@ -578,11 +490,5 @@ namespace Digestor_Suplente_y_Colon
         {
             control.labelTipoControl2_Click();
         }
-
-
-        #endregion
-
-        #endregion
-
     }
 }

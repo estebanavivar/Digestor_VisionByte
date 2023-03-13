@@ -666,22 +666,22 @@ namespace Digestor_Suplente_y_Colon
 
         public void CLEAR_GRAPHS()
         {
-            frmDigestoryColonNew.CLEAR_GRAPHS();
+            frmDigestoryColonNew.ClearGraphs();
         }
 
         public void REFRESH_GUI_GENERAL()
         {
-            frmDigestoryColonNew.REFRESH_GUI_GENERAL();
+            frmDigestoryColonNew.RefreshGuiGeneral();
         }
 
         public void REFRESH_GUI_DIGESTOR_SUPLENTE()     //Refresca indicadores Digestor Suplente
         {
-            frmDigestoryColonNew.REFRESH_GUI_DIGESTOR_SUPLENTE();
+            frmDigestoryColonNew.RefreshDigestorSuplenteGui();
         }
 
         public void REFRESH_GUI_COLON()                 //Refresca indicadores del Colon
         {
-            frmDigestoryColonNew.REFRESH_GUI_COLON();
+            frmDigestoryColonNew.RefreshColonGui();
         }
         
         public void RESTART()                           //Restart de ciclo
