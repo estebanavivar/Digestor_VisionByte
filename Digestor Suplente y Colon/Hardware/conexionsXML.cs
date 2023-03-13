@@ -8,40 +8,14 @@ using System.Globalization;
 
 namespace Digestor_Suplente_y_Colon
 {
-    class conexionsXML
+    class ConnectionsXML
     {
-        // Leemos un xml con diferentes secciones por cada accion y dentro de cada accion diferentes secciones con cada instruccion
-        /*                 
-            <Conexions>
-                <PHMetro>
-                    <Digestor>
-                        <USB name="PHmetroEstomago" value="2209745"/>
-                        <USB name="PHmetroIntestino" value="2208933"/>
-                    </Digestor>
-                    <Colon>
-                        <USB name="PHmetro1" value="2209744"/>
-                        <USB name="PHmetro2" value="2208932"/>
-                    </Colon>
-                </PHMetro>
-                <NIConexions>
-                    <Digestor>
-                        <Conexion name="BombaCultivo" simulacion="false" port="0" line="3"/>
-                        <Conexion name="BombaHClEstomago" simulacion="false" port="0" line="4"/>
-                    </Digestor>
-                    <Colon>
-                        <Conexion name="BombaPepsina" simulacion="false" port="1" line="7"/>
-                        <Conexion name="BombaEntrada" simulacion="false" port="1" line="0"/>
-                    </Colon>
-                </NIConexions>
-            </Conexions> 
-         */
-
-        public void createXML(string tempXML, List<Action> actions)
+        public void CreateXML(string tempXML, List<Action> actions)
         {
-
+            // TODO
         }
 
-        public Conexions loadXML(string tempXML)
+        public Conexions LoadXML(string tempXML)
         {
             List<ConexionUSB> conexionsUSB = new List<ConexionUSB>();
             List<ConexionNI> conexionsNI = new List<ConexionNI>();

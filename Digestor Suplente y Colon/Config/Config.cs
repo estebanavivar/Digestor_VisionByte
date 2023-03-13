@@ -8,19 +8,19 @@ using System.Globalization;
 
 namespace Digestor_Suplente_y_Colon
 {
-    public static class ClassConfig
+    public static class Config
     {
 
         public static string configIOFile;
 
-        public static void loadConfig()
+        public static void LoadConfig()
         {
             //minTemp = Convert.ToInt32(ConfigurationManager.AppSettings["minTemp"].ToString());
 
             configIOFile = ConfigurationManager.AppSettings["configIOFile"].ToString();
         }
 
-        public static void saveConfig()
+        public static void SaveConfig()
         {
 
             UpdateAppSettings("configIOFile", configIOFile);

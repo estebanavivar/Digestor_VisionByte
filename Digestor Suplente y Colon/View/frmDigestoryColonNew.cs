@@ -33,7 +33,7 @@ namespace Digestor_Suplente_y_Colon
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
 
-            ClassConfig.loadConfig();
+            Config.LoadConfig();
 
             control = new Control(this);
             #region GENERACIÓN E INICIALIZACIÓN DE ZEDGRAPHS

@@ -12,20 +12,14 @@ namespace Digestor_Suplente_y_Colon
 {
     public class NIDO : IDisposable
     {
-
-        #region FIELDS AND VARIABLES
-
         public int output_timing_ms = 1;                        //Duración activación salidas para threads de temporización
         public string lines;                                    //sttring de selección de linea y puerto de NI
         public String Nombre;                                   //Nombre de la Digital Output
         
-        Boolean Simulacion;                                     //true=>simulamos false=>proceso real
-        public Boolean Estado;                                  //true=> DO=1 false=> DO=0
-		
-        
+        bool Simulacion;                                     //true=>simulamos false=>proceso real
+        public bool Estado;                                  //true=> DO=1 false=> DO=0
        
-        public Boolean temporizando;                            //true=> temporizando false=> no temporizando
-       
+        public bool temporizando;                            //true=> temporizando false=> no temporizando
       
         private Task TareaSalidaDigital;                        //Tarea Gestión Salidas digitales básico
         private DigitalSingleChannelWriter ChannelValvula;      //Canal Salida Digital básico
@@ -34,10 +28,6 @@ namespace Digestor_Suplente_y_Colon
         Thread Retardo;                                         //Thread para activar NIDO con retardo
 
         int delay_acceso_tarjeta;                               //Variable de delay para asegurarse que la tarjeta está libre
-
-        #endregion
-
-        #region CONSTRUCTOR
 
         public NIDO(string Nombre_, Boolean Simulacion_, int Device_, int Port_, int Line_)
         {
@@ -48,10 +38,6 @@ namespace Digestor_Suplente_y_Colon
 
             InitNIDAQ(Device_, Port_, Line_);
         }
-
-        #endregion
-
-        #region METHODS
 
         //Init DO
         public void InitNIDAQ(int Device, int Port, int line)
@@ -128,9 +114,6 @@ namespace Digestor_Suplente_y_Colon
         	this.SetDO(estaDO);
             Estado = estaDO;
         }
-        #endregion
-
-        #region EVENTS
 
         public void Activacion_Temporizar()
         {
@@ -160,10 +143,6 @@ namespace Digestor_Suplente_y_Colon
 
         }
 
-        #endregion
-
-        #region IDisposable Members
-
         //Dispose de la DO
         public void Dispose()
         {
@@ -179,26 +158,17 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        #endregion
-
-        #region IDisposable Members
-
         void IDisposable.Dispose()
         {
             throw new NotImplementedException();
         }
-
-        #endregion
     }
 
     public class NIDI : IDisposable
     {
-
-        #region FIELDS AND VARIABLES
-
-        public String Nombre;                                          //Nombre de la válvula
-        Boolean Simulacion;                                     //true=>simulamos false=>proceso real
-        public Boolean Estado;                                         //true=> abierta false=> cerrada
+        public string Nombre;                                          //Nombre de la válvula
+        bool Simulacion;                                     //true=>simulamos false=>proceso real
+        public bool Estado;                                         //true=> abierta false=> cerrada
 
         int Device;                                             //NiDAQ device
         int Port;                                               //NiDAQ Port
@@ -220,12 +190,6 @@ namespace Digestor_Suplente_y_Colon
         public delegate void ProcesadoInterrupcion1(object sender, EventArgs e);             //Delegate PRocesado
         public event ProcesadoInterrupcion1 DisparoFalling;
 
-
-
-        #endregion
-
-        #region CONSTRUCTOR
-
         public NIDI(string Nombre_, Boolean Simulacion_, int Device_, int Port_, int Line_)
         {
             Nombre = Nombre_;
@@ -234,10 +198,6 @@ namespace Digestor_Suplente_y_Colon
 
             InitNIDAQ(Device_, Port_, Line_);
         }
-
-        #endregion
-
-        #region METHODS
 
         public void InitNIDAQ(int Device, int Port, int line)
          {
@@ -310,14 +270,6 @@ namespace Digestor_Suplente_y_Colon
             oThread.Abort();
         }
 
-        #endregion
-
-        #region EVENTS
-
-        #endregion
-
-        #region IDisposable Members
-
         //Dispose de la DI
         public void Dispose()
         {
@@ -326,14 +278,10 @@ namespace Digestor_Suplente_y_Colon
                 TareaEntradaDigital.Dispose();
             }
         }
-
-        #endregion
     }
 
     public class NIAO : IDisposable
     {
-        #region FIELDS AND VARIABLES
-
         public String Nombre;                                                   //Nombre de la Digital Output
         public Boolean Simulacion;                                              //true=>simulamos false=>proceso real
         public Boolean Estado;                                                  //true=> DO=1 false=> DO=0
@@ -342,11 +290,6 @@ namespace Digestor_Suplente_y_Colon
         private Task TareaSalidaAnalogica;                               //Tarea Gestión Entradas analógicas
         private AnalogSingleChannelWriter ChannelSalidaAnalogica;       //Canal Salida Digital
 
-
-        #endregion
-
-        #region CONSTRUCTOR
-
         public NIAO(string Nombre_, Boolean Simumlacion_, int Device_, int ai_)
         {
             Nombre = Nombre_;
@@ -354,10 +297,6 @@ namespace Digestor_Suplente_y_Colon
 
             InitNIDAQ(Device_, ai_);
         }
-
-        #endregion
-
-        #region METHODS
 
         public void InitNIDAQ(int Device, int ao)//"Dev1/ao0"
         {
@@ -387,14 +326,6 @@ namespace Digestor_Suplente_y_Colon
             return Voltaje_;
         }
 
-        #endregion
-
-        #region EVENTS
-
-        #endregion
-
-        #region IDisposable Members
-
         public void Dispose()
         {
             if (TareaSalidaAnalogica != null)
@@ -402,16 +333,10 @@ namespace Digestor_Suplente_y_Colon
                 TareaSalidaAnalogica.Dispose();
             }
         }
-
-        #endregion
-
-
     }
 
     public class NIAI : IDisposable
     {
-        #region FIELDS AND VARIABLES
-
         String Nombre;                                                   //Nombre de la Digital Output
         Boolean Simulacion;                                              //true=>simulamos false=>proceso real
         Boolean Estado;                                                  //true=> DO=1 false=> DO=0
@@ -426,10 +351,6 @@ namespace Digestor_Suplente_y_Colon
         private Task TareaEntradaAnalogica;                               //Tarea Gestión Entradas analógicas
         private AnalogSingleChannelReader ChannelEntradaAnalogica;       //Canal Salida Digital
 
-        #endregion
-
-        #region CONSTRUCTOR
-
         public NIAI(string Nombre_, Boolean Simulacion_, int Device_, int ai_,bool Rse_Differential_)
         {
             A = 1;                  //Debemos calibrar sensor para obtener información útil y NO voltaje
@@ -440,10 +361,6 @@ namespace Digestor_Suplente_y_Colon
 
             InitNIDAQ(Device_, ai_,Rse_Differential_);
         }
-
-        #endregion
-
-        #region METHODS
 
         public void InitNIDAQ(int Device, int ai, bool Rse_Diferential_)//"Dev1/ai"
         {
@@ -508,14 +425,6 @@ namespace Digestor_Suplente_y_Colon
 
         }
 
-        #endregion
-
-        #region EVENTS
-
-        #endregion
-
-        #region IDisposable Members
-
         public void Dispose()
         {
             if (TareaEntradaAnalogica != null)
@@ -523,15 +432,11 @@ namespace Digestor_Suplente_y_Colon
                 TareaEntradaAnalogica.Dispose();
             }
         }
-
-        #endregion
     }
 
     public class NIDOArray : IDisposable
     {
         //esta clase activa/desactiva NIDOs en array en lugar de individualmente
-
-        #region FIELDS
 
         public String Nombre;                       //Nombre del array Digital Output
         public int Device;                          //NI DEvice
@@ -546,9 +451,6 @@ namespace Digestor_Suplente_y_Colon
         public DigitalSingleChannelWriter writer;   //Writer de outputs
         public DigitalSingleChannelReader reader;	//Reader de outputs	
         Thread oThreadNIDOArray;                    //Thred de activación con retardo y timing
-        #endregion
-        
-        #region CONSTRUCTOR
 
         public NIDOArray(string Nombre_,int Device_, int Port_)
         {
@@ -557,11 +459,7 @@ namespace Digestor_Suplente_y_Colon
             Port = Port_;
             Device_Port = "Dev" + Device_.ToString() + "/port" + Port.ToString();
     
-        }
-
-        #endregion
-
-        #region METHODS       
+        }       
 		
         public int GetNIDOArray()
         {
@@ -631,10 +529,6 @@ namespace Digestor_Suplente_y_Colon
             writer.WriteSingleSamplePort(true, Valor);      //Activación de salidas
             
         }
-       
-        #endregion
-
-        #region IDisposable Members
 
         //Dispose de la DO
         public void Dispose()
@@ -655,16 +549,9 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        #endregion
-
-        #region IDisposable Members
-
         void IDisposable.Dispose()
         {
             throw new NotImplementedException();
         }
-
-        #endregion
     }
-
 }

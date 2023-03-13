@@ -12,9 +12,6 @@ namespace Digestor_Suplente_y_Colon
 {
     public class Control
     {
-        #region FIELDS frm frmDigestoryColon
-
-        #region VARIABLES COMUNES
         private frmDigestoryColonNew frmDigestoryColonNew = null;
         private frmConfiguration frmConfiguration = null;
         public bool Start_Colon = false;        
@@ -29,9 +26,9 @@ namespace Digestor_Suplente_y_Colon
         public int NumeroCiclo = 0;                             //Número de ciclo del proceso (1 ciclo cada 8 horas)
         List<Action> listActions = new List<Action>();
         public string tituloAcciones = "No seleccionado";
-        actionsXML manageXML = new actionsXML();
+        ActionsXML manageXML = new ActionsXML();
         Conexions conexions;
-        conexionsXML conexionsXML = new conexionsXML();
+        ConnectionsXML conexionsXML = new ConnectionsXML();
 
         CodeTimeChecker CTCTimerT;      //Checker del TimerT de periodo de proceso
         CodeTimeChecker CTCTimerRefresh;//Checker del Timerrefresh 
@@ -41,9 +38,6 @@ namespace Digestor_Suplente_y_Colon
         public DateTime timeNextAction;
         public DateTime timeFinCiclo;        
         System.Timers.Timer TimerT2 = new System.Timers.Timer(700);      
-        #endregion
-        
-        #region DECLARACIÓN DE LOGGERS
 
         //Logger Digestor Suplente
         Logger LoggerDigestorSuplente;                     //Objeto logger digestor Suplente
@@ -58,10 +52,6 @@ namespace Digestor_Suplente_y_Colon
         string[] FieldsColon = new string[20];                  //Array string con los 19 campos del colon a registrar
 
         string[] RegistroColonT = new string[120];              //Array con los 19 registros del periodo de muestreo T
-
-        #endregion
-
-        #region DECLARACIÓN DE OBJETOS DIGESTOR/COLON
 
         //Objetos Digestor Suplente
         public Portavo PHmetroEstomago;                 //Phmetro USB Estómago
@@ -130,16 +120,10 @@ namespace Digestor_Suplente_y_Colon
         public NIDO BombaPH0;                           //Bomba control PH0 Colon ascendente
         public NIDO BombaPH1;                           //Bomba control PH1 Colon transversal
         public NIDO BombaPH2;                           //Bomba control PH2 Colon descendente
-
-        #endregion
-
-        #endregion
                
         // Instanciamos las bombas y phmetros segun el archivo de deficion del equipo (pines Bombas, caracteristicas Bombas, id pHmetro...)        
         public void defineIO()
         {           
-            #region INSTANCIACIÓN ACTUADORES NI
-
             Console.WriteLine("1 Instanciamos Actuadores NI");
 
 
@@ -148,7 +132,6 @@ namespace Digestor_Suplente_y_Colon
                 ConexionNI conexionNI = conexions.conexionsNI[i];
                 switch (conexionNI.name)
                 {
-                    #region CASE BOMBAS ON/OFF
                     case "BombaCultivo":
                         BombaCultivo = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
@@ -200,9 +183,7 @@ namespace Digestor_Suplente_y_Colon
                     case "BombaPH2":
                         BombaPH2 = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    #endregion
 
-                    #region CASE BOMBAS VOLTAJE
                     case "Vaciado_Estomago_Auto_Manual":
                         Vaciado_Estomago_Auto_Manual = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
@@ -227,9 +208,7 @@ namespace Digestor_Suplente_y_Colon
                     case "Bomba_Vaciado_Intestino":
                         Bomba_Vaciado_Intestino = new BombaVaciado("Intestino", conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.line, Vaciado_Intestino_Auto_Manual, Vaciado_Intestino_Stop_Start, Vaciado_Intestino_Sentido_Giro);
                         break;
-                    #endregion
 
-                    #region Niveles
                     case "SensorNivel0":
                         SensorNivel0 = new NIDI(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
@@ -239,7 +218,6 @@ namespace Digestor_Suplente_y_Colon
                     case "SensorNivel2":
                         SensorNivel2 = new NIDI(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                        #endregion
                 }
             }
 
@@ -263,17 +241,9 @@ namespace Digestor_Suplente_y_Colon
                 }
             }
 
-            #endregion
-
-            #region INSTANCIA DE CONTROLES DE NIVEL
-
             MiControlNivel0 = new ControlNivel(Bomba0_1, SensorNivel0, 1000);
             MiControlNivel1 = new ControlNivel(Bomba1_2, SensorNivel1, 1000);
             MiControlNivel2 = new ControlNivel(BombaSalida, SensorNivel2, 1000);
-
-            #endregion
-
-            #region INSTANCIACIÓN DE SENSORES PHMETRO USB (ANTES SERIE)
 
             Console.WriteLine("3 Instanciamos Phmetros USB");
 
@@ -282,7 +252,6 @@ namespace Digestor_Suplente_y_Colon
                 ConexionUSB conexionUSB = conexions.conexionsUSB[i];
                 switch (conexionUSB.name)
                 {
-                    #region phMetros
                     case "PHmetroEstomago":
                         PHmetroEstomago = new Portavo(conexionUSB.serialNumber);
                         MiControlPHEstomago_tipo = conexionUSB.tipoControl;
@@ -303,12 +272,8 @@ namespace Digestor_Suplente_y_Colon
                         PHmetro2 = new Portavo(conexionUSB.serialNumber);
                         MiControlPH2_tipo = conexionUSB.tipoControl;
                         break;
-                        #endregion
                 }
             }
-            #endregion
-
-            #region CONECTAR PHMETROS
 
             PHmetroEstomago.Conectar();
             PHmetroIntestino.Conectar();
@@ -316,17 +281,11 @@ namespace Digestor_Suplente_y_Colon
             PHmetro1.Conectar();
             PHmetro2.Conectar();
 
-            #endregion
-
-            #region INSTANCIA CONTROLES DE PH
-
             MiControlPH0 = new ControlPHSerie(BombaPH0, PHmetro0, 1000, PHC0, MiControlPH0_tipo);
             MiControlPH1 = new ControlPHSerie(BombaPH1, PHmetro1, 1000, PHC1, MiControlPH1_tipo);
             MiControlPH2 = new ControlPHSerie(BombaPH2, PHmetro2, 1000, PHC2, MiControlPH2_tipo);
             MiControlPHEstomago = new ControlPHSerie(BombaHClEstomago, PHmetroEstomago, 1000, PHE, MiControlPHEstomago_tipo);
             MiControlPHIntestino = new ControlPHSerie(BombaNaOHIntestino, PHmetroIntestino, 1000, PHI, MiControlPHIntestino_tipo);
-                       
-            #region INSTANCIAMOS LOGGER
 
             FieldsDigestorSuplente[0] = "Id";
             FieldsDigestorSuplente[1] = BombaCultivo.Nombre;
@@ -364,10 +323,6 @@ namespace Digestor_Suplente_y_Colon
             FieldsColon[17] = "Ciclo";
             FieldsColon[18] = "Hora";
             FieldsColon[19] = "Fecha";
-
-            #endregion
-
-            #endregion
         }
 
 
@@ -379,7 +334,7 @@ namespace Digestor_Suplente_y_Colon
             CTCTimerRefresh = new CodeTimeChecker("TimerRefresh");
 
             #region CARGAMOS CONFIGURACIÓN DEL DIGESTOR SUPLENTE Y DEL COLON
-            conexions = conexionsXML.loadXML(ClassConfig.configIOFile);
+            conexions = conexionsXML.LoadXML(Config.configIOFile);
             defineIO();
             #endregion
 

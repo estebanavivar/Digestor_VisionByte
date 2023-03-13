@@ -1,15 +1,9 @@
 ﻿using System;
-using System.Configuration;
-using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Data;
 using System.Drawing;
 using System.Linq;
-using System.Text;
 using System.IO;
-
-using NationalInstruments;              //National instruments y NIDAQ
 using ZedGraph;
 
 using System.Threading;
@@ -55,7 +49,7 @@ namespace Digestor_Suplente_y_Colon
         public ConexionNI(string Name, bool Simulacion, int NI_DEVICE, int Port, int Line)
         {
             name = Name;
-            simulacion = Simulacion;
+            simulacion = true;
             ni_device = NI_DEVICE;
             port = Port;
             line = Line;
@@ -833,7 +827,7 @@ namespace Digestor_Suplente_y_Colon
 
         public void CreateFile()
         {
-
+            Directory.CreateDirectory(path);
             StreamWriter writer = File.CreateText(path + FileName);
 
 

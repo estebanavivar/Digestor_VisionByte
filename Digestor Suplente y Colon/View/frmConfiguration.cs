@@ -16,7 +16,7 @@ namespace Digestor_Suplente_y_Colon
     {
 
         public List<Action> listActions = new List<Action>();
-        actionsXML manageXML = new actionsXML();
+        ActionsXML manageXML = new ActionsXML();
         public Control control;
         string fileName;
         public string titulo;
@@ -87,7 +87,7 @@ namespace Digestor_Suplente_y_Colon
             if (theDialog.ShowDialog() == DialogResult.OK)
             {
                 string Path = theDialog.FileName;
-                listActions = manageXML.loadXML(Path, out titulo);
+                listActions = manageXML.LoadXML(Path, out titulo);
                 fileName = theDialog.FileName;
 
                 label1.Text = fileName;
@@ -118,8 +118,8 @@ namespace Digestor_Suplente_y_Colon
             if (savefile.ShowDialog() == DialogResult.OK)
             {
                 string content = richTextBox1.Text;
-                listActions = manageXML.string2XML(content, out titulo);
-                manageXML.createXML(savefile.FileName, listActions, titulo);
+                listActions = manageXML.String2XML(content, out titulo);
+                manageXML.CreateXML(savefile.FileName, listActions, titulo);
             }
 
         }
@@ -176,7 +176,7 @@ namespace Digestor_Suplente_y_Colon
 
             listActions[actionModify.ID - 1] = actionModify;
                         
-            richTextBox1.Text = manageXML.actions2String(listActions, titulo);
+            richTextBox1.Text = manageXML.Actions2String(listActions, titulo);
         }
     }
     
