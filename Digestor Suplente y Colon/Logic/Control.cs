@@ -325,7 +325,6 @@ namespace Digestor_Suplente_y_Colon
             FieldsColon[19] = "Fecha";
         }
 
-
         public Control(frmDigestoryColonNew main)
         {
             frmDigestoryColonNew = main;
@@ -340,7 +339,6 @@ namespace Digestor_Suplente_y_Colon
             TimerT2.Interval = 700; // Check the action each 700 ms (dont lose any second)
             TimerT2.Start();
         }
-
 
         public void controlBombaONOFF(NIDO bombaONOFF, Instruction instruction)
         {
@@ -884,7 +882,6 @@ namespace Digestor_Suplente_y_Colon
 
             MessageBox.Show("PROCESO PARADO");
         }
-
         
         public void buttonSTART_Click()
         {
@@ -947,11 +944,6 @@ namespace Digestor_Suplente_y_Colon
                 Modo = !Modo;
             else
                 MessageBox.Show("PROCESO EN EJECUCION");
-        }
-
-        public void buttonNiñoAdulto_Click()
-        {
-            AdultoNiño = !AdultoNiño;
         }
 
         public void buttonConfigurar_Click()
