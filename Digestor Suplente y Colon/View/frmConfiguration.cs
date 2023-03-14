@@ -9,7 +9,7 @@ namespace Digestor_Suplente_y_Colon
     {
 
         public List<Action> listActions = new List<Action>();
-        ActionsXML manageXML = new ActionsXML();
+        RecipesManager manageXML = new RecipesManager();
         public Control control;
         string fileName;
         public string titulo;

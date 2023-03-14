@@ -15,10 +15,10 @@ namespace Digestor_Suplente_y_Colon
             // TODO
         }
 
-        public Conexions LoadXML(string tempXML)
+        public Connections LoadXML(string tempXML)
         {
-            List<ConexionUSB> conexionsUSB = new List<ConexionUSB>();
-            List<ConexionNI> conexionsNI = new List<ConexionNI>();
+            List<USBConnection> conexionsUSB = new List<USBConnection>();
+            List<NIConnection> conexionsNI = new List<NIConnection>();
             List<BombaVaciadoCalibracion> bombasVaciadoCalibracion = new List<BombaVaciadoCalibracion>();
 
             XmlDocument xmldoc = new XmlDocument();
@@ -34,7 +34,7 @@ namespace Digestor_Suplente_y_Colon
                 if (nodeListUSB[i].Attributes["tipoControl"].Value == "true")
                     tipoControl = true;
 
-                conexionsUSB.Add(new ConexionUSB(name, serialNumber,tipoControl));
+                conexionsUSB.Add(new USBConnection(name, serialNumber,tipoControl));
             }
 
             // Select nodes by TagName  
@@ -50,7 +50,7 @@ namespace Digestor_Suplente_y_Colon
                 int port = Convert.ToInt32(nodeListNI[i].Attributes["port"].Value); ;
                 int line = Convert.ToInt32(nodeListNI[i].Attributes["line"].Value); ;
 
-                conexionsNI.Add(new ConexionNI(name, simulacion, ni_device, port, line));
+                conexionsNI.Add(new NIConnection(name, simulacion, ni_device, port, line));
             }
 
             // Select nodes by TagName  
@@ -67,7 +67,7 @@ namespace Digestor_Suplente_y_Colon
                 bombasVaciadoCalibracion.Add(new BombaVaciadoCalibracion(name, mrpm, nrpm, mcaudal, ncaudal));
             }
 
-            Conexions conexions = new Conexions(conexionsUSB, conexionsNI, bombasVaciadoCalibracion);
+            Connections conexions = new Connections(conexionsUSB, conexionsNI, bombasVaciadoCalibracion);
             return conexions;
         }
 

@@ -110,13 +110,20 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Config\Config.cs" />
-    <Compile Include="Hardware\conexionsXML.cs" />
-    <Compile Include="Comun.cs" />
-    <Compile Include="Control.cs" />
+    <Compile Include="Config\Logger.cs" />
+    <Compile Include="Hardware\BombaVaciado.cs" />
+    <Compile Include="Hardware\Connection\ConnectionsXML.cs" />
+    <Compile Include="Logic\Recipes\Recipes.cs" />
+    <Compile Include="Logic\Control.cs" />
+    <Compile Include="Hardware\Connection\Connections.cs" />
+    <Compile Include="Hardware\Controllers\LevelController.cs" />
+    <Compile Include="Hardware\Controllers\PHMeterController.cs" />
     <Compile Include="Hardware\NationalInstruments\NIAI.cs" />
     <Compile Include="Hardware\NationalInstruments\NIAO.cs" />
     <Compile Include="Hardware\NationalInstruments\NIDI.cs" />
     <Compile Include="Hardware\NationalInstruments\NIDO.cs" />
+    <Compile Include="Hardware\Pumps\PumpsConfiguration.cs" />
+    <Compile Include="Logic\CodeTimeChecker.cs" />
     <Compile Include="View\frmConfiguration.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -135,7 +142,8 @@
     <Compile Include="View\frmTestBombaVaciado.designer.cs">
       <DependentUpon>frmTestBombaVaciado.cs</DependentUpon>
     </Compile>
-    <Compile Include="XMLBuilder\actionsXML.cs" />
+    <Compile Include="View\ZedGraph.cs" />
+    <Compile Include="Logic\Recipes\RecipesManager.cs" />
     <Compile Include="Hardware\Pumps\Portavo.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

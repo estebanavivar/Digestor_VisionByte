@@ -5,7 +5,7 @@ using System.Xml;
 
 namespace Digestor_Suplente_y_Colon
 {
-    class ActionsXML
+    class RecipesManager
     {
         public void CreateXML(string tempXML, List<Action> actions, string titulo)
         {
@@ -177,7 +177,6 @@ namespace Digestor_Suplente_y_Colon
             return actions;
         }
 
-        #region Ejemplos base
 
         public void addNode(string tempXml)
         {
@@ -285,7 +284,5 @@ namespace Digestor_Suplente_y_Colon
                 var Name = node.Attributes["Name"].Value;
             }
         }
-        #endregion
-
     }
 }

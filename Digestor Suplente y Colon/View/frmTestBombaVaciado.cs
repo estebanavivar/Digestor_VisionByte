@@ -19,10 +19,10 @@ namespace Digestor_Suplente_y_Colon
             BombaTension = BombaTension_;
 
             labelNombre.Text = MiBombaVaciado.Name;
-            labelmrpm.Text = MiBombaVaciado.mrpm.ToString();
-            labelnrpm.Text = MiBombaVaciado.nrpm.ToString();
-            labelmcaudal.Text = MiBombaVaciado.mcaudal.ToString();
-            labelncaudal.Text = MiBombaVaciado.ncaudal.ToString();
+            labelmrpm.Text = MiBombaVaciado.Mrpm.ToString();
+            labelnrpm.Text = MiBombaVaciado.Nrpm.ToString();
+            labelmcaudal.Text = MiBombaVaciado.Mcaudal.ToString();
+            labelncaudal.Text = MiBombaVaciado.Ncaudal.ToString();
         }
 
         private void buttonStart_Click(object sender, EventArgs e)
@@ -30,10 +30,10 @@ namespace Digestor_Suplente_y_Colon
             try
             {
                 double Voltaje = Convert.ToDouble(textBoxVoltaje.Text);
-                MiBombaVaciado.SetVoltaje(Voltaje);
+                MiBombaVaciado.SetVoltage(Voltaje);
                 BombaTension.SetDO(true);           
-                labelrpm.Text = MiBombaVaciado.rpm.ToString();
-                labelCaudal.Text = MiBombaVaciado.caudal.ToString();
+                labelrpm.Text = MiBombaVaciado.GetRpm().ToString();
+                labelCaudal.Text = MiBombaVaciado.GetCaudal().ToString();
                 MiBombaVaciado.Start();
             }
             catch

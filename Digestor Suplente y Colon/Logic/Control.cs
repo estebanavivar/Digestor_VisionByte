@@ -26,8 +26,8 @@ namespace Digestor_Suplente_y_Colon
         public int NumeroCiclo = 0;                             //Número de ciclo del proceso (1 ciclo cada 8 horas)
         List<Action> listActions = new List<Action>();
         public string tituloAcciones = "No seleccionado";
-        ActionsXML manageXML = new ActionsXML();
-        Conexions conexions;
+        RecipesManager manageXML = new RecipesManager();
+        Connections conexions;
         ConnectionsXML conexionsXML = new ConnectionsXML();
 
         CodeTimeChecker CTCTimerT;      //Checker del TimerT de periodo de proceso
@@ -60,8 +60,8 @@ namespace Digestor_Suplente_y_Colon
         public double PHE;                              //Phmetro USB Estómago
         public double PHI;                              //Phmetro USB Intestino
 
-        public ControlPHSerie MiControlPHEstomago;      //Thread de control PHE
-        public ControlPHSerie MiControlPHIntestino;     //Thread de control PHI
+        public PHMeterController MiControlPHEstomago;      //Thread de control PHE
+        public PHMeterController MiControlPHIntestino;     //Thread de control PHI
 
         public bool MiControlPHEstomago_tipo;           //Thread de control PHE
         public bool MiControlPHIntestino_tipo;          //Thread de control PHI
@@ -97,9 +97,9 @@ namespace Digestor_Suplente_y_Colon
         public double PHC1;                             //Phmetro USB Colon transversal
         public double PHC2;                             //Phmetro USB Colon descendente
 
-        public ControlPHSerie MiControlPH0;             //Thread de control PH del tanque0 Colon Ascendente
-        public ControlPHSerie MiControlPH1;             //Thread de control PH del tanque1 Colon transversal
-        public ControlPHSerie MiControlPH2;             //Thread de control PH del tanque2 colon descendente
+        public PHMeterController MiControlPH0;             //Thread de control PH del tanque0 Colon Ascendente
+        public PHMeterController MiControlPH1;             //Thread de control PH del tanque1 Colon transversal
+        public PHMeterController MiControlPH2;             //Thread de control PH del tanque2 colon descendente
 
         public bool MiControlPH0_tipo;                  //Thread de control PH del tanque0 Colon Ascendente
         public bool MiControlPH1_tipo;                  //Thread de control PH del tanque1 Colon transversal
@@ -109,9 +109,9 @@ namespace Digestor_Suplente_y_Colon
         public NIDI SensorNivel1;                       //Sensor nivel 1 Colon tranversal
         public NIDI SensorNivel2;                       //Sensor nivel 2 Colon descendente
 
-        public ControlNivel MiControlNivel0;            //Thread de control Nivel del tanque0 Colon Ascendente
-        public ControlNivel MiControlNivel1;            //Thread de control Nivel del tanque1 Colon transversal
-        public ControlNivel MiControlNivel2;            //Thread de control Nivel del tanque2 Colon descendente
+        public LevelController MiControlNivel0;            //Thread de control Nivel del tanque0 Colon Ascendente
+        public LevelController MiControlNivel1;            //Thread de control Nivel del tanque1 Colon transversal
+        public LevelController MiControlNivel2;            //Thread de control Nivel del tanque2 Colon descendente
 
         public NIDO BombaEntrada;                       //Bomba de entrada al colon BombaVaciado intestino tension
         public NIDO Bomba0_1;                           //Bomba trasvase 0==>1
@@ -129,7 +129,7 @@ namespace Digestor_Suplente_y_Colon
 
             for (int i = 0; i < conexions.conexionsNI.Count; i++)
             {
-                ConexionNI conexionNI = conexions.conexionsNI[i];
+                NIConnection conexionNI = conexions.conexionsNI[i];
                 switch (conexionNI.name)
                 {
                     case "BombaCultivo":
@@ -227,29 +227,29 @@ namespace Digestor_Suplente_y_Colon
                 switch (bombaVaciadoCalibracion.name)
                 {
                     case "Bomba_Vaciado_Estomago":
-                        Bomba_Vaciado_Estomago.mrpm = bombaVaciadoCalibracion.mrpm;
-                        Bomba_Vaciado_Estomago.nrpm = bombaVaciadoCalibracion.nrpm;
-                        Bomba_Vaciado_Estomago.mcaudal = bombaVaciadoCalibracion.mcaudal;
-                        Bomba_Vaciado_Estomago.ncaudal = bombaVaciadoCalibracion.ncaudal;
+                        Bomba_Vaciado_Estomago.Mrpm = bombaVaciadoCalibracion.mrpm;
+                        Bomba_Vaciado_Estomago.Nrpm = bombaVaciadoCalibracion.nrpm;
+                        Bomba_Vaciado_Estomago.Mcaudal = bombaVaciadoCalibracion.mcaudal;
+                        Bomba_Vaciado_Estomago.Ncaudal = bombaVaciadoCalibracion.ncaudal;
                         break;
                     case "Bomba_Vaciado_Intestino":
-                        Bomba_Vaciado_Intestino.mrpm = bombaVaciadoCalibracion.mrpm;
-                        Bomba_Vaciado_Intestino.nrpm = bombaVaciadoCalibracion.nrpm;
-                        Bomba_Vaciado_Intestino.mcaudal = bombaVaciadoCalibracion.mcaudal;
-                        Bomba_Vaciado_Intestino.ncaudal = bombaVaciadoCalibracion.ncaudal;
+                        Bomba_Vaciado_Intestino.Mrpm = bombaVaciadoCalibracion.mrpm;
+                        Bomba_Vaciado_Intestino.Nrpm = bombaVaciadoCalibracion.nrpm;
+                        Bomba_Vaciado_Intestino.Mcaudal = bombaVaciadoCalibracion.mcaudal;
+                        Bomba_Vaciado_Intestino.Ncaudal = bombaVaciadoCalibracion.ncaudal;
                         break;    
                 }
             }
 
-            MiControlNivel0 = new ControlNivel(Bomba0_1, SensorNivel0, 1000);
-            MiControlNivel1 = new ControlNivel(Bomba1_2, SensorNivel1, 1000);
-            MiControlNivel2 = new ControlNivel(BombaSalida, SensorNivel2, 1000);
+            MiControlNivel0 = new LevelController(Bomba0_1, SensorNivel0, 1000);
+            MiControlNivel1 = new LevelController(Bomba1_2, SensorNivel1, 1000);
+            MiControlNivel2 = new LevelController(BombaSalida, SensorNivel2, 1000);
 
             Console.WriteLine("3 Instanciamos Phmetros USB");
 
             for (int i = 0; i < conexions.conexionsUSB.Count; i++)
             {
-                ConexionUSB conexionUSB = conexions.conexionsUSB[i];
+                USBConnection conexionUSB = conexions.conexionsUSB[i];
                 switch (conexionUSB.name)
                 {
                     case "PHmetroEstomago":
@@ -281,11 +281,11 @@ namespace Digestor_Suplente_y_Colon
             PHmetro1.Conectar();
             PHmetro2.Conectar();
 
-            MiControlPH0 = new ControlPHSerie(BombaPH0, PHmetro0, 1000, PHC0, MiControlPH0_tipo);
-            MiControlPH1 = new ControlPHSerie(BombaPH1, PHmetro1, 1000, PHC1, MiControlPH1_tipo);
-            MiControlPH2 = new ControlPHSerie(BombaPH2, PHmetro2, 1000, PHC2, MiControlPH2_tipo);
-            MiControlPHEstomago = new ControlPHSerie(BombaHClEstomago, PHmetroEstomago, 1000, PHE, MiControlPHEstomago_tipo);
-            MiControlPHIntestino = new ControlPHSerie(BombaNaOHIntestino, PHmetroIntestino, 1000, PHI, MiControlPHIntestino_tipo);
+            MiControlPH0 = new PHMeterController(BombaPH0, PHmetro0, 1000, PHC0, MiControlPH0_tipo);
+            MiControlPH1 = new PHMeterController(BombaPH1, PHmetro1, 1000, PHC1, MiControlPH1_tipo);
+            MiControlPH2 = new PHMeterController(BombaPH2, PHmetro2, 1000, PHC2, MiControlPH2_tipo);
+            MiControlPHEstomago = new PHMeterController(BombaHClEstomago, PHmetroEstomago, 1000, PHE, MiControlPHEstomago_tipo);
+            MiControlPHIntestino = new PHMeterController(BombaNaOHIntestino, PHmetroIntestino, 1000, PHI, MiControlPHIntestino_tipo);
 
             FieldsDigestorSuplente[0] = "Id";
             FieldsDigestorSuplente[1] = BombaCultivo.Name;
@@ -361,7 +361,7 @@ namespace Digestor_Suplente_y_Colon
         {
             // Accion de la bombaEstomago y traduccion del resto de instrucciones ON/OFF Caudal Sentido...
             if (instruction.action == "SetCaudal")
-                bombaCaudal.Setcaudal(Double.Parse(instruction.value, System.Globalization.CultureInfo.InvariantCulture));        //Set del caudal inicial
+                bombaCaudal.SetCaudal(Double.Parse(instruction.value, System.Globalization.CultureInfo.InvariantCulture));        //Set del caudal inicial
             else if (instruction.action == "Start")
             {
                 bombaCaudal.Start();
@@ -374,12 +374,12 @@ namespace Digestor_Suplente_y_Colon
             }
             else if (instruction.action == "Temporizar")
             {
-                bombaCaudal.Temporizar(Convert.ToInt32(instruction.value)); //Temporización bomba alimentación
+                bombaCaudal.SetTimer(Convert.ToInt32(instruction.value)); //Temporización bomba alimentación
                 bombaTension.SetDO(true);
             }
         }
 
-        public void controlPH(ControlPHSerie controlPH, Instruction instruction, out double PHRef)
+        public void controlPH(PHMeterController controlPH, Instruction instruction, out double PHRef)
         {
             PHRef = controlPH.PHref;
             // Accion del pHmetro

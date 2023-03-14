@@ -10,12 +10,12 @@ namespace Digestor_Suplente_y_Colon
         // SE DECLARAN Y ACTUALIZAN EN EL FORM
 
         //Digestor
-        MyZedGraph GraficaPHE;                          //Gráfica para mostrar el PH del estómago
-        MyZedGraph GraficaPHI;                          //Gráfica para mostrar el PH del intestino
+        ZedGraph GraficaPHE;                          //Gráfica para mostrar el PH del estómago
+        ZedGraph GraficaPHI;                          //Gráfica para mostrar el PH del intestino
         //Colon
-        MyZedGraph GraficaPH0;                          //Gráfica para mostrar el PH0 Colon Ascendente
-        MyZedGraph GraficaPH1;                          //Gráfica para mostrar el PH1 Colon transversal
-        MyZedGraph GraficaPH2;                          //Gráfica para mostrar el PH2 Colon Descendente
+        ZedGraph GraficaPH0;                          //Gráfica para mostrar el PH0 Colon Ascendente
+        ZedGraph GraficaPH1;                          //Gráfica para mostrar el PH1 Colon transversal
+        ZedGraph GraficaPH2;                          //Gráfica para mostrar el PH2 Colon Descendente
 
         private readonly string Time = "time";
         private readonly string PH = "PH";
@@ -30,12 +30,12 @@ namespace Digestor_Suplente_y_Colon
 
             control = new Control(this);
 
-            GraficaPHE = new MyZedGraph(zedGraphControlPHE, "PHE", Time, PH);
-            GraficaPHI = new MyZedGraph(zedGraphControlPHI, "PHI", Time, PH);
+            GraficaPHE = new ZedGraph(zedGraphControlPHE, "PHE", Time, PH);
+            GraficaPHI = new ZedGraph(zedGraphControlPHI, "PHI", Time, PH);
             
-            GraficaPH0 = new MyZedGraph(zedGraphControlPH0, "PH0", Time, PH);
-            GraficaPH1 = new MyZedGraph(zedGraphControlPH1, "PH1", Time, PH);
-            GraficaPH2 = new MyZedGraph(zedGraphControlPH2, "PH2", Time, PH);
+            GraficaPH0 = new ZedGraph(zedGraphControlPH0, "PH0", Time, PH);
+            GraficaPH1 = new ZedGraph(zedGraphControlPH1, "PH1", Time, PH);
+            GraficaPH2 = new ZedGraph(zedGraphControlPH2, "PH2", Time, PH);
         }
 
         public void RefreshButton(Button button, bool active)
@@ -87,9 +87,9 @@ namespace Digestor_Suplente_y_Colon
                 labelPHE.Text = control.PHmetroEstomago.PH.ToString("0.00");
                 labelPHEref.Text = control.PHE.ToString();
 
-                labelVaciadoE_V.Text = control.Bomba_Vaciado_Estomago.voltaje.ToString("0.00");
-                labelVaciadoE_RPM.Text = control.Bomba_Vaciado_Estomago.rpm.ToString("0.00");
-                labelVaciadoE_Q.Text = control.Bomba_Vaciado_Estomago.caudal.ToString("0.00");
+                labelVaciadoE_V.Text = control.Bomba_Vaciado_Estomago.GetVoltage().ToString("0.00");
+                labelVaciadoE_RPM.Text = control.Bomba_Vaciado_Estomago.GetRpm().ToString("0.00");
+                labelVaciadoE_Q.Text = control.Bomba_Vaciado_Estomago.GetCaudal().ToString("0.00");
 
 
                 try
@@ -126,9 +126,9 @@ namespace Digestor_Suplente_y_Colon
                 labelPHI.Text = control.PHmetroIntestino.PH.ToString("0.00");
                 labelPHIref.Text = control.PHI.ToString();
 
-                labelVaciadoI_V.Text = control.Bomba_Vaciado_Intestino.voltaje.ToString("0.00");
-                labelVaciadoI_RPM.Text = control.Bomba_Vaciado_Intestino.rpm.ToString("0.00");
-                labelVaciadoI_Q.Text = control.Bomba_Vaciado_Intestino.caudal.ToString("0.00");
+                labelVaciadoI_V.Text = control.Bomba_Vaciado_Intestino.GetVoltage().ToString("0.00");
+                labelVaciadoI_RPM.Text = control.Bomba_Vaciado_Intestino.GetRpm().ToString("0.00");
+                labelVaciadoI_Q.Text = control.Bomba_Vaciado_Intestino.GetCaudal().ToString("0.00");
 
 
                 UpdateActiveControl(labelControlActivoI, control?.MiControlPHIntestino);
@@ -246,7 +246,7 @@ namespace Digestor_Suplente_y_Colon
                 Properties.Resources.icons8_lock_240;
         }
 
-        private void UpdateActiveControl(Label label, ControlPHSerie controlPH)
+        private void UpdateActiveControl(Label label, PHMeterController controlPH)
         {
             try
             {
@@ -258,7 +258,7 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        private void RefreshPHControl(Label labelControl, ControlPHSerie controlPH)
+        private void RefreshPHControl(Label labelControl, PHMeterController controlPH)
         {
             try
             {
