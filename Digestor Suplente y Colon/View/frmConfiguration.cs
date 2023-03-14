@@ -17,40 +17,42 @@ namespace Digestor_Suplente_y_Colon
         public frmConfiguration(Control control_)
         {
             InitializeComponent();
-                       
-            List<string> listActionsString = new List<string>();
-            listActionsString.Add("BombaCultivo");
-            listActionsString.Add("BombaHClEstomago");
-            listActionsString.Add("BombaTrasvaseE_I");
-            listActionsString.Add("BombaNaOHIntestino");
-            listActionsString.Add("BombaPancreatinaIntestino");
-            listActionsString.Add("BombaPepsina");
-            listActionsString.Add("BombaEntrada");
-            listActionsString.Add("Bomba0_1");
-            listActionsString.Add("Bomba1_2");
-            listActionsString.Add("BombaSalida");
-            listActionsString.Add("BombaPH0");
-            listActionsString.Add("BombaPH1");
-            listActionsString.Add("BombaPH2");
-            listActionsString.Add("Bomba_Lipasa");
-            listActionsString.Add("Bomba_Extracto_Biliar4");
-            listActionsString.Add("Bomba_Extracto_Biliar2");
-            listActionsString.Add("Bomba_Electrolitos");
-            listActionsString.Add("Bomba_Vaciado_Estomago");
-            listActionsString.Add("Bomba_Vaciado_Intestino");
-            listActionsString.Add("MiControlPHEstomago");
-            listActionsString.Add("MiControlPHIntestino");
-            listActionsString.Add("MiControlPH0");
-            listActionsString.Add("MiControlPH1");
-            listActionsString.Add("MiControlPH2");
-            listActionsString.Add("MiControlNivel0");
-            listActionsString.Add("MiControlNivel1");
-            listActionsString.Add("MiControlNivel2");
-            listActionsString.Add("RESTART");
-            listActionsString.Add("STOP_ESTOMAGO");
-            listActionsString.Add("STOP_INTESTINO");
-            listActionsString.Add("STOP_COLON");
-            listActionsString.Add("STOP_SISTEMA");
+
+            List<string> listActionsString = new List<string>
+            {
+                "BombaCultivo",
+                "BombaHClEstomago",
+                "BombaTrasvaseE_I",
+                "BombaNaOHIntestino",
+                "BombaPancreatinaIntestino",
+                "BombaPepsina",
+                "BombaEntrada",
+                "Bomba0_1",
+                "Bomba1_2",
+                "BombaSalida",
+                "BombaPH0",
+                "BombaPH1",
+                "BombaPH2",
+                "Bomba_Lipasa",
+                "Bomba_Extracto_Biliar4",
+                "Bomba_Extracto_Biliar2",
+                "Bomba_Electrolitos",
+                "Bomba_Vaciado_Estomago",
+                "Bomba_Vaciado_Intestino",
+                "MiControlPHEstomago",
+                "MiControlPHIntestino",
+                "MiControlPH0",
+                "MiControlPH1",
+                "MiControlPH2",
+                "MiControlNivel0",
+                "MiControlNivel1",
+                "MiControlNivel2",
+                "RESTART",
+                "STOP_ESTOMAGO",
+                "STOP_INTESTINO",
+                "STOP_COLON",
+                "STOP_SISTEMA"
+            };
 
             ComboBox CB = new ComboBox();
             foreach (string action in listActionsString)
@@ -67,7 +69,7 @@ namespace Digestor_Suplente_y_Colon
             control = control_;
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void loadButton_Click(object sender, EventArgs e)
         {
             LoadFile();
         }
@@ -82,12 +84,15 @@ namespace Digestor_Suplente_y_Colon
 
             if (dialog.ShowDialog() == DialogResult.OK)
             {
+                comboBoxActions.Items.Clear();
+
                 string Path = dialog.FileName;
                 listActions = manageXML.LoadXML(Path, out titulo);
                 fileName = dialog.FileName;
 
-                label1.Text = fileName;
-                label2.Text = titulo;
+                labelFilename.Text = fileName;
+                labelTitle.Text = titulo;
+                textBoxTitulo.Text = titulo;
 
                 string content = File.ReadAllText(Path);
                 richTextBox1.Text = content;
@@ -95,15 +100,21 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
+
         private void UpdateGUI()
         {
             for (int i = 0; i < listActions.Count; i++)
             {
                 comboBoxActions.Items.Add((i+1).ToString());
             }
+
+            if (comboBoxActions.Items.Count > 0)
+            {
+                comboBoxActions.SelectedIndex = 0;
+            }
         }
 
-        private void button4_Click(object sender, EventArgs e)
+        private void saveButton_Click(object sender, EventArgs e)
         {
             SaveFileDialog savefile = new SaveFileDialog();
             // set a default file name
@@ -117,7 +128,6 @@ namespace Digestor_Suplente_y_Colon
                 listActions = manageXML.String2XML(content, out titulo);
                 manageXML.CreateXML(savefile.FileName, listActions, titulo);
             }
-
         }
 
         private void buttonChangeTitle_Click(object sender, EventArgs e)
@@ -127,10 +137,14 @@ namespace Digestor_Suplente_y_Colon
 
         private void comboBoxActions_SelectedIndexChanged(object sender, EventArgs e)
         {
-            int selected = comboBoxActions.SelectedIndex;
+            SelectComboBoxAction(comboBoxActions.SelectedIndex);
+        }
+
+        private void SelectComboBoxAction(int selected)
+        {
             textBoxID.Text = listActions[selected].ID.ToString();
             textBoxTime.Text = listActions[selected].time.ToString();
-            
+
             dataGridView1.Rows.Clear();
             dataGridView1.Refresh();
 
@@ -173,6 +187,41 @@ namespace Digestor_Suplente_y_Colon
             listActions[actionModify.ID - 1] = actionModify;
                         
             richTextBox1.Text = manageXML.Actions2String(listActions, titulo);
+        }
+
+        private void buttonInsert_Click(object sender, EventArgs e)
+        {
+            int selectedIndex = comboBoxActions.SelectedIndex;
+            int actionId = selectedIndex + 2;
+            int time = listActions[selectedIndex].time + 1;
+
+            listActions.Insert(selectedIndex + 1, new Action(actionId, time, new List<Instruction>()));
+            UpdateListActionsIDs();
+
+            comboBoxActions.Items.Clear();
+            UpdateGUI();
+            comboBoxActions.SelectedIndex = ++selectedIndex;
+        }
+
+        private void buttonDelete_Click(object sender, EventArgs e)
+        {
+            int selectedIndex = comboBoxActions.SelectedIndex;
+
+            listActions.RemoveAt(selectedIndex);
+            UpdateListActionsIDs();
+
+            comboBoxActions.Items.Clear();
+            UpdateGUI();
+            comboBoxActions.SelectedIndex = --selectedIndex < 0 ? 0 : selectedIndex;
+
+        }
+
+        private void UpdateListActionsIDs()
+        {
+            for (int i = 0; i < listActions.Count; i++)
+            {
+                listActions[i].ID = i + 1;
+            }
         }
     }
     
