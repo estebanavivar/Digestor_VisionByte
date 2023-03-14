@@ -18,7 +18,7 @@ namespace Digestor_Suplente_y_Colon
             MiBombaVaciado = MiBombaVaciado_;
             BombaTension = BombaTension_;
 
-            labelNombre.Text = MiBombaVaciado.Nombre;
+            labelNombre.Text = MiBombaVaciado.Name;
             labelmrpm.Text = MiBombaVaciado.mrpm.ToString();
             labelnrpm.Text = MiBombaVaciado.nrpm.ToString();
             labelmcaudal.Text = MiBombaVaciado.mcaudal.ToString();

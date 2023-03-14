@@ -113,6 +113,10 @@
     <Compile Include="Hardware\conexionsXML.cs" />
     <Compile Include="Comun.cs" />
     <Compile Include="Control.cs" />
+    <Compile Include="Hardware\NationalInstruments\NIAI.cs" />
+    <Compile Include="Hardware\NationalInstruments\NIAO.cs" />
+    <Compile Include="Hardware\NationalInstruments\NIDI.cs" />
+    <Compile Include="Hardware\NationalInstruments\NIDO.cs" />
     <Compile Include="View\frmConfiguration.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -132,7 +136,6 @@
       <DependentUpon>frmTestBombaVaciado.cs</DependentUpon>
     </Compile>
     <Compile Include="XMLBuilder\actionsXML.cs" />
-    <Compile Include="Hardware\NationalInstruments\NationalInstruments.cs" />
     <Compile Include="Hardware\Pumps\Portavo.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

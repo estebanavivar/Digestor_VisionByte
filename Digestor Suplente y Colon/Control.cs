@@ -288,32 +288,32 @@ namespace Digestor_Suplente_y_Colon
             MiControlPHIntestino = new ControlPHSerie(BombaNaOHIntestino, PHmetroIntestino, 1000, PHI, MiControlPHIntestino_tipo);
 
             FieldsDigestorSuplente[0] = "Id";
-            FieldsDigestorSuplente[1] = BombaCultivo.Nombre;
-            FieldsDigestorSuplente[2] = BombaHClEstomago.Nombre;
-            FieldsDigestorSuplente[3] = BombaTrasvaseE_I.Nombre;
-            FieldsDigestorSuplente[4] = BombaPancreatinaIntestino.Nombre;
-            FieldsDigestorSuplente[5] = BombaNaOHIntestino.Nombre;
+            FieldsDigestorSuplente[1] = BombaCultivo.Name;
+            FieldsDigestorSuplente[2] = BombaHClEstomago.Name;
+            FieldsDigestorSuplente[3] = BombaTrasvaseE_I.Name;
+            FieldsDigestorSuplente[4] = BombaPancreatinaIntestino.Name;
+            FieldsDigestorSuplente[5] = BombaNaOHIntestino.Name;
             FieldsDigestorSuplente[6] = "PHmetroEstomago";//PHmetroEstomago.Name;
             FieldsDigestorSuplente[7] = "PHmetroIntestino";//PHmetroIntestino.Name;
             FieldsDigestorSuplente[8] = "PHEref";
             FieldsDigestorSuplente[9] = "PHIref";
             FieldsDigestorSuplente[10] = "Ciclo";
             FieldsDigestorSuplente[11] = "Hora";
-            FieldsDigestorSuplente[12] = BombaPepsina.Nombre;
+            FieldsDigestorSuplente[12] = BombaPepsina.Name;
             FieldsDigestorSuplente[13] = "Fecha";
 
 
             FieldsColon[0] = "Id";
-            FieldsColon[1] = BombaEntrada.Nombre;
-            FieldsColon[2] = Bomba0_1.Nombre;
-            FieldsColon[3] = Bomba1_2.Nombre;
-            FieldsColon[4] = BombaSalida.Nombre;
-            FieldsColon[5] = BombaPH0.Nombre;
-            FieldsColon[6] = BombaPH1.Nombre;
-            FieldsColon[7] = BombaPH2.Nombre;
-            FieldsColon[8] = SensorNivel0.Nombre;
-            FieldsColon[9] = SensorNivel1.Nombre;
-            FieldsColon[10] = SensorNivel2.Nombre;
+            FieldsColon[1] = BombaEntrada.Name;
+            FieldsColon[2] = Bomba0_1.Name;
+            FieldsColon[3] = Bomba1_2.Name;
+            FieldsColon[4] = BombaSalida.Name;
+            FieldsColon[5] = BombaPH0.Name;
+            FieldsColon[6] = BombaPH1.Name;
+            FieldsColon[7] = BombaPH2.Name;
+            FieldsColon[8] = SensorNivel0.Name;
+            FieldsColon[9] = SensorNivel1.Name;
+            FieldsColon[10] = SensorNivel2.Name;
             FieldsColon[11] = "Phmetro0";//PHmetro0.Name;
             FieldsColon[12] = "Phmetro1";//PHmetro1.Name;
             FieldsColon[13] = "Phmetro2";//PHmetro2.Name;
@@ -346,7 +346,7 @@ namespace Digestor_Suplente_y_Colon
         {
             // Accion de la bombaEstomago y traduccion del resto de instrucciones ON/OFF Caudal Sentido...
             if (instruction.action == "Temporizar")
-                bombaONOFF.Temporizar(Convert.ToInt32(instruction.value)); //Temporización bomba alimentación
+                bombaONOFF.SetTimer(Convert.ToInt32(instruction.value)); //Temporización bomba alimentación
             else if (instruction.action == "Start")
             {
                 bombaONOFF.SetDO(true);
@@ -699,15 +699,15 @@ namespace Digestor_Suplente_y_Colon
             {
                 MiControlPHEstomago.Stop();                 //Stop thread de control PHE
 
-                if(BombaCultivo.Estado)                     // Condicion porque se usa la misma bomba
+                if(BombaCultivo.Status)                     // Condicion porque se usa la misma bomba
                     BombaCultivo.SetDO(false);                  //Stop Bomba entrada cultivo 
                 BombaPepsina.SetDO(false);                  //Stop Bomba Pepsina
                 BombaHClEstomago.SetDO(false);              //Stop Bomba HCl Estómago
-                if (Bomba_Lipasa.Estado)                     // Condicion porque se usa la misma bomba
+                if (Bomba_Lipasa.Status)                     // Condicion porque se usa la misma bomba
                     Bomba_Lipasa.SetDO(false);
 
-                BombaCultivo.StopTemporizar();
-                BombaPepsina.StopTemporizar();
+                BombaCultivo.StopTimer();
+                BombaPepsina.StopTimer();
             }
 
             catch
@@ -729,11 +729,11 @@ namespace Digestor_Suplente_y_Colon
                 BombaNaOHIntestino.SetDO(false);            //Stop Bomba control PH intestino
                 Bomba_Extracto_Biliar2.SetDO(false);
                 Bomba_Extracto_Biliar4.SetDO(false);
-                if (Bomba_Electrolitos.Estado)                     // Condicion porque se usa la misma bomba
+                if (Bomba_Electrolitos.Status)                     // Condicion porque se usa la misma bomba
                     Bomba_Electrolitos.SetDO(false);
 
-                BombaTrasvaseE_I.StopTemporizar();
-                BombaPancreatinaIntestino.StopTemporizar();
+                BombaTrasvaseE_I.StopTimer();
+                BombaPancreatinaIntestino.StopTimer();
 
             }
             catch
@@ -764,7 +764,7 @@ namespace Digestor_Suplente_y_Colon
                 BombaPH1.SetDO(false);
                 BombaPH2.SetDO(false);
 
-                BombaEntrada.StopTemporizar();
+                BombaEntrada.StopTimer();
             }
             catch
             {
@@ -971,64 +971,64 @@ namespace Digestor_Suplente_y_Colon
 
         public void buttonBombaCultivo_Click()
         {
-            BombaCultivo.SetDO(!BombaCultivo.Estado);
+            BombaCultivo.SetDO(!BombaCultivo.Status);
             RefreshGuiDigestorSuplente();
         }
 
         public void buttonBombaHCl_Click()
         {
-            BombaHClEstomago.SetDO(!BombaHClEstomago.Estado);
+            BombaHClEstomago.SetDO(!BombaHClEstomago.Status);
             RefreshGuiDigestorSuplente();
         }
 
         public void buttonPepsina_Click()
         {
-            BombaPepsina.SetDO(!BombaPepsina.Estado);
+            BombaPepsina.SetDO(!BombaPepsina.Status);
             RefreshGuiDigestorSuplente();
         }
         
         public void buttonLipasa_Click()
         {
-            Bomba_Lipasa.SetDO(!Bomba_Lipasa.Estado);
+            Bomba_Lipasa.SetDO(!Bomba_Lipasa.Status);
             RefreshGuiDigestorSuplente();
         }
 
         public void buttonTrasvaseE_I_Click()
         {
 
-            if (Bomba_Vaciado_Estomago.Simulacion == false)
+            if (Bomba_Vaciado_Estomago.Simulation == false)
             {
                 frmTestBombaVaciado frmTestBombaVaciado_ = new frmTestBombaVaciado(Bomba_Vaciado_Estomago, BombaTrasvaseE_I); ;
                 frmTestBombaVaciado_.ShowDialog();
             }
             else
             {
-                BombaTrasvaseE_I.SetDO(!BombaTrasvaseE_I.Estado);
+                BombaTrasvaseE_I.SetDO(!BombaTrasvaseE_I.Status);
                 RefreshGuiDigestorSuplente();
             }
         }
 
         public void buttonBiliar4_Click()
         {
-            Bomba_Extracto_Biliar4.SetDO(!Bomba_Extracto_Biliar4.Estado);
+            Bomba_Extracto_Biliar4.SetDO(!Bomba_Extracto_Biliar4.Status);
             RefreshGuiDigestorSuplente();
         }
 
         public void buttonBiliar2_Click()
         {
-            Bomba_Extracto_Biliar2.SetDO(!Bomba_Extracto_Biliar2.Estado);
+            Bomba_Extracto_Biliar2.SetDO(!Bomba_Extracto_Biliar2.Status);
             RefreshGuiDigestorSuplente();
         }
 
         public void buttonPancreatina_Click()
         {
-            BombaPancreatinaIntestino.SetDO(!BombaPancreatinaIntestino.Estado);
+            BombaPancreatinaIntestino.SetDO(!BombaPancreatinaIntestino.Status);
             RefreshGuiDigestorSuplente();
         }
 
         public void buttonNaOH_Click()
         {
-            BombaNaOHIntestino.SetDO(!BombaNaOHIntestino.Estado);
+            BombaNaOHIntestino.SetDO(!BombaNaOHIntestino.Status);
             RefreshGuiDigestorSuplente();
         }
 
@@ -1060,14 +1060,14 @@ namespace Digestor_Suplente_y_Colon
 
         public void buttonBombaEntrada_Click()
         {
-            if (Bomba_Vaciado_Intestino.Simulacion == false)
+            if (Bomba_Vaciado_Intestino.Simulation == false)
             {
                 frmTestBombaVaciado frmTestBombaVaciado_ = new frmTestBombaVaciado(Bomba_Vaciado_Intestino, BombaEntrada); ;
                 frmTestBombaVaciado_.ShowDialog();
             }
             else
             {
-                BombaEntrada.SetDO(!BombaEntrada.Estado);
+                BombaEntrada.SetDO(!BombaEntrada.Status);
                 RefreshGuiDigestorSuplente();
                 RefreshGuiColon();
             }
@@ -1075,37 +1075,37 @@ namespace Digestor_Suplente_y_Colon
 
         public void buttonBombaPH0_Click()
         {
-            BombaPH0.SetDO(!BombaPH0.Estado);
+            BombaPH0.SetDO(!BombaPH0.Status);
             RefreshGuiColon();
         }
 
         public void buttonBomba0_1_Click()
         {
-            Bomba0_1.SetDO(!Bomba0_1.Estado);
+            Bomba0_1.SetDO(!Bomba0_1.Status);
             RefreshGuiColon();
         }
 
         public void buttonBombaPH1_Click()
         {
-            BombaPH1.SetDO(!BombaPH1.Estado);
+            BombaPH1.SetDO(!BombaPH1.Status);
             RefreshGuiColon();
         }
 
         public void buttonBomba1_2_Click()
         {
-            Bomba1_2.SetDO(!Bomba1_2.Estado);
+            Bomba1_2.SetDO(!Bomba1_2.Status);
             RefreshGuiColon();
         }
 
         public void buttonBombaPH2_Click()
         {
-            BombaPH2.SetDO(!BombaPH2.Estado);
+            BombaPH2.SetDO(!BombaPH2.Status);
             RefreshGuiColon();
         }
 
         public void buttonBombaSalida_Click()
         {
-            BombaSalida.SetDO(!BombaSalida.Estado);
+            BombaSalida.SetDO(!BombaSalida.Status);
             RefreshGuiColon();
         }
 

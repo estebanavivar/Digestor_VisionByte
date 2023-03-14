@@ -147,8 +147,8 @@ namespace Digestor_Suplente_y_Colon
         public BombaVaciado(string Tipo_, string Nombre_, Boolean Simulacion_, int Device_, int ai_, NIDO Auto_Manual_, NIDO Start_Stop_, NIDO Sentido_Giro_)
             : base(Nombre_, Simulacion_, Device_, ai_)
         {
-            Nombre = Nombre_;
-            Simulacion = Simulacion_;
+            Name = Nombre_;
+            Simulation = Simulacion_;
             Auto_Manual = Auto_Manual_;
             Start_Stop = Start_Stop_;
             Sentido_Giro = Sentido_Giro_;
@@ -159,8 +159,8 @@ namespace Digestor_Suplente_y_Colon
         public BombaVaciado(string Tipo_, string Nombre_, Boolean Simulacion_, int Device_, int ai_, NIDO Auto_Manual_, NIDO Start_Stop_, NIDO Sentido_Giro_, double mrpm_, double nrpm_, double mcaudal_, double ncaudal_)
             : base(Nombre_, Simulacion_, Device_, ai_)
         {
-            Nombre = Nombre_;
-            Simulacion = Simulacion_;
+            Name = Nombre_;
+            Simulation = Simulacion_;
             Auto_Manual = Auto_Manual_;
             Start_Stop = Start_Stop_;
             Sentido_Giro = Sentido_Giro_;
@@ -283,18 +283,18 @@ namespace Digestor_Suplente_y_Colon
             {
                 //Enciende bomba vaciado
                 Start();
-                Console.WriteLine("{0} TEMPORIZANDO Temporizar2", Nombre);
+                Console.WriteLine("{0} TEMPORIZANDO Temporizar2", Name);
 
                 Estado = true;
                 Thread.Sleep(output_timing_ms);
                 //Apaga bomba vaciado
                 Stop();
 
-                Console.WriteLine("{0} FIN TEMPORIZACION", Nombre);
+                Console.WriteLine("{0} FIN TEMPORIZACION", Name);
             }
             catch
             {
-                Console.WriteLine("PROBLEMAS TEMPORIZAR {0}", this.Nombre);
+                Console.WriteLine("PROBLEMAS TEMPORIZAR {0}", this.Name);
             }
 
         }
