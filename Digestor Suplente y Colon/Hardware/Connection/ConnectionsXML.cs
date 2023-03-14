@@ -8,43 +8,17 @@ using System.Globalization;
 
 namespace Digestor_Suplente_y_Colon
 {
-    class conexionsXML
+    class ConnectionsXML
     {
-        // Leemos un xml con diferentes secciones por cada accion y dentro de cada accion diferentes secciones con cada instruccion
-        /*                 
-            <Conexions>
-                <PHMetro>
-                    <Digestor>
-                        <USB name="PHmetroEstomago" value="2209745"/>
-                        <USB name="PHmetroIntestino" value="2208933"/>
-                    </Digestor>
-                    <Colon>
-                        <USB name="PHmetro1" value="2209744"/>
-                        <USB name="PHmetro2" value="2208932"/>
-                    </Colon>
-                </PHMetro>
-                <NIConexions>
-                    <Digestor>
-                        <Conexion name="BombaCultivo" simulacion="false" port="0" line="3"/>
-                        <Conexion name="BombaHClEstomago" simulacion="false" port="0" line="4"/>
-                    </Digestor>
-                    <Colon>
-                        <Conexion name="BombaPepsina" simulacion="false" port="1" line="7"/>
-                        <Conexion name="BombaEntrada" simulacion="false" port="1" line="0"/>
-                    </Colon>
-                </NIConexions>
-            </Conexions> 
-         */
-
-        public void createXML(string tempXML, List<Action> actions)
+        public void CreateXML(string tempXML, List<Action> actions)
         {
-
+            // TODO
         }
 
-        public Conexions loadXML(string tempXML)
+        public Connections LoadXML(string tempXML)
         {
-            List<ConexionUSB> conexionsUSB = new List<ConexionUSB>();
-            List<ConexionNI> conexionsNI = new List<ConexionNI>();
+            List<USBConnection> conexionsUSB = new List<USBConnection>();
+            List<NIConnection> conexionsNI = new List<NIConnection>();
             List<BombaVaciadoCalibracion> bombasVaciadoCalibracion = new List<BombaVaciadoCalibracion>();
 
             XmlDocument xmldoc = new XmlDocument();
@@ -60,7 +34,7 @@ namespace Digestor_Suplente_y_Colon
                 if (nodeListUSB[i].Attributes["tipoControl"].Value == "true")
                     tipoControl = true;
 
-                conexionsUSB.Add(new ConexionUSB(name, serialNumber,tipoControl));
+                conexionsUSB.Add(new USBConnection(name, serialNumber,tipoControl));
             }
 
             // Select nodes by TagName  
@@ -76,7 +50,7 @@ namespace Digestor_Suplente_y_Colon
                 int port = Convert.ToInt32(nodeListNI[i].Attributes["port"].Value); ;
                 int line = Convert.ToInt32(nodeListNI[i].Attributes["line"].Value); ;
 
-                conexionsNI.Add(new ConexionNI(name, simulacion, ni_device, port, line));
+                conexionsNI.Add(new NIConnection(name, simulacion, ni_device, port, line));
             }
 
             // Select nodes by TagName  
@@ -93,7 +67,7 @@ namespace Digestor_Suplente_y_Colon
                 bombasVaciadoCalibracion.Add(new BombaVaciadoCalibracion(name, mrpm, nrpm, mcaudal, ncaudal));
             }
 
-            Conexions conexions = new Conexions(conexionsUSB, conexionsNI, bombasVaciadoCalibracion);
+            Connections conexions = new Connections(conexionsUSB, conexionsNI, bombasVaciadoCalibracion);
             return conexions;
         }
 

@@ -72,9 +72,9 @@
             // 
             // textBoxVoltaje
             // 
-            this.textBoxVoltaje.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-                        | System.Windows.Forms.AnchorStyles.Left)
-                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.textBoxVoltaje.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.textBoxVoltaje.Font = new System.Drawing.Font("Verdana", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.textBoxVoltaje.Location = new System.Drawing.Point(12, 99);
             this.textBoxVoltaje.Name = "textBoxVoltaje";
@@ -270,7 +270,6 @@
             this.Controls.Add(this.buttonStart);
             this.Name = "frmTestBombaVaciado";
             this.Text = "frmTestBombaVaciado";
-            this.Load += new System.EventHandler(this.frmTestBombaVaciado_Load);
             ((System.ComponentModel.ISupportInitialize)(this.trackBarV)).EndInit();
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();

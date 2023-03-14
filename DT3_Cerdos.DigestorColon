@@ -1,0 +1,133 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!--DT 3 Cerdos Nuevos Caudales-->
+<Acciones>
+  <Accion>
+    <Info ID="1" time="0" />
+    <Instruccion ID="0" name="BombaPepsina" action="Start" value="Start" />
+    <Instruccion ID="1" name="Bomba_Lipasa" action="Start" value="Start" />
+    <Instruccion ID="2" name="Bomba_Vaciado_Estomago" action="SetCaudal" value="3.7" />
+    <Instruccion ID="3" name="Bomba_Vaciado_Estomago" action="Start" value="Start" />
+    <Instruccion ID="3" name="MiControlPHIntestino" action="Set" value="6.5" />
+    <Instruccion ID="4" name="MiControlPHIntestino" action="Start" value="Start" />
+    <Instruccion ID="5" name="BombaPancreatinaIntestino" action="Start" value="Start" />
+    <Instruccion ID="6" name="Bomba_Extracto_Biliar4" action="Start" value="Start" />
+    <Instruccion ID="7" name="Bomba_Vaciado_Intestino" action="SetCaudal" value="0.0" />
+    <Instruccion ID="8" name="Bomba_Vaciado_Intestino" action="Start" value="Start" />
+  </Accion>
+  <Accion>
+    <Info ID="2" time="5" />
+    <Instruccion ID="0" name="MiControlPHEstomago" action="Set" value="6.0" />
+    <Instruccion ID="1" name="MiControlPHEstomago" action="Start" value="Start" />
+  </Accion>
+  <Accion>
+    <Info ID="3" time="20" />
+    <Instruccion ID="0" name="Bomba_Vaciado_Estomago" action="SetCaudal" value="1.8" />
+    <Instruccion ID="1" name="Bomba_Vaciado_Intestino" action="SetCaudal" value="0.4" />
+  </Accion>
+  <Accion>
+    <Info ID="4" time="30" />
+    <Instruccion ID="0" name="MiControlPHEstomago" action="Set" value="3.5" />
+  </Accion>
+  <Accion>
+    <Info ID="5" time="31" />
+  </Accion>
+  <Accion>
+    <Info ID="6" time="40" />
+    <Instruccion ID="0" name="Bomba_Vaciado_Estomago" action="SetCaudal" value="2.15" />
+  </Accion>
+  <Accion>
+    <Info ID="7" time="50" />
+  </Accion>
+  <Accion>
+    <Info ID="8" time="60" />
+    <Instruccion ID="0" name="Bomba_Vaciado_Estomago" action="SetCaudal" value="1.7" />
+    <Instruccion ID="1" name="Bomba_Vaciado_Intestino" action="SetCaudal" value="0.25" />
+  </Accion>
+  <Accion>
+    <Info ID="9" time="61" />
+  </Accion>
+  <Accion>
+    <Info ID="10" time="80" />
+    <Instruccion ID="0" name="Bomba_Vaciado_Estomago" action="SetCaudal" value="1.61" />
+    <Instruccion ID="1" name="Bomba_Vaciado_Intestino" action="SetCaudal" value="0.0" />
+  </Accion>
+  <Accion>
+    <Info ID="11" time="86" />
+    <Instruccion ID="0" name="Bomba_Vaciado_Intestino" action="SetCaudal" value="0.48" />
+  </Accion>
+  <Accion>
+    <Info ID="12" time="100" />
+    <Instruccion ID="0" name="Bomba_Vaciado_Estomago" action="SetCaudal" value="1.25" />
+    <Instruccion ID="1" name="Bomba_Vaciado_Intestino" action="SetCaudal" value="0.0" />
+  </Accion>
+  <Accion>
+    <Info ID="13" time="103" />
+    <Instruccion ID="1" name="Bomba_Vaciado_Intestino" action="SetCaudal" value="0.5" />
+  </Accion>
+  <Accion>
+    <Info ID="14" time="120" />
+    <Instruccion ID="0" name="Bomba_Vaciado_Estomago" action="SetCaudal" value="1.08" />
+    <Instruccion ID="1" name="Bomba_Vaciado_Intestino" action="SetCaudal" value="0.52" />
+    <Instruccion ID="2" name="MiControlPHEstomago" action="Set" value="3.0" />
+  </Accion>
+  <Accion>
+    <Info ID="15" time="140" />
+    <Instruccion ID="0" name="Bomba_Vaciado_Estomago" action="SetCaudal" value="0.88" />
+    <Instruccion ID="1" name="Bomba_Vaciado_Intestino" action="SetCaudal" value="0.64" />
+    <Instruccion ID="2" name="BombaPepsina" action="Stop" value="Stop" />
+    <Instruccion ID="3" name="Bomba_Lipasa" action="Stop" value="Stop" />
+  </Accion>
+  <Accion>
+    <Info ID="16" time="160" />
+  </Accion>
+  <Accion>
+    <Info ID="17" time="180" />
+    <Instruccion ID="0" name="Bomba_Vaciado_Estomago" action="SetCaudal" value="0.57" />
+    <Instruccion ID="1" name="Bomba_Vaciado_Intestino" action="SetCaudal" value="0.78" />
+    <Instruccion ID="2" name="MiControlPHEstomago" action="Set" value="2.5" />
+    <Instruccion ID="3" name="BombaPancreatinaIntestino" action="Stop" value="Stop" />
+  </Accion>
+  <Accion>
+    <Info ID="18" time="200" />
+    <Instruccion ID="0" name="Bomba_Vaciado_Estomago" action="SetCaudal" value="0.6" />
+    <Instruccion ID="1" name="Bomba_Vaciado_Intestino" action="SetCaudal" value="0.86" />
+  </Accion>
+  <Accion>
+    <Info ID="19" time="220" />
+    <Instruccion ID="0" name="Bomba_Vaciado_Intestino" action="SetCaudal" value="0.8" />
+  </Accion>
+  <Accion>
+    <Info ID="20" time="240" />
+    <Instruccion ID="0" name="Bomba_Vaciado_Estomago" action="SetCaudal" value="0.5" />
+    <Instruccion ID="1" name="Bomba_Vaciado_Intestino" action="SetCaudal" value="1.03" />
+    <Instruccion ID="2" name="MiControlPHEstomago" action="Set" value="2.0" />
+  </Accion>
+  <Accion>
+    <Info ID="21" time="260" />
+    <Instruccion ID="0" name="Bomba_Vaciado_Intestino" action="SetCaudal" value="1.12" />
+  </Accion>
+  <Accion>
+    <Info ID="22" time="280" />
+    <Instruccion ID="0" name="Bomba_Vaciado_Intestino" action="SetCaudal" value="1.19" />
+  </Accion>
+  <Accion>
+    <Info ID="23" time="300" />
+    <Instruccion ID="0" name="MiControlPHIntestino" action="Stop" value="Stop" />
+    <Instruccion ID="1" name="Bomba_Vaciado_Estomago" action="SetCaudal" value="0.0" />
+    <Instruccion ID="2" name="STOP_ESTOMAGO" action="STOP_ESTOMAGO" value="STOP_ESTOMAGO" />
+    <Instruccion ID="3" name="Bomba_Vaciado_Intestino" action="SetCaudal" value="1.26" />
+  </Accion>
+  <Accion>
+    <Info ID="24" time="320" />
+    <Instruccion ID="3" name="Bomba_Vaciado_Intestino" action="SetCaudal" value="1.33" />
+  </Accion>
+  <Accion>
+    <Info ID="25" time="340" />
+    <Instruccion ID="3" name="Bomba_Vaciado_Intestino" action="SetCaudal" value="1.40" />
+  </Accion>
+  <Accion>
+    <Info ID="26" time="360" />
+    <Instruccion ID="0" name="STOP_INTESTINO" action="STOP_INTESTINO" value="STOP_INTESTINO" />
+    <Instruccion ID="1" name="STOP_SISTEMA" action="STOP_SISTEMA" value="STOP_SISTEMA" />
+  </Accion>
+</Acciones>

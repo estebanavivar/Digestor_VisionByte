@@ -47,7 +47,7 @@
             this.tableLayoutPanel17 = new System.Windows.Forms.TableLayoutPanel();
             this.label24 = new System.Windows.Forms.Label();
             this.labelPHIref = new System.Windows.Forms.Label();
-            this.zedGraphControlPHI = new ZedGraph.ZedGraphControl();
+            this.zedGraphControlPHI = new global::ZedGraph.ZedGraphControl();
             this.tableLayoutPanel9 = new System.Windows.Forms.TableLayoutPanel();
             this.buttonBiliar4 = new System.Windows.Forms.Button();
             this.buttonBiliar2 = new System.Windows.Forms.Button();
@@ -64,7 +64,7 @@
             this.label35 = new System.Windows.Forms.Label();
             this.groupBoxEstomago = new System.Windows.Forms.GroupBox();
             this.tableEstomago = new System.Windows.Forms.TableLayoutPanel();
-            this.zedGraphControlPHE = new ZedGraph.ZedGraphControl();
+            this.zedGraphControlPHE = new global::ZedGraph.ZedGraphControl();
             this.tableLayoutPanel15 = new System.Windows.Forms.TableLayoutPanel();
             this.buttonBombaCultivo = new System.Windows.Forms.Button();
             this.buttonPepsina = new System.Windows.Forms.Button();
@@ -110,10 +110,10 @@
             this.buttonBombaSalida = new System.Windows.Forms.Button();
             this.buttonBombaPH2 = new System.Windows.Forms.Button();
             this.buttonNivel2 = new System.Windows.Forms.Button();
-            this.zedGraphControlPH2 = new ZedGraph.ZedGraphControl();
+            this.zedGraphControlPH2 = new global::ZedGraph.ZedGraphControl();
             this.groupBox0 = new System.Windows.Forms.GroupBox();
             this.tableLayoutPanel22 = new System.Windows.Forms.TableLayoutPanel();
-            this.zedGraphControlPH0 = new ZedGraph.ZedGraphControl();
+            this.zedGraphControlPH0 = new global::ZedGraph.ZedGraphControl();
             this.buttonNivel0 = new System.Windows.Forms.Button();
             this.tableLayoutPanel23 = new System.Windows.Forms.TableLayoutPanel();
             this.tableLayoutPanel24 = new System.Windows.Forms.TableLayoutPanel();
@@ -143,7 +143,7 @@
             this.label25 = new System.Windows.Forms.Label();
             this.label27 = new System.Windows.Forms.Label();
             this.buttonNivel1 = new System.Windows.Forms.Button();
-            this.zedGraphControlPH1 = new ZedGraph.ZedGraphControl();
+            this.zedGraphControlPH1 = new global::ZedGraph.ZedGraphControl();
             this.tableLayoutPanel34 = new System.Windows.Forms.TableLayoutPanel();
             this.buttonBomba0_1 = new System.Windows.Forms.Button();
             this.buttonBombaPH1 = new System.Windows.Forms.Button();
@@ -1404,7 +1404,6 @@
             this.buttonNivel2.TabIndex = 20;
             this.buttonNivel2.Text = "Sensor Nivel 2";
             this.buttonNivel2.UseVisualStyleBackColor = false;
-            this.buttonNivel2.Click += new System.EventHandler(this.buttonNivel2_Click);
             // 
             // zedGraphControlPH2
             // 
@@ -1485,7 +1484,6 @@
             this.buttonNivel0.TabIndex = 18;
             this.buttonNivel0.Text = "Sensor Nivel 0";
             this.buttonNivel0.UseVisualStyleBackColor = false;
-            this.buttonNivel0.Click += new System.EventHandler(this.buttonNivel0_Click);
             // 
             // tableLayoutPanel23
             // 
@@ -1901,7 +1899,6 @@
             this.buttonNivel1.TabIndex = 19;
             this.buttonNivel1.Text = "Sensor Nivel 1";
             this.buttonNivel1.UseVisualStyleBackColor = false;
-            this.buttonNivel1.Click += new System.EventHandler(this.buttonNivel1_Click);
             // 
             // zedGraphControlPH1
             // 
@@ -2524,7 +2521,6 @@
             this.Text = "frmDigestoryColonNew";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmDigestoryColonNew_FormClosing);
-            this.Load += new System.EventHandler(this.frmDigestoryColonNew_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.tabControl.ResumeLayout(false);
             this.tabPageDigestor.ResumeLayout(false);
@@ -2645,7 +2641,7 @@
         private System.Windows.Forms.Button buttonBombaSalida;
         private System.Windows.Forms.Button buttonBombaPH2;
         private System.Windows.Forms.Button buttonNivel2;
-        private ZedGraph.ZedGraphControl zedGraphControlPH2;
+        private global::ZedGraph.ZedGraphControl zedGraphControlPH2;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel26;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel27;
@@ -2660,13 +2656,13 @@
         private System.Windows.Forms.Label label25;
         private System.Windows.Forms.Label label27;
         private System.Windows.Forms.Button buttonNivel1;
-        private ZedGraph.ZedGraphControl zedGraphControlPH1;
+        private global::ZedGraph.ZedGraphControl zedGraphControlPH1;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel34;
         private System.Windows.Forms.Button buttonBomba0_1;
         private System.Windows.Forms.Button buttonBombaPH1;
         private System.Windows.Forms.GroupBox groupBox0;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel22;
-        private ZedGraph.ZedGraphControl zedGraphControlPH0;
+        private global::ZedGraph.ZedGraphControl zedGraphControlPH0;
         private System.Windows.Forms.Button buttonNivel0;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel23;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel24;
@@ -2698,14 +2694,14 @@
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel17;
         private System.Windows.Forms.Label label24;
         private System.Windows.Forms.Label labelPHIref;
-        private ZedGraph.ZedGraphControl zedGraphControlPHI;
+        private global::ZedGraph.ZedGraphControl zedGraphControlPHI;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel9;
         private System.Windows.Forms.Button buttonPancreatina;
         private System.Windows.Forms.Button buttonNaOH;
         private System.Windows.Forms.Button buttonTrasvaseE_I;
         private System.Windows.Forms.GroupBox groupBoxEstomago;
         private System.Windows.Forms.TableLayoutPanel tableEstomago;
-        private ZedGraph.ZedGraphControl zedGraphControlPHE;
+        private global::ZedGraph.ZedGraphControl zedGraphControlPHE;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel15;
         private System.Windows.Forms.Button buttonBombaCultivo;
         private System.Windows.Forms.Button buttonPepsina;

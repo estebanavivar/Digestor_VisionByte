@@ -1,32 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Xml;
 
 namespace Digestor_Suplente_y_Colon
 {
-    class actionsXML
+    class RecipesManager
     {
-        // Leemos un xml con diferentes secciones por cada accion y dentro de cada accion diferentes secciones con cada instruccion
-        /*                  
-            <Acciones>
-                <Accion>
-                    <Info ID = "0" time="0" />
-                    <Instruccion ID = "0" name="Bomba" action = "Temporizar" value = "7200" />
-                    <Instruccion ID = "1" name="ControlpHMETRO" action = "Start" value = "Start" />
-                </Accion>
-                <Accion>
-                    <Info ID = "1" time="40"  />
-                    <Instruccion ID = "0" name="Bomba" action = "SetDO" value = "false" />
-                    <Instruccion ID = "1" name="ControlpHMETRO" action = "SetPH" value = "4.5" />
-                    <Instruccion ID = "2" name="Bomba01" action = "SetDO" value = "true" />
-                </Accion>
-            </Acciones>
-         */
-        public void createXML(string tempXML, List<Action> actions, string titulo)
+        public void CreateXML(string tempXML, List<Action> actions, string titulo)
         {
             XmlDocument doc = new XmlDocument();
             XmlDeclaration xmlDeclaration = doc.CreateXmlDeclaration("1.0", "UTF-8", null);
@@ -60,7 +41,7 @@ namespace Digestor_Suplente_y_Colon
             doc.Save(tempXML);
         }
 
-        public string actions2String(List<Action> actions, string titulo)
+        public string Actions2String(List<Action> actions, string titulo)
         {
             string xmlString;
 
@@ -102,7 +83,7 @@ namespace Digestor_Suplente_y_Colon
             return xmlString;
         }
 
-        public List<Action> loadXML(string tempXML, out string titulo)
+        public List<Action> LoadXML(string tempXML, out string titulo)
         {
             List<Action> actions = new List<Action>();
             XmlDocument xmldoc = new XmlDocument();
@@ -149,7 +130,7 @@ namespace Digestor_Suplente_y_Colon
             return actions;
         }
 
-        public List<Action> string2XML(string tempXML, out string titulo)
+        public List<Action> String2XML(string tempXML, out string titulo)
         {
             List<Action> actions = new List<Action>();
             XmlDocument xmldoc = new XmlDocument();
@@ -196,7 +177,6 @@ namespace Digestor_Suplente_y_Colon
             return actions;
         }
 
-        #region Ejemplos base
 
         public void addNode(string tempXml)
         {
@@ -304,8 +284,5 @@ namespace Digestor_Suplente_y_Colon
                 var Name = node.Attributes["Name"].Value;
             }
         }
-
-        #endregion
-
     }
 }

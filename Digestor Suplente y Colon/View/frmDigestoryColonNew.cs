@@ -1,0 +1,397 @@
+﻿using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace Digestor_Suplente_y_Colon
+{
+    public partial class frmDigestoryColonNew : Form
+    {
+        Control control;
+        // SE DECLARAN Y ACTUALIZAN EN EL FORM
+
+        //Digestor
+        ZedGraph GraficaPHE;                          //Gráfica para mostrar el PH del estómago
+        ZedGraph GraficaPHI;                          //Gráfica para mostrar el PH del intestino
+        //Colon
+        ZedGraph GraficaPH0;                          //Gráfica para mostrar el PH0 Colon Ascendente
+        ZedGraph GraficaPH1;                          //Gráfica para mostrar el PH1 Colon transversal
+        ZedGraph GraficaPH2;                          //Gráfica para mostrar el PH2 Colon Descendente
+
+        private readonly string Time = "time";
+        private readonly string PH = "PH";
+
+        public frmDigestoryColonNew()
+        {
+            InitializeComponent();
+            StartPosition = FormStartPosition.CenterScreen;
+            WindowState = FormWindowState.Maximized;
+
+            Config.LoadConfig();
+
+            control = new Control(this);
+
+            GraficaPHE = new ZedGraph(zedGraphControlPHE, "PHE", Time, PH);
+            GraficaPHI = new ZedGraph(zedGraphControlPHI, "PHI", Time, PH);
+            
+            GraficaPH0 = new ZedGraph(zedGraphControlPH0, "PH0", Time, PH);
+            GraficaPH1 = new ZedGraph(zedGraphControlPH1, "PH1", Time, PH);
+            GraficaPH2 = new ZedGraph(zedGraphControlPH2, "PH2", Time, PH);
+        }
+
+        public void RefreshButton(Button button, bool active)
+        {
+            button.BackColor = active ? Color.Orange : Color.WhiteSmoke;
+        }
+
+        public void RefreshGuiGeneral()
+        {
+            BeginInvoke((MethodInvoker)(() =>
+            {
+                if(control.Start_Colon)
+                    labelProgSelccionado.Text = "Ejecutando: " + control.tituloAcciones;
+                else
+                    labelProgSelccionado.Text = "Programa: " + control.tituloAcciones;
+
+                labelAcciones.Text = control.Acciones;
+                labelCiclo.Text = control.NumeroCiclo.ToString();
+                labelT.Text = control.NumeroPeriodo.ToString();
+                labelminutes.Text = (Convert.ToDouble(control.NumeroPeriodo) / 60).ToString("0.00");
+
+                UTCToLocalTime();
+
+                if (control.Start_Colon)
+                {
+                    pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_toggle_on_240;
+                }
+                else
+                {
+                    pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_toggle_off_240;
+                }
+
+                if (control.Modo)
+                {
+                    pictureBoxMODO.Image = Properties.Resources.icons8_exercise_80;
+                }
+                else
+                {
+                    pictureBoxMODO.Image = Properties.Resources.icons8_walking_80;
+                }
+            }));
+        }
+
+        public void RefreshDigestorSuplenteGui()     //Refresca indicadores Digestor Suplente
+        {
+            BeginInvoke((MethodInvoker)(() =>
+            {
+
+                labelPHE.Text = control.PHmetroEstomago.PH.ToString("0.00");
+                labelPHEref.Text = control.PHE.ToString();
+
+                labelVaciadoE_V.Text = control.Bomba_Vaciado_Estomago.GetVoltage().ToString("0.00");
+                labelVaciadoE_RPM.Text = control.Bomba_Vaciado_Estomago.GetRpm().ToString("0.00");
+                labelVaciadoE_Q.Text = control.Bomba_Vaciado_Estomago.GetCaudal().ToString("0.00");
+
+
+                try
+                {
+                    labelControlActivoE.Text = control.MiControlPHEstomago.ControlActivo.ToString();
+                }
+                catch
+                {
+                    labelControlActivoE.Text = "false";
+                }
+
+                try
+                {
+                    if (control.MiControlPHEstomago.ControlAcido)
+                        labelTipoControlE.Text = "ÁCIDO";
+                    else
+                        labelTipoControlE.Text = "BÁSICO";
+                }
+                catch
+                {
+                    labelTipoControlE.Text = "false";
+                }
+
+                RefreshButton(buttonBombaCultivo, control.BombaCultivo.Status);
+                RefreshButton(buttonBombaHCl, control.BombaHClEstomago.Status);
+                RefreshButton(buttonPepsina, control.BombaPepsina.Status);
+                if (control.Bomba_Electrolitos.Status || control.Bomba_Lipasa.Status)
+                    RefreshButton(buttonLipasa, true);
+                else
+                    RefreshButton(buttonLipasa, false);
+                RefreshButton(buttonTrasvaseE_I, control.BombaTrasvaseE_I.Status);
+
+
+                labelPHI.Text = control.PHmetroIntestino.PH.ToString("0.00");
+                labelPHIref.Text = control.PHI.ToString();
+
+                labelVaciadoI_V.Text = control.Bomba_Vaciado_Intestino.GetVoltage().ToString("0.00");
+                labelVaciadoI_RPM.Text = control.Bomba_Vaciado_Intestino.GetRpm().ToString("0.00");
+                labelVaciadoI_Q.Text = control.Bomba_Vaciado_Intestino.GetCaudal().ToString("0.00");
+
+
+                UpdateActiveControl(labelControlActivoI, control?.MiControlPHIntestino);
+                RefreshPHControl(labelTipoControlI, control?.MiControlPHIntestino);
+
+
+                RefreshButton(buttonBiliar2, control.Bomba_Extracto_Biliar2.Status);
+                RefreshButton(buttonBiliar4, control.Bomba_Extracto_Biliar4.Status);
+                RefreshButton(buttonPancreatina, control.BombaPancreatinaIntestino.Status);
+                RefreshButton(buttonNaOH, control.BombaNaOHIntestino.Status);
+                RefreshButton(buttonBombaIntestino, control.BombaEntrada.Status);
+                RefreshButton(buttonBombaEntrada, control.BombaEntrada.Status);
+
+                GraficaPHE.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetroEstomago.PH);
+                GraficaPHI.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetroIntestino.PH);
+            }));
+        }
+
+        public void RefreshColonGui()                 //Refresca indicadores del Colon
+        {
+            BeginInvoke((MethodInvoker)(() =>
+            {
+                RefreshButton(buttonBombaIntestino, control.BombaEntrada.Status);
+                RefreshButton(buttonBombaEntrada, control.BombaEntrada.Status);
+                RefreshButton(buttonBombaPH0, control.BombaPH0.Status);
+                RefreshButton(buttonBombaPH1, control.BombaPH1.Status);
+                RefreshButton(buttonBombaPH2, control.BombaPH2.Status);
+                RefreshButton(buttonBomba0_1, control.Bomba0_1.Status);
+                RefreshButton(buttonBomba1_2, control.Bomba1_2.Status);
+                RefreshButton(buttonBombaSalida, control.BombaSalida.Status);
+
+                RefreshButton(buttonNivel0, control.SensorNivel0.Status);
+                RefreshButton(buttonNivel1, control.SensorNivel1.Status);
+                RefreshButton(buttonNivel2, control.SensorNivel2.Status);
+
+                GraficaPH0.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetro0.PH);
+                GraficaPH1.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetro1.PH);
+                GraficaPH2.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetro2.PH);
+
+                labelPH0.Text = control.PHmetro0.PH.ToString("0.00");
+                labelPH1.Text = control.PHmetro1.PH.ToString("0.00");
+                labelPH2.Text = control.PHmetro2.PH.ToString("0.00");
+
+                labelPH0ref.Text = control.PHC0.ToString();
+                labelPH1ref.Text = control.PHC1.ToString();
+                labelPH2ref.Text = control.PHC2.ToString();
+
+                // TODO: Check if this causes malfunction, using and changing labels inside a func.
+                UpdateActiveControl(labelControlActivo0, control?.MiControlPH0);
+                UpdateActiveControl(labelControlActivo1, control?.MiControlPH1);
+                UpdateActiveControl(labelControlActivo2, control?.MiControlPH2);
+
+                RefreshPHControl(labelTipoControl0, control?.MiControlPH0);
+                RefreshPHControl(labelTipoControl1, control?.MiControlPH1);
+                RefreshPHControl(labelTipoControl2, control?.MiControlPH2);
+            }));
+
+        }
+
+        public void ClearGraphs()
+        {
+            //Digestor
+            GraficaPHE.ClearCurve();
+            GraficaPHI.ClearCurve();
+            //Colon
+            GraficaPH0.ClearCurve();
+            GraficaPH1.ClearCurve();
+            GraficaPH2.ClearCurve();
+        }
+
+        private void UTCToLocalTime()
+        {
+            labelhora.Text = control.TimeNow.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+            labelHoraInicio.Text = control.timeStart.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+            labelInicioCiclo.Text = control.timeStartCiclo.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+            labelNextAccion.Text = control.timeNextAction.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+            labelFinCiclo.Text = control.timeFinCiclo.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+        }
+
+        private void frmDigestoryColonNew_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            control.CloseApp();
+        }
+        
+        private void pictureBoxSTARTSTOP_Click(object sender, EventArgs e)
+        {
+            if(control.Start_Colon)
+            {
+                control.buttonSTOP_Click();
+                pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_toggle_off_240;
+            }
+            else
+            {
+                control.buttonSTART_Click();
+                pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_toggle_on_240;
+
+                ClearGraphs();
+            }
+        }    
+
+        private void pictureBoxBloqueo_Click(object sender, EventArgs e)
+        {
+            BlockInterface();
+        }
+
+        private void BlockInterface()
+        {
+            tabControl.Enabled = !tabControl.Enabled;
+            pictureBoxSTARTSTOP.Enabled = !pictureBoxSTARTSTOP.Enabled;
+            pictureBoxMODO.Enabled = !pictureBoxMODO.Enabled;
+            pictureBoxConfigurar.Enabled = !pictureBoxConfigurar.Enabled;
+
+            pictureBoxBloqueo.Image = tabControl.Enabled ?
+                Properties.Resources.icons8_padlock_240 :
+                Properties.Resources.icons8_lock_240;
+        }
+
+        private void UpdateActiveControl(Label label, PHMeterController controlPH)
+        {
+            try
+            {
+                label.Text = controlPH.ControlActivo.ToString();
+            }
+            catch
+            {
+                label.Text = "false";
+            }
+        }
+
+        private void RefreshPHControl(Label labelControl, PHMeterController controlPH)
+        {
+            try
+            {
+                if (controlPH.ControlAcido)
+                    labelControl.Text = "ÁCIDO";
+                else
+                    labelControl.Text = "BÁSICO";
+            }
+            catch
+            {
+                labelControl.Text = "false";
+            }
+        }
+        
+        private void pictureBoxMODO_Click(object sender, EventArgs e)
+        {
+            control.buttonMODO_Click();
+        }
+        
+        private void pictureBoxConfigurar_Click(object sender, EventArgs e)
+        {
+            control.buttonConfigurar_Click();
+        }
+
+        private void buttonBombaCultivo_Click(object sender, EventArgs e)
+        {
+            control.buttonBombaCultivo_Click();
+        }
+
+        private void buttonBombaHCl_Click(object sender, EventArgs e)
+        {
+            control.buttonBombaHCl_Click();
+        }
+
+        private void buttonPepsina_Click(object sender, EventArgs e)
+        {
+            control.buttonPepsina_Click();
+        }
+
+        private void buttonLipasa_Click(object sender, EventArgs e)
+        {
+            control.buttonLipasa_Click();
+        }
+
+        private void buttonTrasvaseE_I_Click(object sender, EventArgs e)
+        {
+            control.buttonTrasvaseE_I_Click();
+        }
+
+        private void buttonBiliar4_Click(object sender, EventArgs e)
+        {
+            control.buttonBiliar4_Click();
+        }
+
+        private void buttonBiliar2_Click(object sender, EventArgs e)
+        {
+            control.buttonBiliar2_Click();
+        }
+
+        private void buttonPancreatina_Click(object sender, EventArgs e)
+        {
+            control.buttonPancreatina_Click();
+        }
+
+        private void buttonNaOH_Click(object sender, EventArgs e)
+        {
+            control.buttonNaOH_Click();
+        }
+
+
+        private void labelTipoControlE_Click(object sender, EventArgs e)
+        {
+            control.labelTipoControlE_Click();
+        }
+
+        private void labelTipoControlI_Click(object sender, EventArgs e)
+        {
+            control.labelTipoControlI_Click();
+        }
+
+        private void buttonBombaIntestino_Click(object sender, EventArgs e)
+        {
+            control.buttonBombaEntrada_Click();
+        }
+
+        private void buttonBombaEntrada_Click(object sender, EventArgs e)
+        {
+            control.buttonBombaEntrada_Click();
+        }
+
+        private void buttonBombaPH0_Click(object sender, EventArgs e)
+        {
+            control.buttonBombaPH0_Click();
+        }
+
+        private void buttonBomba0_1_Click(object sender, EventArgs e)
+        {
+            control.buttonBomba0_1_Click();
+        }
+
+        private void buttonBombaPH1_Click(object sender, EventArgs e)
+        {
+            control.buttonBombaPH1_Click();
+        }
+
+        private void buttonBomba1_2_Click(object sender, EventArgs e)
+        {
+            control.buttonBomba1_2_Click();
+        }
+
+        private void buttonBombaPH2_Click(object sender, EventArgs e)
+        {
+            control.buttonBombaPH2_Click();
+        }
+
+        private void buttonBombaSalida_Click(object sender, EventArgs e)
+        {
+            control.buttonBombaSalida_Click();
+        }
+
+        private void labelTipoControl0_Click(object sender, EventArgs e)
+        {
+            control.labelTipoControl0_Click();
+        }
+
+        private void labelTipoControl1_Click(object sender, EventArgs e)
+        {
+            control.labelTipoControl1_Click();
+        }
+
+        private void labelTipoControl2_Click(object sender, EventArgs e)
+        {
+            control.labelTipoControl2_Click();
+        }
+    }
+}

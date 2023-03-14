@@ -81,13 +81,13 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="NationalInstruments.Common, Version=17.5.40.49153, Culture=neutral, PublicKeyToken=dc6ad606294fc298, processorArchitecture=MSIL">
+    <Reference Include="NationalInstruments.Common, Version=19.1.40.49152, Culture=neutral, PublicKeyToken=dc6ad606294fc298, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>bin\Debug\NationalInstruments.Common.dll</HintPath>
+      <HintPath>..\..\..\..\Program Files (x86)\National Instruments\Measurement Studio\DotNET\v4.0\AnyCPU\NationalInstruments.Common 19.1.40\NationalInstruments.Common.dll</HintPath>
     </Reference>
-    <Reference Include="NationalInstruments.DAQmx, Version=18.6.45.0, Culture=neutral, PublicKeyToken=4febd62461bf11a4, processorArchitecture=AMD64">
+    <Reference Include="NationalInstruments.DAQmx, Version=21.3.45.49317, Culture=neutral, PublicKeyToken=4febd62461bf11a4, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>bin\Debug\NationalInstruments.DAQmx.dll</HintPath>
+      <HintPath>..\..\..\..\Program Files (x86)\National Instruments\MeasurementStudioVS2012\DotNET\Assemblies (64-bit)\21.3.45.49317\NationalInstruments.DAQmx.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.configuration" />
@@ -109,31 +109,42 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ClassConfig.cs" />
-    <Compile Include="conexionsXML.cs" />
-    <Compile Include="Comun.cs" />
-    <Compile Include="Control.cs" />
-    <Compile Include="frmConfiguration.cs">
+    <Compile Include="Config\Config.cs" />
+    <Compile Include="Config\Logger.cs" />
+    <Compile Include="Hardware\BombaVaciado.cs" />
+    <Compile Include="Hardware\Connection\ConnectionsXML.cs" />
+    <Compile Include="Logic\Recipes\Recipes.cs" />
+    <Compile Include="Logic\Control.cs" />
+    <Compile Include="Hardware\Connection\Connections.cs" />
+    <Compile Include="Hardware\Controllers\LevelController.cs" />
+    <Compile Include="Hardware\Controllers\PHMeterController.cs" />
+    <Compile Include="Hardware\NationalInstruments\NIAI.cs" />
+    <Compile Include="Hardware\NationalInstruments\NIAO.cs" />
+    <Compile Include="Hardware\NationalInstruments\NIDI.cs" />
+    <Compile Include="Hardware\NationalInstruments\NIDO.cs" />
+    <Compile Include="Hardware\Pumps\PumpsConfiguration.cs" />
+    <Compile Include="Logic\CodeTimeChecker.cs" />
+    <Compile Include="View\frmConfiguration.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmConfiguration.Designer.cs">
+    <Compile Include="View\frmConfiguration.Designer.cs">
       <DependentUpon>frmConfiguration.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmDigestoryColonNew.cs">
+    <Compile Include="View\frmDigestoryColonNew.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmDigestoryColonNew.Designer.cs">
+    <Compile Include="View\frmDigestoryColonNew.Designer.cs">
       <DependentUpon>frmDigestoryColonNew.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmTestBombaVaciado.cs">
+    <Compile Include="View\frmTestBombaVaciado.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmTestBombaVaciado.designer.cs">
+    <Compile Include="View\frmTestBombaVaciado.designer.cs">
       <DependentUpon>frmTestBombaVaciado.cs</DependentUpon>
     </Compile>
-    <Compile Include="actionsXML.cs" />
-    <Compile Include="NationalInstruments.cs" />
-    <Compile Include="Portavo.cs" />
+    <Compile Include="View\ZedGraph.cs" />
+    <Compile Include="Logic\Recipes\RecipesManager.cs" />
+    <Compile Include="Hardware\Pumps\Portavo.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
@@ -143,13 +154,13 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="frmConfiguration.resx">
+    <EmbeddedResource Include="View\frmConfiguration.resx">
       <DependentUpon>frmConfiguration.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmDigestoryColonNew.resx">
+    <EmbeddedResource Include="View\frmDigestoryColonNew.resx">
       <DependentUpon>frmDigestoryColonNew.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmTestBombaVaciado.resx">
+    <EmbeddedResource Include="View\frmTestBombaVaciado.resx">
       <DependentUpon>frmTestBombaVaciado.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -200,6 +211,7 @@
     <None Include="Resources\icons8-checkmark-2401.png" />
     <None Include="Resources\icons8-checkmark-240.png" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
