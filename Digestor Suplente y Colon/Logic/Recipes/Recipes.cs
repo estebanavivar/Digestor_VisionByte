@@ -2,13 +2,16 @@
 
 namespace Digestor_Suplente_y_Colon
 {
-    public struct Action
+    public class Action
     {
-        public int ID;
-        public int time;
+        public int ID { get; set; }
+        public int time { get; set; }
 
         // Lista de acciones en cada accion ¿string?
         public List<Instruction> instructions;
+
+        public Action()
+        {}
 
         public Action(int id, int Time, List<Instruction> Instructions)
         {
@@ -18,12 +21,15 @@ namespace Digestor_Suplente_y_Colon
         }
     }
 
-    public struct Instruction
+    public class Instruction
     {
         public int ID;
         public string name;
         public string action;
         public string value;
+
+        public Instruction()
+        {}
 
         public Instruction(int id, string Name, string Action, string Value)
         {
