@@ -91,7 +91,6 @@ namespace Digestor_Suplente_y_Colon
                 fileName = dialog.FileName;
 
                 labelFilename.Text = fileName;
-                labelTitle.Text = titulo;
                 textBoxTitulo.Text = titulo;
 
                 string content = File.ReadAllText(Path);
@@ -122,11 +121,19 @@ namespace Digestor_Suplente_y_Colon
             // set filters - this can be done in properties as well
             savefile.Filter = "Text files (*.DigestorColon)|*.DigestorColon|All files (*.*)|*.*";
 
-            if (savefile.ShowDialog() == DialogResult.OK)
+            if (titulo?.Length > 0)
             {
-                string content = richTextBox1.Text;
-                listActions = manageXML.String2XML(content, out titulo);
-                manageXML.CreateXML(savefile.FileName, listActions, titulo);
+                if (savefile.ShowDialog() == DialogResult.OK)
+                {
+                    string content = richTextBox1.Text;
+                    listActions = manageXML.String2XML(content, out titulo);
+                    manageXML.CreateXML(savefile.FileName, listActions, titulo);
+                    labelFilename.Text = savefile.FileName;
+                }
+            }
+            else
+            {
+                MessageBox.Show("El campo título es obligatorio", "Alerta");
             }
         }
 
@@ -197,23 +204,19 @@ namespace Digestor_Suplente_y_Colon
 
             listActions.Insert(selectedIndex + 1, new Action(actionId, time, new List<Instruction>()));
             UpdateListActionsIDs();
-
-            comboBoxActions.Items.Clear();
-            UpdateGUI();
-            comboBoxActions.SelectedIndex = ++selectedIndex;
+            UpdateComboboxActions(++selectedIndex);
         }
 
         private void buttonDelete_Click(object sender, EventArgs e)
         {
             int selectedIndex = comboBoxActions.SelectedIndex;
 
-            listActions.RemoveAt(selectedIndex);
-            UpdateListActionsIDs();
-
-            comboBoxActions.Items.Clear();
-            UpdateGUI();
-            comboBoxActions.SelectedIndex = --selectedIndex < 0 ? 0 : selectedIndex;
-
+            if (listActions.Count > 1)
+            {
+                listActions.RemoveAt(selectedIndex);
+                UpdateListActionsIDs();
+                UpdateComboboxActions(--selectedIndex < 0 ? 0 : selectedIndex);
+            }
         }
 
         private void UpdateListActionsIDs()
@@ -223,6 +226,18 @@ namespace Digestor_Suplente_y_Colon
                 listActions[i].ID = i + 1;
             }
         }
+
+        private void frmConfiguration_Load(object sender, EventArgs e)
+        {
+            listActions.Insert(0, new Action(1, 0, new List<Instruction>()));
+            UpdateComboboxActions(0);
+        }
+
+        private void UpdateComboboxActions(int selectedIndex)
+        {
+            comboBoxActions.Items.Clear();
+            UpdateGUI();
+            comboBoxActions.SelectedIndex = selectedIndex;
+        }
     }
-    
 }
