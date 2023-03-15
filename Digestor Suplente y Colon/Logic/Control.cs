@@ -953,8 +953,8 @@ namespace Digestor_Suplente_y_Colon
                 frmConfiguration = new frmConfiguration(this);
                 if (frmConfiguration.ShowDialog() == DialogResult.OK)
                 {
-                    listActions = frmConfiguration.listActions;
-                    tituloAcciones = frmConfiguration.titulo;
+                    listActions = frmConfiguration.Actions;
+                    tituloAcciones = frmConfiguration.Title;
                 }
             } 
             else

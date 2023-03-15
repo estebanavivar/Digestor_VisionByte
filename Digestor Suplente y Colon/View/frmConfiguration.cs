@@ -7,12 +7,15 @@ namespace Digestor_Suplente_y_Colon
 {
     public partial class frmConfiguration : Form
     {
+        public string Title { get; set; }
 
-        public List<Action> listActions = new List<Action>();
+        public List<Action> Actions { get; set; } = new List<Action>();
+
         RecipesManager manageXML = new RecipesManager();
         public Control control;
         string fileName;
-        public string titulo;
+
+        private string CELL_TEXT_ERROR = "Celda incompleta";
 
         public frmConfiguration(Control control_)
         {
@@ -69,9 +72,12 @@ namespace Digestor_Suplente_y_Colon
             control = control_;
         }
 
-        private void loadButton_Click(object sender, EventArgs e)
+        private void UpdateListActionsIDs()
         {
-            LoadFile();
+            for (int i = 0; i < Actions.Count; i++)
+            {
+                Actions[i].ID = i + 1;
+            }
         }
 
         private void LoadFile()
@@ -87,11 +93,13 @@ namespace Digestor_Suplente_y_Colon
                 comboBoxActions.Items.Clear();
 
                 string Path = dialog.FileName;
-                listActions = manageXML.LoadXML(Path, out titulo);
+                string title;
+                Actions = manageXML.LoadXML(Path, out title);
                 fileName = dialog.FileName;
 
                 labelFilename.Text = fileName;
-                textBoxTitulo.Text = titulo;
+                Title = title;
+                textBoxTitulo.Text = Title;
 
                 string content = File.ReadAllText(Path);
                 richTextBox1.Text = content;
@@ -99,18 +107,102 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-
         private void UpdateGUI()
         {
-            for (int i = 0; i < listActions.Count; i++)
+            for (int i = 0; i < Actions.Count; i++)
             {
-                comboBoxActions.Items.Add((i+1).ToString());
+                comboBoxActions.Items.Add((i + 1).ToString());
             }
 
             if (comboBoxActions.Items.Count > 0)
             {
                 comboBoxActions.SelectedIndex = 0;
             }
+        }
+
+        private void SelectComboBoxAction(int selected)
+        {
+            textBoxID.Text = Actions[selected].ID.ToString();
+            textBoxTime.Text = Actions[selected].time.ToString();
+
+            dataGridView1.Rows.Clear();
+            dataGridView1.Refresh();
+
+            foreach (Instruction instrucciones in Actions[selected].instructions)
+            {
+                DataGridViewRow row = (DataGridViewRow)dataGridView1.Rows[0].Clone();
+                row.Cells[0].Value = instrucciones.name;
+                row.Cells[1].Value = instrucciones.action;
+                row.Cells[2].Value = instrucciones.value;
+                dataGridView1.Rows.Add(row);
+            }
+        }
+
+        private void UpdateComboboxActions(int selectedIndex)
+        {
+            comboBoxActions.Items.Clear();
+            UpdateGUI();
+            comboBoxActions.SelectedIndex = selectedIndex;
+        }
+
+        private void ModifyXML()
+        {
+            try
+            {
+                Action actionModify = new Action();
+                List<Instruction> instructions = new List<Instruction>();
+                
+                Title = textBoxTitulo.Text;
+
+                actionModify.ID = int.Parse(textBoxID.Text);
+                actionModify.time = int.Parse(textBoxTime.Text);
+
+                int i = 0;
+                foreach (DataGridViewRow row in dataGridView1.Rows)
+                {
+                    if (!row.IsNewRow)
+                    {
+                        foreach (DataGridViewCell cell in row.Cells)
+                        {
+                            if (cell.Value == null || cell.Value.ToString().Length == 0)
+                            {
+                                cell.ErrorText = CELL_TEXT_ERROR;
+                            }
+                            else
+                            {
+                                cell.ErrorText = null;
+                            }
+                        }
+
+                        if (!HasRowCellError(row))
+                        {
+                            Instruction instruction = new Instruction
+                            {
+                                ID = i,
+                                name = row.Cells[0].Value.ToString(),
+                                action = row.Cells[1].Value.ToString(),
+                                value = row.Cells[2].Value.ToString()
+                            };
+
+                            instructions.Add(instruction);
+                            i++;
+                        }
+                    }
+                }
+
+                actionModify.instructions = instructions;
+
+                Actions[actionModify.ID - 1] = actionModify;
+
+                richTextBox1.Text = manageXML.Actions2String(Actions, textBoxTitulo.Text);
+            }
+            catch
+            { }
+        }
+
+        private void loadButton_Click(object sender, EventArgs e)
+        {
+            LoadFile();
         }
 
         private void saveButton_Click(object sender, EventArgs e)
@@ -121,25 +213,46 @@ namespace Digestor_Suplente_y_Colon
             // set filters - this can be done in properties as well
             savefile.Filter = "Text files (*.DigestorColon)|*.DigestorColon|All files (*.*)|*.*";
 
-            if (titulo?.Length > 0)
+            if (textBoxTitulo.Text?.Length > 0)
             {
-                if (savefile.ShowDialog() == DialogResult.OK)
+                if (!HasDataGridViewError(dataGridView1))
                 {
-                    string content = richTextBox1.Text;
-                    listActions = manageXML.String2XML(content, out titulo);
-                    manageXML.CreateXML(savefile.FileName, listActions, titulo);
-                    labelFilename.Text = savefile.FileName;
+                    if (savefile.ShowDialog() == DialogResult.OK)
+                    {
+                        string content = richTextBox1.Text;
+                        Actions = manageXML.String2XML(content, out string titulo);
+                        manageXML.CreateXML(savefile.FileName, Actions, titulo);
+                        labelFilename.Text = savefile.FileName;
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("No se puede guardar: alguna de las celdas contiene un error.", "Alerta");
                 }
             }
             else
             {
-                MessageBox.Show("El campo título es obligatorio", "Alerta");
+                MessageBox.Show("El campo título es obligatorio.", "Alerta");
             }
         }
 
-        private void buttonChangeTitle_Click(object sender, EventArgs e)
+        private bool HasDataGridViewError(DataGridView dataGridView)
         {
-            titulo = textBoxTitulo.Text;
+            foreach (DataGridViewRow row in dataGridView1.Rows)
+            {
+                return HasRowCellError(row);
+            }
+            return false;
+        }
+
+        private bool HasRowCellError(DataGridViewRow row)
+        {
+            foreach (DataGridViewCell cell in row.Cells)
+            {
+                if (cell.ErrorText?.Length > 0)
+                    return true;
+            }
+            return false;
         }
 
         private void comboBoxActions_SelectedIndexChanged(object sender, EventArgs e)
@@ -147,97 +260,48 @@ namespace Digestor_Suplente_y_Colon
             SelectComboBoxAction(comboBoxActions.SelectedIndex);
         }
 
-        private void SelectComboBoxAction(int selected)
-        {
-            textBoxID.Text = listActions[selected].ID.ToString();
-            textBoxTime.Text = listActions[selected].time.ToString();
-
-            dataGridView1.Rows.Clear();
-            dataGridView1.Refresh();
-
-            foreach (Instruction instrucciones in listActions[selected].instructions)
-            {
-                DataGridViewRow row = (DataGridViewRow)dataGridView1.Rows[0].Clone();
-                row.Cells[0].Value = instrucciones.name;
-                row.Cells[1].Value = instrucciones.action;
-                row.Cells[2].Value = instrucciones.value;
-                dataGridView1.Rows.Add(row);
-            }
-        }
-
-        private void buttonModify_Click(object sender, EventArgs e)
-        {
-            Action actionModify = new Action();
-            List<Instruction> instructions = new List<Instruction>();
-            Instruction instruction = new Instruction();
-
-            actionModify.ID = int.Parse(textBoxID.Text);
-            actionModify.time = int.Parse(textBoxTime.Text);
-            
-            int i = 0;
-            foreach (DataGridViewRow row in dataGridView1.Rows)
-            {
-                if (!row.IsNewRow)
-                {
-                    instruction.ID = i;
-                    instruction.name = row.Cells[0].Value.ToString();
-                    instruction.action = row.Cells[1].Value.ToString();
-                    instruction.value = row.Cells[2].Value.ToString();
-
-                    instructions.Add(instruction);
-                    i++;
-                }
-            }
-
-            actionModify.instructions = instructions;
-
-            listActions[actionModify.ID - 1] = actionModify;
-                        
-            richTextBox1.Text = manageXML.Actions2String(listActions, titulo);
-        }
-
         private void buttonInsert_Click(object sender, EventArgs e)
         {
             int selectedIndex = comboBoxActions.SelectedIndex;
             int actionId = selectedIndex + 2;
-            int time = listActions[selectedIndex].time + 1;
+            int time = Actions[selectedIndex].time + 1;
 
-            listActions.Insert(selectedIndex + 1, new Action(actionId, time, new List<Instruction>()));
+            Actions.Insert(selectedIndex + 1, new Action(actionId, time, new List<Instruction>()));
             UpdateListActionsIDs();
             UpdateComboboxActions(++selectedIndex);
+
+            ModifyXML();
         }
 
         private void buttonDelete_Click(object sender, EventArgs e)
         {
             int selectedIndex = comboBoxActions.SelectedIndex;
 
-            if (listActions.Count > 1)
+            if (Actions.Count > 1)
             {
-                listActions.RemoveAt(selectedIndex);
+                Actions.RemoveAt(selectedIndex);
                 UpdateListActionsIDs();
                 UpdateComboboxActions(--selectedIndex < 0 ? 0 : selectedIndex);
             }
-        }
 
-        private void UpdateListActionsIDs()
-        {
-            for (int i = 0; i < listActions.Count; i++)
-            {
-                listActions[i].ID = i + 1;
-            }
+            ModifyXML();
         }
 
         private void frmConfiguration_Load(object sender, EventArgs e)
         {
-            listActions.Insert(0, new Action(1, 0, new List<Instruction>()));
+            Actions.Insert(0, new Action(1, 0, new List<Instruction>()));
             UpdateComboboxActions(0);
         }
 
-        private void UpdateComboboxActions(int selectedIndex)
+        private void textBoxTitulo_TextChanged(object sender, EventArgs e)
         {
-            comboBoxActions.Items.Clear();
-            UpdateGUI();
-            comboBoxActions.SelectedIndex = selectedIndex;
+            richTextBox1.Text = manageXML.Actions2String(Actions, textBoxTitulo.Text);
+        }
+
+        private void dataGridView1_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+
+           ModifyXML();
         }
     }
 }

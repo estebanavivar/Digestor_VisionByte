@@ -41,7 +41,6 @@
             this.tableLayoutPanel7 = new System.Windows.Forms.TableLayoutPanel();
             this.tableLayoutPanel8 = new System.Windows.Forms.TableLayoutPanel();
             this.textBoxTitulo = new System.Windows.Forms.TextBox();
-            this.buttonChangeTitle = new System.Windows.Forms.Button();
             this.label3 = new System.Windows.Forms.Label();
             this.groupBoxAcciones = new System.Windows.Forms.GroupBox();
             this.tableLayoutPanel9 = new System.Windows.Forms.TableLayoutPanel();
@@ -56,14 +55,13 @@
             this.tableLayoutPanel12 = new System.Windows.Forms.TableLayoutPanel();
             this.buttonDelete = new System.Windows.Forms.Button();
             this.buttonInsert = new System.Windows.Forms.Button();
-            this.buttonModify = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.Equipo = new System.Windows.Forms.DataGridViewComboBoxColumn();
-            this.Instruccion = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Valor = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
             this.buttonOK = new System.Windows.Forms.Button();
             this.buttonNOK = new System.Windows.Forms.Button();
+            this.Equipo = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.Instruccion = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Valor = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             this.tableLayoutPanel4.SuspendLayout();
@@ -222,12 +220,11 @@
             // 
             // tableLayoutPanel8
             // 
-            this.tableLayoutPanel8.ColumnCount = 3;
+            this.tableLayoutPanel8.ColumnCount = 2;
             this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 50F));
             this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 60F));
+            this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
             this.tableLayoutPanel8.Controls.Add(this.textBoxTitulo, 1, 0);
-            this.tableLayoutPanel8.Controls.Add(this.buttonChangeTitle, 2, 0);
             this.tableLayoutPanel8.Controls.Add(this.label3, 0, 0);
             this.tableLayoutPanel8.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel8.Location = new System.Drawing.Point(3, 3);
@@ -242,18 +239,9 @@
             this.textBoxTitulo.Dock = System.Windows.Forms.DockStyle.Fill;
             this.textBoxTitulo.Location = new System.Drawing.Point(53, 3);
             this.textBoxTitulo.Name = "textBoxTitulo";
-            this.textBoxTitulo.Size = new System.Drawing.Size(312, 20);
+            this.textBoxTitulo.Size = new System.Drawing.Size(372, 20);
             this.textBoxTitulo.TabIndex = 0;
-            // 
-            // buttonChangeTitle
-            // 
-            this.buttonChangeTitle.Location = new System.Drawing.Point(371, 3);
-            this.buttonChangeTitle.Name = "buttonChangeTitle";
-            this.buttonChangeTitle.Size = new System.Drawing.Size(54, 23);
-            this.buttonChangeTitle.TabIndex = 1;
-            this.buttonChangeTitle.Text = "Cambiar";
-            this.buttonChangeTitle.UseVisualStyleBackColor = true;
-            this.buttonChangeTitle.Click += new System.EventHandler(this.buttonChangeTitle_Click);
+            this.textBoxTitulo.TextChanged += new System.EventHandler(this.textBoxTitulo_TextChanged);
             // 
             // label3
             // 
@@ -389,13 +377,12 @@
             // 
             // tableLayoutPanel12
             // 
-            this.tableLayoutPanel12.ColumnCount = 3;
-            this.tableLayoutPanel12.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel12.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel12.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
+            this.tableLayoutPanel12.ColumnCount = 2;
+            this.tableLayoutPanel12.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel12.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel12.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
             this.tableLayoutPanel12.Controls.Add(this.buttonDelete, 0, 0);
             this.tableLayoutPanel12.Controls.Add(this.buttonInsert, 0, 0);
-            this.tableLayoutPanel12.Controls.Add(this.buttonModify, 2, 0);
             this.tableLayoutPanel12.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel12.Location = new System.Drawing.Point(3, 330);
             this.tableLayoutPanel12.Name = "tableLayoutPanel12";
@@ -407,9 +394,9 @@
             // buttonDelete
             // 
             this.buttonDelete.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonDelete.Location = new System.Drawing.Point(141, 3);
+            this.buttonDelete.Location = new System.Drawing.Point(211, 3);
             this.buttonDelete.Name = "buttonDelete";
-            this.buttonDelete.Size = new System.Drawing.Size(132, 28);
+            this.buttonDelete.Size = new System.Drawing.Size(202, 28);
             this.buttonDelete.TabIndex = 2;
             this.buttonDelete.Text = "Delete";
             this.buttonDelete.UseVisualStyleBackColor = true;
@@ -420,22 +407,11 @@
             this.buttonInsert.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonInsert.Location = new System.Drawing.Point(3, 3);
             this.buttonInsert.Name = "buttonInsert";
-            this.buttonInsert.Size = new System.Drawing.Size(132, 28);
+            this.buttonInsert.Size = new System.Drawing.Size(202, 28);
             this.buttonInsert.TabIndex = 0;
             this.buttonInsert.Text = "Insert";
             this.buttonInsert.UseVisualStyleBackColor = true;
             this.buttonInsert.Click += new System.EventHandler(this.buttonInsert_Click);
-            // 
-            // buttonModify
-            // 
-            this.buttonModify.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonModify.Location = new System.Drawing.Point(279, 3);
-            this.buttonModify.Name = "buttonModify";
-            this.buttonModify.Size = new System.Drawing.Size(134, 28);
-            this.buttonModify.TabIndex = 1;
-            this.buttonModify.Text = "Modify";
-            this.buttonModify.UseVisualStyleBackColor = true;
-            this.buttonModify.Click += new System.EventHandler(this.buttonModify_Click);
             // 
             // dataGridView1
             // 
@@ -445,30 +421,14 @@
             this.Equipo,
             this.Instruccion,
             this.Valor});
+            this.dataGridView1.Cursor = System.Windows.Forms.Cursors.Default;
             this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dataGridView1.GridColor = System.Drawing.Color.Gray;
             this.dataGridView1.Location = new System.Drawing.Point(3, 63);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.Size = new System.Drawing.Size(416, 261);
             this.dataGridView1.TabIndex = 3;
-            // 
-            // Equipo
-            // 
-            this.Equipo.HeaderText = "Equipo";
-            this.Equipo.Name = "Equipo";
-            this.Equipo.Width = 140;
-            // 
-            // Instruccion
-            // 
-            this.Instruccion.HeaderText = "Instruccion";
-            this.Instruccion.Name = "Instruccion";
-            this.Instruccion.Width = 125;
-            // 
-            // Valor
-            // 
-            this.Valor.FillWeight = 40F;
-            this.Valor.HeaderText = "Valor";
-            this.Valor.Name = "Valor";
+            this.dataGridView1.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellValueChanged);
             // 
             // tableLayoutPanel3
             // 
@@ -506,6 +466,24 @@
             this.buttonNOK.TabIndex = 1;
             this.buttonNOK.Text = "CANCELAR";
             this.buttonNOK.UseVisualStyleBackColor = true;
+            // 
+            // Equipo
+            // 
+            this.Equipo.HeaderText = "Equipo";
+            this.Equipo.Name = "Equipo";
+            this.Equipo.Width = 150;
+            // 
+            // Instruccion
+            // 
+            this.Instruccion.HeaderText = "Instruccion";
+            this.Instruccion.Name = "Instruccion";
+            this.Instruccion.Width = 125;
+            // 
+            // Valor
+            // 
+            this.Valor.FillWeight = 40F;
+            this.Valor.HeaderText = "Valor";
+            this.Valor.Name = "Valor";
             // 
             // frmConfiguration
             // 
@@ -558,7 +536,6 @@
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel7;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel8;
         private System.Windows.Forms.TextBox textBoxTitulo;
-        private System.Windows.Forms.Button buttonChangeTitle;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.GroupBox groupBoxAcciones;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel9;
@@ -572,11 +549,10 @@
         private System.Windows.Forms.TextBox textBoxTime;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel12;
         private System.Windows.Forms.Button buttonInsert;
-        private System.Windows.Forms.Button buttonModify;
         private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.Button buttonDelete;
         private System.Windows.Forms.DataGridViewComboBoxColumn Equipo;
         private System.Windows.Forms.DataGridViewTextBoxColumn Instruccion;
         private System.Windows.Forms.DataGridViewTextBoxColumn Valor;
-        private System.Windows.Forms.Button buttonDelete;
     }
 }
