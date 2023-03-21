@@ -46,15 +46,16 @@
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
+            this.buttonCalibratePump = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.trackBarV)).BeginInit();
             this.tableLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // buttonStart
             // 
-            this.buttonStart.Location = new System.Drawing.Point(12, 130);
+            this.buttonStart.Location = new System.Drawing.Point(12, 140);
             this.buttonStart.Name = "buttonStart";
-            this.buttonStart.Size = new System.Drawing.Size(258, 62);
+            this.buttonStart.Size = new System.Drawing.Size(160, 62);
             this.buttonStart.TabIndex = 0;
             this.buttonStart.Text = "START";
             this.buttonStart.UseVisualStyleBackColor = true;
@@ -62,9 +63,9 @@
             // 
             // buttonStop
             // 
-            this.buttonStop.Location = new System.Drawing.Point(295, 130);
+            this.buttonStop.Location = new System.Drawing.Point(200, 140);
             this.buttonStop.Name = "buttonStop";
-            this.buttonStop.Size = new System.Drawing.Size(256, 62);
+            this.buttonStop.Size = new System.Drawing.Size(160, 62);
             this.buttonStop.TabIndex = 1;
             this.buttonStop.Text = "STOP";
             this.buttonStop.UseVisualStyleBackColor = true;
@@ -256,12 +257,23 @@
             this.label6.TabIndex = 22;
             this.label6.Text = "ncaudal";
             // 
+            // buttonCalibratePump
+            // 
+            this.buttonCalibratePump.Location = new System.Drawing.Point(388, 140);
+            this.buttonCalibratePump.Name = "buttonCalibratePump";
+            this.buttonCalibratePump.Size = new System.Drawing.Size(160, 62);
+            this.buttonCalibratePump.TabIndex = 19;
+            this.buttonCalibratePump.Text = "CALIBRAR";
+            this.buttonCalibratePump.UseVisualStyleBackColor = true;
+            this.buttonCalibratePump.Click += new System.EventHandler(this.buttonCalibratePump_Click);
+            // 
             // frmTestBombaVaciado
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(563, 377);
+            this.ClientSize = new System.Drawing.Size(563, 371);
+            this.Controls.Add(this.buttonCalibratePump);
             this.Controls.Add(this.tableLayoutPanel1);
             this.Controls.Add(this.trackBarV);
             this.Controls.Add(this.labelNombre);
@@ -298,5 +310,6 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Button buttonCalibratePump;
     }
 }

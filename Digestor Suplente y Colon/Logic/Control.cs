@@ -28,7 +28,6 @@ namespace Digestor_Suplente_y_Colon
         public string tituloAcciones = "No seleccionado";
         RecipesManager manageXML = new RecipesManager();
         Connections conexions;
-        ConnectionsXML conexionsXML = new ConnectionsXML();
 
         CodeTimeChecker CTCTimerT;      //Checker del TimerT de periodo de proceso
         CodeTimeChecker CTCTimerRefresh;//Checker del Timerrefresh 
@@ -332,7 +331,7 @@ namespace Digestor_Suplente_y_Colon
             CTCTimerT = new CodeTimeChecker("TimerT");
             CTCTimerRefresh = new CodeTimeChecker("TimerRefresh");
 
-            conexions = conexionsXML.LoadXML(Config.configIOFile);
+            conexions = ConnectionsXML.GetApplicationConnections(Config.configIOFile);
             defineIO();
 
             TimerT2.Elapsed += new ElapsedEventHandler(OnTimedEvent);// Hook up the Elapsed event for the timer.
@@ -987,7 +986,6 @@ namespace Digestor_Suplente_y_Colon
 
         public void buttonTrasvaseE_I_Click()
         {
-
             if (Bomba_Vaciado_Estomago.Simulation == false)
             {
                 frmTestBombaVaciado frmTestBombaVaciado_ = new frmTestBombaVaciado(Bomba_Vaciado_Estomago, BombaTrasvaseE_I); ;
@@ -1054,7 +1052,7 @@ namespace Digestor_Suplente_y_Colon
         {
             if (Bomba_Vaciado_Intestino.Simulation == false)
             {
-                frmTestBombaVaciado frmTestBombaVaciado_ = new frmTestBombaVaciado(Bomba_Vaciado_Intestino, BombaEntrada); ;
+                frmTestBombaVaciado frmTestBombaVaciado_ = new frmTestBombaVaciado(Bomba_Vaciado_Intestino, BombaEntrada);
                 frmTestBombaVaciado_.ShowDialog();
             }
             else

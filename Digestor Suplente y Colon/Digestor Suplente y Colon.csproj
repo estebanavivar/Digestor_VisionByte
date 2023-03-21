@@ -124,23 +124,29 @@
     <Compile Include="Hardware\NationalInstruments\NIDO.cs" />
     <Compile Include="Hardware\Pumps\PumpsConfiguration.cs" />
     <Compile Include="Logic\CodeTimeChecker.cs" />
-    <Compile Include="View\frmConfiguration.cs">
+    <Compile Include="View\FormPumpCalibration.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="View\frmConfiguration.Designer.cs">
-      <DependentUpon>frmConfiguration.cs</DependentUpon>
+    <Compile Include="View\FormPumpCalibration.Designer.cs">
+      <DependentUpon>FormPumpCalibration.cs</DependentUpon>
     </Compile>
-    <Compile Include="View\frmDigestoryColonNew.cs">
+    <Compile Include="View\FormConfiguration.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="View\frmDigestoryColonNew.Designer.cs">
-      <DependentUpon>frmDigestoryColonNew.cs</DependentUpon>
+    <Compile Include="View\FormConfiguration.Designer.cs">
+      <DependentUpon>FormConfiguration.cs</DependentUpon>
     </Compile>
-    <Compile Include="View\frmTestBombaVaciado.cs">
+    <Compile Include="View\FormDigestoryColonNew.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="View\frmTestBombaVaciado.designer.cs">
-      <DependentUpon>frmTestBombaVaciado.cs</DependentUpon>
+    <Compile Include="View\FormDigestoryColonNew.Designer.cs">
+      <DependentUpon>FormDigestoryColonNew.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\FormTestBombaVaciado.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\FormTestBombaVaciado.designer.cs">
+      <DependentUpon>FormTestBombaVaciado.cs</DependentUpon>
     </Compile>
     <Compile Include="View\ZedGraph.cs" />
     <Compile Include="Logic\Recipes\RecipesManager.cs" />
@@ -154,14 +160,17 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="View\frmConfiguration.resx">
-      <DependentUpon>frmConfiguration.cs</DependentUpon>
+    <EmbeddedResource Include="View\FormConfiguration.resx">
+      <DependentUpon>FormConfiguration.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="View\frmDigestoryColonNew.resx">
-      <DependentUpon>frmDigestoryColonNew.cs</DependentUpon>
+    <EmbeddedResource Include="View\FormDigestoryColonNew.resx">
+      <DependentUpon>FormDigestoryColonNew.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="View\frmTestBombaVaciado.resx">
-      <DependentUpon>frmTestBombaVaciado.cs</DependentUpon>
+    <EmbeddedResource Include="View\FormPumpCalibration.resx">
+      <DependentUpon>FormPumpCalibration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\FormTestBombaVaciado.resx">
+      <DependentUpon>FormTestBombaVaciado.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

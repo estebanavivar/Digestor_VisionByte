@@ -1,21 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Xml;
 using System.Globalization;
 
 namespace Digestor_Suplente_y_Colon
 {
-    class ConnectionsXML
+    static class ConnectionsXML
     {
-        public void CreateXML(string tempXML, List<Action> actions)
+        public static void CreateXML(string tempXML, List<Action> actions)
         {
             // TODO
         }
 
-        public Connections LoadXML(string tempXML)
+        public static Connections GetApplicationConnections(string tempXML)
         {
             List<USBConnection> conexionsUSB = new List<USBConnection>();
             List<NIConnection> conexionsNI = new List<NIConnection>();
@@ -25,7 +22,6 @@ namespace Digestor_Suplente_y_Colon
             xmldoc.Load(tempXML);
             // Select nodes by TagName  
             XmlNodeList nodeListUSB = xmldoc.GetElementsByTagName("USB");
-            //XmlNodeList nodeList = xmldoc.ChildNodes;
             for (int i = 0; i < nodeListUSB.Count; i++)
             {
                 string name = nodeListUSB[i].Attributes["name"].Value;
@@ -39,7 +35,6 @@ namespace Digestor_Suplente_y_Colon
 
             // Select nodes by TagName  
             XmlNodeList nodeListNI = xmldoc.GetElementsByTagName("Conexion");
-            //XmlNodeList nodeList = xmldoc.ChildNodes;
             for (int i = 0; i < nodeListNI.Count; i++)
             {
                 string name = nodeListNI[i].Attributes["name"].Value;
@@ -55,7 +50,6 @@ namespace Digestor_Suplente_y_Colon
 
             // Select nodes by TagName  
             XmlNodeList nodeListBV = xmldoc.GetElementsByTagName("Calibracion");
-            //XmlNodeList nodeList = xmldoc.ChildNodes;
             for (int i = 0; i < nodeListBV.Count; i++)
             {
                 string name = nodeListBV[i].Attributes["name"].Value;
@@ -71,5 +65,12 @@ namespace Digestor_Suplente_y_Colon
             return conexions;
         }
 
+        public static XmlDocument LoadXML(string xmlPath)
+        {
+            XmlDocument doc = new XmlDocument();
+            doc.Load(@xmlPath);
+
+            return doc;
+        }
     }
 }
