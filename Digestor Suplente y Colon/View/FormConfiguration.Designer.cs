@@ -56,12 +56,12 @@
             this.buttonDelete = new System.Windows.Forms.Button();
             this.buttonInsert = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
-            this.buttonOK = new System.Windows.Forms.Button();
-            this.buttonNOK = new System.Windows.Forms.Button();
             this.Equipo = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.Instruccion = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Valor = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
+            this.buttonOK = new System.Windows.Forms.Button();
+            this.buttonNOK = new System.Windows.Forms.Button();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             this.tableLayoutPanel4.SuspendLayout();
@@ -394,9 +394,10 @@
             // buttonDelete
             // 
             this.buttonDelete.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonDelete.Location = new System.Drawing.Point(211, 3);
+            this.buttonDelete.Location = new System.Drawing.Point(238, 3);
+            this.buttonDelete.Margin = new System.Windows.Forms.Padding(30, 3, 30, 3);
             this.buttonDelete.Name = "buttonDelete";
-            this.buttonDelete.Size = new System.Drawing.Size(202, 28);
+            this.buttonDelete.Size = new System.Drawing.Size(148, 28);
             this.buttonDelete.TabIndex = 2;
             this.buttonDelete.Text = "Delete";
             this.buttonDelete.UseVisualStyleBackColor = true;
@@ -405,9 +406,10 @@
             // buttonInsert
             // 
             this.buttonInsert.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonInsert.Location = new System.Drawing.Point(3, 3);
+            this.buttonInsert.Location = new System.Drawing.Point(30, 3);
+            this.buttonInsert.Margin = new System.Windows.Forms.Padding(30, 3, 30, 3);
             this.buttonInsert.Name = "buttonInsert";
-            this.buttonInsert.Size = new System.Drawing.Size(202, 28);
+            this.buttonInsert.Size = new System.Drawing.Size(148, 28);
             this.buttonInsert.TabIndex = 0;
             this.buttonInsert.Text = "Insert";
             this.buttonInsert.UseVisualStyleBackColor = true;
@@ -430,43 +432,6 @@
             this.dataGridView1.TabIndex = 3;
             this.dataGridView1.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellValueChanged);
             // 
-            // tableLayoutPanel3
-            // 
-            this.tableLayoutPanel3.ColumnCount = 3;
-            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 120F));
-            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 120F));
-            this.tableLayoutPanel3.Controls.Add(this.buttonOK, 0, 0);
-            this.tableLayoutPanel3.Controls.Add(this.buttonNOK, 2, 0);
-            this.tableLayoutPanel3.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel3.Location = new System.Drawing.Point(3, 568);
-            this.tableLayoutPanel3.Name = "tableLayoutPanel3";
-            this.tableLayoutPanel3.RowCount = 1;
-            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tableLayoutPanel3.Size = new System.Drawing.Size(799, 54);
-            this.tableLayoutPanel3.TabIndex = 3;
-            // 
-            // buttonOK
-            // 
-            this.buttonOK.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonOK.Location = new System.Drawing.Point(3, 3);
-            this.buttonOK.Name = "buttonOK";
-            this.buttonOK.Size = new System.Drawing.Size(114, 48);
-            this.buttonOK.TabIndex = 0;
-            this.buttonOK.Text = "ACEPTAR";
-            this.buttonOK.UseVisualStyleBackColor = true;
-            // 
-            // buttonNOK
-            // 
-            this.buttonNOK.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonNOK.Location = new System.Drawing.Point(682, 3);
-            this.buttonNOK.Name = "buttonNOK";
-            this.buttonNOK.Size = new System.Drawing.Size(114, 48);
-            this.buttonNOK.TabIndex = 1;
-            this.buttonNOK.Text = "CANCELAR";
-            this.buttonNOK.UseVisualStyleBackColor = true;
-            // 
             // Equipo
             // 
             this.Equipo.HeaderText = "Equipo";
@@ -484,6 +449,44 @@
             this.Valor.FillWeight = 40F;
             this.Valor.HeaderText = "Valor";
             this.Valor.Name = "Valor";
+            // 
+            // tableLayoutPanel3
+            // 
+            this.tableLayoutPanel3.ColumnCount = 3;
+            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
+            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
+            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
+            this.tableLayoutPanel3.Controls.Add(this.buttonOK, 0, 0);
+            this.tableLayoutPanel3.Controls.Add(this.buttonNOK, 2, 0);
+            this.tableLayoutPanel3.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel3.Location = new System.Drawing.Point(3, 568);
+            this.tableLayoutPanel3.Name = "tableLayoutPanel3";
+            this.tableLayoutPanel3.RowCount = 1;
+            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel3.Size = new System.Drawing.Size(799, 54);
+            this.tableLayoutPanel3.TabIndex = 3;
+            // 
+            // buttonOK
+            // 
+            this.buttonOK.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.buttonOK.Location = new System.Drawing.Point(60, 3);
+            this.buttonOK.Margin = new System.Windows.Forms.Padding(60, 3, 60, 3);
+            this.buttonOK.Name = "buttonOK";
+            this.buttonOK.Size = new System.Drawing.Size(146, 48);
+            this.buttonOK.TabIndex = 0;
+            this.buttonOK.Text = "ACEPTAR";
+            this.buttonOK.UseVisualStyleBackColor = true;
+            // 
+            // buttonNOK
+            // 
+            this.buttonNOK.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.buttonNOK.Location = new System.Drawing.Point(592, 3);
+            this.buttonNOK.Margin = new System.Windows.Forms.Padding(60, 3, 60, 3);
+            this.buttonNOK.Name = "buttonNOK";
+            this.buttonNOK.Size = new System.Drawing.Size(147, 48);
+            this.buttonNOK.TabIndex = 1;
+            this.buttonNOK.Text = "CANCELAR";
+            this.buttonNOK.UseVisualStyleBackColor = true;
             // 
             // frmConfiguration
             // 

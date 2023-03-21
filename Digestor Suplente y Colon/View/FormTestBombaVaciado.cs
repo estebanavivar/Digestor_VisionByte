@@ -52,5 +52,20 @@ namespace Digestor_Suplente_y_Colon
         {
             textBoxVoltaje.Text = trackBarV.Value.ToString();
         }
+
+        private void buttonCalibratePump_Click(object sender, EventArgs e)
+        {
+            Hide();
+            FormPumpCalibration formPumpCalibration = new FormPumpCalibration(MiBombaVaciado, BombaTension);
+            formPumpCalibration.ShowDialog();
+
+            labelmrpm.Text = MiBombaVaciado.Mrpm.ToString();
+            labelnrpm.Text = MiBombaVaciado.Nrpm.ToString();
+            labelmcaudal.Text = MiBombaVaciado.Mcaudal.ToString();
+            labelncaudal.Text = MiBombaVaciado.Ncaudal.ToString();
+
+            formPumpCalibration.Dispose();
+            Show();
+        }
     }
 }
