@@ -15,7 +15,7 @@ namespace Digestor_Suplente_y_Colon
         private frmDigestoryColonNew frmDigestoryColonNew = null;
         private frmConfiguration frmConfiguration = null;
         public bool Start_Colon = false;        
-        bool Simulacion = true;
+        bool Simulacion = false;
         
         public bool AdultoNiño = true;                          //Modo adulto=true. Modo niño=false;
         public bool Modo = true;                                //Modo rápido true. Modo normal false
@@ -988,7 +988,7 @@ namespace Digestor_Suplente_y_Colon
         {
             if (Bomba_Vaciado_Estomago.Simulation == false)
             {
-                frmTestBombaVaciado frmTestBombaVaciado_ = new frmTestBombaVaciado(Bomba_Vaciado_Estomago, BombaTrasvaseE_I); ;
+                frmTestBombaVaciado frmTestBombaVaciado_ = new frmTestBombaVaciado(Bomba_Vaciado_Estomago, BombaTrasvaseE_I);
                 frmTestBombaVaciado_.ShowDialog();
             }
             else

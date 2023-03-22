@@ -42,8 +42,8 @@ namespace Digestor_Suplente_y_Colon
                 if (nodeListNI[i].Attributes["simulacion"].Value == "false")
                     simulacion = false;
                 int ni_device = Convert.ToInt32(nodeListNI[i].Attributes["ni_device"].Value);
-                int port = Convert.ToInt32(nodeListNI[i].Attributes["port"].Value); ;
-                int line = Convert.ToInt32(nodeListNI[i].Attributes["line"].Value); ;
+                int port = Convert.ToInt32(nodeListNI[i].Attributes["port"].Value);
+                int line = Convert.ToInt32(nodeListNI[i].Attributes["line"].Value);
 
                 conexionsNI.Add(new NIConnection(name, simulacion, ni_device, port, line));
             }

@@ -41,7 +41,7 @@ namespace Digestor_Suplente_y_Colon
         public NIConnection(string Name, bool Simulacion, int NI_DEVICE, int Port, int Line)
         {
             name = Name;
-            simulacion = true;
+            simulacion = Simulacion;
             ni_device = NI_DEVICE;
             port = Port;
             line = Line;

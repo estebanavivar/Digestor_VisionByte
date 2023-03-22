@@ -116,7 +116,9 @@ namespace Digestor_Suplente_y_Colon
                 RefreshButton(buttonBombaCultivo, control.BombaCultivo.Status);
                 RefreshButton(buttonBombaHCl, control.BombaHClEstomago.Status);
                 RefreshButton(buttonPepsina, control.BombaPepsina.Status);
-                if (control.Bomba_Electrolitos.Status || control.Bomba_Lipasa.Status)
+                if (control.Bomba_Electrolitos != null && control.Bomba_Electrolitos.Status)
+                    RefreshButton(buttonLipasa, true);
+                else if (control.Bomba_Lipasa != null && control.Bomba_Lipasa.Status)
                     RefreshButton(buttonLipasa, true);
                 else
                     RefreshButton(buttonLipasa, false);
