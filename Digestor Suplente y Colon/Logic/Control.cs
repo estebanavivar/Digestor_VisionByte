@@ -15,7 +15,7 @@ namespace Digestor_Suplente_y_Colon
         private frmDigestoryColonNew frmDigestoryColonNew = null;
         private frmConfiguration frmConfiguration = null;
         public bool Start_Colon = false;        
-        bool Simulacion = true;
+        bool Simulacion = false;
         
         public bool AdultoNiño = true;                          //Modo adulto=true. Modo niño=false;
         public bool Modo = true;                                //Modo rápido true. Modo normal false
