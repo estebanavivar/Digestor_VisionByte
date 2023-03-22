@@ -988,7 +988,7 @@ namespace Digestor_Suplente_y_Colon
         {
             if (Bomba_Vaciado_Estomago.Simulation == false)
             {
-                frmTestBombaVaciado frmTestBombaVaciado_ = new frmTestBombaVaciado(Bomba_Vaciado_Estomago, BombaTrasvaseE_I); ;
+                frmTestBombaVaciado frmTestBombaVaciado_ = new frmTestBombaVaciado(Bomba_Vaciado_Estomago, BombaTrasvaseE_I);
                 frmTestBombaVaciado_.ShowDialog();
             }
             else
