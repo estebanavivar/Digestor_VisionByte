@@ -38,9 +38,7 @@ namespace Digestor_Suplente_y_Colon
             for (int i = 0; i < nodeListNI.Count; i++)
             {
                 string name = nodeListNI[i].Attributes["name"].Value;
-                bool simulacion = true;
-                if (nodeListNI[i].Attributes["simulacion"].Value == "false")
-                    simulacion = false;
+                bool simulacion = bool.Parse(nodeListNI[i].Attributes["simulacion"].Value);
                 int ni_device = Convert.ToInt32(nodeListNI[i].Attributes["ni_device"].Value);
                 int port = Convert.ToInt32(nodeListNI[i].Attributes["port"].Value);
                 int line = Convert.ToInt32(nodeListNI[i].Attributes["line"].Value);
