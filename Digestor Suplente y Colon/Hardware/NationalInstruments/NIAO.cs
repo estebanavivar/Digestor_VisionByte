@@ -12,12 +12,12 @@ namespace Digestor_Suplente_y_Colon
         private Task AnalogIOTask { get; set; }
         private AnalogSingleChannelWriter OutputChannel { get; set; }
 
-        public NIAO(string Nombre_, bool Simumlacion_, int Device_, int ai_)
+        public NIAO(string name, bool simulation, int device, int ai)
         {
-            Name = Nombre_;
-            Simulation = Simumlacion_;
+            Name = name;
+            Simulation = simulation;
 
-            InitNIDAQ(Device_, ai_);
+            InitNIDAQ(device, ai);
         }
 
         public void InitNIDAQ(int Device, int ao)
