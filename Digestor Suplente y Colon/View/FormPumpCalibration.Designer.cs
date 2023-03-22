@@ -33,16 +33,16 @@
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
-            this.NumericUpDownMCaudal = new System.Windows.Forms.NumericUpDown();
             this.NumericUpDownNCaudal = new System.Windows.Forms.NumericUpDown();
+            this.NumericUpDownMCaudal = new System.Windows.Forms.NumericUpDown();
+            this.NumericUpDownMRPM = new System.Windows.Forms.NumericUpDown();
+            this.NumericUpDownNRPM = new System.Windows.Forms.NumericUpDown();
             this.labelNombre = new System.Windows.Forms.Label();
             this.buttonCancelPumpConfiguration = new System.Windows.Forms.Button();
             this.buttonSavePumpConfiguration = new System.Windows.Forms.Button();
-            this.NumericUpDownMRPM = new System.Windows.Forms.NumericUpDown();
-            this.NumericUpDownNRPM = new System.Windows.Forms.NumericUpDown();
             this.tableLayoutPanel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownMCaudal)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownNCaudal)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownMCaudal)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownMRPM)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownNRPM)).BeginInit();
             this.SuspendLayout();
@@ -130,31 +130,6 @@
             this.label6.Text = "ncaudal";
             this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // NumericUpDownMCaudal
-            // 
-            this.NumericUpDownMCaudal.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.NumericUpDownMCaudal.DecimalPlaces = 4;
-            this.NumericUpDownMCaudal.Increment = new decimal(new int[] {
-            1,
-            0,
-            0,
-            262144});
-            this.NumericUpDownMCaudal.Location = new System.Drawing.Point(140, 17);
-            this.NumericUpDownMCaudal.Maximum = new decimal(new int[] {
-            1000,
-            0,
-            0,
-            0});
-            this.NumericUpDownMCaudal.Minimum = new decimal(new int[] {
-            1000,
-            0,
-            0,
-            -2147483648});
-            this.NumericUpDownMCaudal.Name = "NumericUpDownMCaudal";
-            this.NumericUpDownMCaudal.RightToLeft = System.Windows.Forms.RightToLeft.No;
-            this.NumericUpDownMCaudal.Size = new System.Drawing.Size(85, 20);
-            this.NumericUpDownMCaudal.TabIndex = 23;
-            // 
             // NumericUpDownNCaudal
             // 
             this.NumericUpDownNCaudal.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
@@ -179,36 +154,30 @@
             this.NumericUpDownNCaudal.Size = new System.Drawing.Size(85, 20);
             this.NumericUpDownNCaudal.TabIndex = 25;
             // 
-            // labelNombre
+            // NumericUpDownMCaudal
             // 
-            this.labelNombre.AutoSize = true;
-            this.labelNombre.Font = new System.Drawing.Font("Verdana", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelNombre.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.labelNombre.Location = new System.Drawing.Point(166, 30);
-            this.labelNombre.Name = "labelNombre";
-            this.labelNombre.Size = new System.Drawing.Size(106, 13);
-            this.labelNombre.TabIndex = 19;
-            this.labelNombre.Text = "Nombre Bomba";
-            // 
-            // buttonCancelPumpConfiguration
-            // 
-            this.buttonCancelPumpConfiguration.Location = new System.Drawing.Point(291, 203);
-            this.buttonCancelPumpConfiguration.Name = "buttonCancelPumpConfiguration";
-            this.buttonCancelPumpConfiguration.Size = new System.Drawing.Size(120, 62);
-            this.buttonCancelPumpConfiguration.TabIndex = 22;
-            this.buttonCancelPumpConfiguration.Text = "Cancelar";
-            this.buttonCancelPumpConfiguration.UseVisualStyleBackColor = true;
-            this.buttonCancelPumpConfiguration.Click += new System.EventHandler(this.buttonCancelPumpConfiguration_Click);
-            // 
-            // buttonSavePumpConfiguration
-            // 
-            this.buttonSavePumpConfiguration.Location = new System.Drawing.Point(37, 203);
-            this.buttonSavePumpConfiguration.Name = "buttonSavePumpConfiguration";
-            this.buttonSavePumpConfiguration.Size = new System.Drawing.Size(120, 62);
-            this.buttonSavePumpConfiguration.TabIndex = 21;
-            this.buttonSavePumpConfiguration.Text = "Guardar";
-            this.buttonSavePumpConfiguration.UseVisualStyleBackColor = true;
-            this.buttonSavePumpConfiguration.Click += new System.EventHandler(this.buttonSavePumpConfiguration_Click);
+            this.NumericUpDownMCaudal.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.NumericUpDownMCaudal.DecimalPlaces = 4;
+            this.NumericUpDownMCaudal.Increment = new decimal(new int[] {
+            1,
+            0,
+            0,
+            262144});
+            this.NumericUpDownMCaudal.Location = new System.Drawing.Point(140, 17);
+            this.NumericUpDownMCaudal.Maximum = new decimal(new int[] {
+            1000,
+            0,
+            0,
+            0});
+            this.NumericUpDownMCaudal.Minimum = new decimal(new int[] {
+            1000,
+            0,
+            0,
+            -2147483648});
+            this.NumericUpDownMCaudal.Name = "NumericUpDownMCaudal";
+            this.NumericUpDownMCaudal.RightToLeft = System.Windows.Forms.RightToLeft.No;
+            this.NumericUpDownMCaudal.Size = new System.Drawing.Size(85, 20);
+            this.NumericUpDownMCaudal.TabIndex = 23;
             // 
             // NumericUpDownMRPM
             // 
@@ -258,6 +227,37 @@
             this.NumericUpDownNRPM.Size = new System.Drawing.Size(86, 20);
             this.NumericUpDownNRPM.TabIndex = 27;
             // 
+            // labelNombre
+            // 
+            this.labelNombre.AutoSize = true;
+            this.labelNombre.Font = new System.Drawing.Font("Verdana", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelNombre.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            this.labelNombre.Location = new System.Drawing.Point(166, 30);
+            this.labelNombre.Name = "labelNombre";
+            this.labelNombre.Size = new System.Drawing.Size(106, 13);
+            this.labelNombre.TabIndex = 19;
+            this.labelNombre.Text = "Nombre Bomba";
+            // 
+            // buttonCancelPumpConfiguration
+            // 
+            this.buttonCancelPumpConfiguration.Location = new System.Drawing.Point(291, 203);
+            this.buttonCancelPumpConfiguration.Name = "buttonCancelPumpConfiguration";
+            this.buttonCancelPumpConfiguration.Size = new System.Drawing.Size(120, 62);
+            this.buttonCancelPumpConfiguration.TabIndex = 22;
+            this.buttonCancelPumpConfiguration.Text = "Cancelar";
+            this.buttonCancelPumpConfiguration.UseVisualStyleBackColor = true;
+            this.buttonCancelPumpConfiguration.Click += new System.EventHandler(this.buttonCancelPumpConfiguration_Click);
+            // 
+            // buttonSavePumpConfiguration
+            // 
+            this.buttonSavePumpConfiguration.Location = new System.Drawing.Point(37, 203);
+            this.buttonSavePumpConfiguration.Name = "buttonSavePumpConfiguration";
+            this.buttonSavePumpConfiguration.Size = new System.Drawing.Size(120, 62);
+            this.buttonSavePumpConfiguration.TabIndex = 21;
+            this.buttonSavePumpConfiguration.Text = "Guardar";
+            this.buttonSavePumpConfiguration.UseVisualStyleBackColor = true;
+            this.buttonSavePumpConfiguration.Click += new System.EventHandler(this.buttonSavePumpConfiguration_Click);
+            // 
             // FormPumpCalibration
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -269,11 +269,11 @@
             this.Controls.Add(this.tableLayoutPanel1);
             this.Controls.Add(this.labelNombre);
             this.Name = "FormPumpCalibration";
-            this.Text = "FormPumpCalibration";
+            this.Text = "Calibración";
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownMCaudal)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownNCaudal)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownMCaudal)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownMRPM)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownNRPM)).EndInit();
             this.ResumeLayout(false);

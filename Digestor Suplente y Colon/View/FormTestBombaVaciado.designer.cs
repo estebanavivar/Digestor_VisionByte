@@ -281,7 +281,7 @@
             this.Controls.Add(this.buttonStop);
             this.Controls.Add(this.buttonStart);
             this.Name = "frmTestBombaVaciado";
-            this.Text = "frmTestBombaVaciado";
+            this.Text = "Bomba vaciado";
             ((System.ComponentModel.ISupportInitialize)(this.trackBarV)).EndInit();
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();
