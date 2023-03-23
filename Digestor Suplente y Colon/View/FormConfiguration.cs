@@ -300,8 +300,12 @@ namespace Digestor_Suplente_y_Colon
 
         private void dataGridView1_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
-
            ModifyXML();
+        }
+
+        private void dataGridView1_UserDeletedRow(object sender, DataGridViewRowEventArgs e)
+        {
+            ModifyXML();
         }
     }
 }

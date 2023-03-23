@@ -19,13 +19,13 @@ namespace Digestor_Suplente_y_Colon
 
         int delay_acceso_tarjeta;
 
-        public NIDO(string Nombre_, bool Simulacion_, int Device_, int Port_, int Line_)
+        public NIDO(string name, bool simulation, int device, int port, int line)
         {
-            Name = Nombre_;
-            Simulation = Simulacion_;
+            Name = name;
+            Simulation = simulation;
             Status = false;
 
-            InitNIDAQ(Device_, Port_, Line_);
+            InitNIDAQ(device, port, line);
         }
 
         public void InitNIDAQ(int Device, int Port, int line)
