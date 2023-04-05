@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 15
 VisualStudioVersion = 15.0.28307.645
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Digestor Suplente y Colon", "Digestor Suplente y Colon\Digestor Suplente y Colon.csproj", "{FCB972A5-7AFC-4389-BF03-4B63AF5E0A30}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Digestor", "Digestor Suplente y Colon\Digestor.csproj", "{FCB972A5-7AFC-4389-BF03-4B63AF5E0A30}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
