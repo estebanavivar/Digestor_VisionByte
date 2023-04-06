@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using System.IO;
@@ -15,13 +15,16 @@ namespace Digestor_Suplente_y_Colon
         public Control control;
         string fileName;
 
+        private ComboBox DCB;
+        private ComboBox ICB;
+
         private string CELL_TEXT_ERROR = "Celda incompleta";
 
         public frmConfiguration(Control control_)
         {
             InitializeComponent();
 
-            List<string> listActionsString = new List<string>
+            List<string> devicesList = new List<string>
             {
                 "BombaCultivo",
                 "BombaHClEstomago",
@@ -57,12 +60,33 @@ namespace Digestor_Suplente_y_Colon
                 "STOP_SISTEMA"
             };
 
-            ComboBox CB = new ComboBox();
-            foreach (string action in listActionsString)
+            List<string> actionsListAll = new List<string>
             {
-                CB.Items.Add(action);
+                "Start",
+                "Stop",
+                "Set",
+                "SetCaudal",
+                "Temporizar",
+                "STOP_INTESTINO",
+                "STOP_ESTOMAGO",
+                "STOP_COLON",
+                "STOP_SISTEMA",
+                "RESTART"
+            };
+
+            DCB = new ComboBox();
+            foreach (string device in devicesList)
+            {
+                DCB.Items.Add(device);
             }
-            ((DataGridViewComboBoxColumn)dataGridView1.Columns["Equipo"]).DataSource = CB.Items;
+            ((DataGridViewComboBoxColumn)dataGridView1.Columns["Equipo"]).DataSource = DCB.Items;
+
+            ICB = new ComboBox();
+            foreach (string action in actionsListAll)
+            {
+                ICB.Items.Add(action);
+            }
+            ((DataGridViewComboBoxColumn)dataGridView1.Columns["Instruccion"]).DataSource = ICB.Items;
 
             // Make button1's dialog result OK.
             buttonOK.DialogResult = DialogResult.OK;
@@ -300,6 +324,53 @@ namespace Digestor_Suplente_y_Colon
 
         private void dataGridView1_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
+            if (dataGridView1.Rows[0].Cells[0].Value != null)
+            {
+                dataGridView1.CellValueChanged -= new DataGridViewCellEventHandler(dataGridView1_CellValueChanged);
+                if (e.ColumnIndex == 0)
+                {
+                    dataGridView1.CurrentRow.Cells[1].Value = string.Empty;
+                    dataGridView1.CurrentRow.Cells[2].Value = string.Empty;
+                    dataGridView1.CurrentRow.Cells[2].ReadOnly = true;
+                    switch (dataGridView1.CurrentRow.Cells[0].FormattedValue)
+                    {
+                        case "STOP_INTESTINO":
+                        case "STOP_ESTOMAGO":
+                        case "STOP_COLON":
+                        case "STOP_SISTEMA":
+                        case "RESTART":
+                            dataGridView1.CurrentRow.Cells[1].Value = dataGridView1.CurrentRow.Cells[0].Value;
+                            dataGridView1.CurrentRow.Cells[2].Value = dataGridView1.CurrentRow.Cells[0].Value;
+                            dataGridView1.CurrentRow.Cells[1].ReadOnly = true;
+                            break;
+                        default:
+                            dataGridView1.CurrentRow.Cells[1].ReadOnly = false;
+                            break;
+                    }
+                }
+                else if (e.ColumnIndex == 1)
+                {
+                    dataGridView1.CurrentRow.Cells[2].Value = string.Empty;
+                    dataGridView1.CurrentRow.Cells[2].ReadOnly = true;
+                    switch (dataGridView1.CurrentRow.Cells[1].FormattedValue)
+                    {
+                        case "Start":
+                        case "Stop":
+                            dataGridView1.CurrentRow.Cells[2].Value = dataGridView1.CurrentRow.Cells[1].Value;
+                            break;
+                        case "Set":
+                        case "SetCaudal":
+                        case "Temporizar":
+                            dataGridView1.CurrentRow.Cells[2].ReadOnly = false;
+                            break;
+                        default:
+                            dataGridView1.CurrentRow.Cells[1].Value = null;
+                            dataGridView1.CurrentRow.Cells[2].Value = null;
+                            break;
+                    }
+                }
+                dataGridView1.CellValueChanged += new DataGridViewCellEventHandler(dataGridView1_CellValueChanged);
+            }
            ModifyXML();
         }
 
