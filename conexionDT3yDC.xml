@@ -3,49 +3,49 @@
 <Conexions>
   <PHMetro>
     <Digestor>
-      <USB name="PHmetroEstomago" serialNumber="2322074" tipoControl="true" />
-      <USB name="PHmetroIntestino" serialNumber="2322395" tipoControl="false" />
+      <USB name="Control PH E." serialNumber="2322074" tipoControl="true" />
+      <USB name="Control PH I." serialNumber="2322395" tipoControl="false" />
     </Digestor>
     <Colon>
-      <USB name="PHmetro0" serialNumber="2322394" tipoControl="true" />
-      <USB name="PHmetro1" serialNumber="2322397" tipoControl="true" />
-      <USB name="PHmetro2" serialNumber="2322396" tipoControl="true" />
+      <USB name="Control PH0" serialNumber="2322394" tipoControl="true" />
+      <USB name="Control PH1" serialNumber="2322397" tipoControl="true" />
+      <USB name="Control PH2" serialNumber="2322396" tipoControl="true" />
     </Colon>
   </PHMetro>
   <NIConexions>
     <Digestor>
-      <Conexion name="BombaCultivo" simulacion="false" ni_device="1" port="0" line="3" />
-      <Conexion name="BombaHClEstomago" simulacion="false" ni_device="1" port="0" line="4" />
-      <Conexion name="BombaPepsina" simulacion="false" ni_device="1" port="1" line="7" />
-      <Conexion name="BombaTrasvaseE_I" simulacion="false" ni_device="1" port="0" line="5" />
-      <Conexion name="BombaNaOHIntestino" simulacion="false" ni_device="1" port="0" line="6" />
-      <Conexion name="BombaPancreatinaIntestino" simulacion="false" ni_device="1" port="0" line="7" />
-      <Conexion name="Bomba_Entrada_Medio_Alimentacion" simulacion="false" ni_device="1" port="0" line="3" />
-      <Conexion name="Bomba_Lipasa" simulacion="false" ni_device="1" port="2" line="5" />
-      <Conexion name="Bomba_Extracto_Biliar2" simulacion="false" ni_device="1" port="2" line="7" />
-      <Conexion name="Bomba_Extracto_Biliar4" simulacion="false" ni_device="1" port="2" line="6" />
-      <Conexion name="Vaciado_Estomago_Auto_Manual" simulacion="false" ni_device="1" port="2" line="0" />
-      <Conexion name="Vaciado_Estomago_Stop_Start" simulacion="false" ni_device="1" port="2" line="1" />
-      <Conexion name="Vaciado_Estomago_Sentido_Giro" simulacion="true" ni_device="1" port="2" line="1" />
-      <Conexion name="Bomba_Vaciado_Estomago" simulacion="false" ni_device="1" port="0" line="0" />
-      <Calibracion name="Bomba_Vaciado_Estomago" mrpm="1.008" nrpm="-0.1208" mcaudal="0.8" ncaudal="0.0076" />
-      <Conexion name="Vaciado_Intestino_Auto_Manual" simulacion="false" ni_device="1" port="2" line="3" />
-      <Conexion name="Vaciado_Intestino_Stop_Start" simulacion="false" ni_device="1" port="2" line="4" />
-      <Conexion name="Vaciado_Intestino_Sentido_Giro" simulacion="true" ni_device="1" port="2" line="4" />
-      <Conexion name="Bomba_Vaciado_Intestino" simulacion="false" ni_device="1" port="0" line="1" />
-      <Calibracion name="Bomba_Vaciado_Intestino" mrpm="1.0134" nrpm="-0.1295" mcaudal="0.7492" ncaudal="0.0116" />
+      <Conexion name="Bomba cultivo" simulacion="false" ni_device="1" port="0" line="3" />
+      <Conexion name="Bomba HCl estómago" simulacion="false" ni_device="1" port="0" line="4" />
+      <Conexion name="Bomba pepsina" simulacion="false" ni_device="1" port="1" line="7" />
+      <Conexion name="Bomba trasvase E-I" simulacion="false" ni_device="1" port="0" line="5" />
+      <Conexion name="Bomba NaOH I." simulacion="false" ni_device="1" port="0" line="6" />
+      <Conexion name="Bomba pancreatina I." simulacion="false" ni_device="1" port="0" line="7" />
+      <Conexion name="Bomba entrada" simulacion="false" ni_device="1" port="0" line="3" />
+      <Conexion name="Bomba lipasa" simulacion="false" ni_device="1" port="2" line="5" />
+      <Conexion name="Bomba extracto biliar 2" simulacion="false" ni_device="1" port="2" line="7" />
+      <Conexion name="Bomba extracto biliar 4" simulacion="false" ni_device="1" port="2" line="6" />
+      <Conexion name="Vaciado estomago Auto-Manual" simulacion="false" ni_device="1" port="2" line="0" />
+      <Conexion name="Vaciado estomago Stop-Start" simulacion="false" ni_device="1" port="2" line="1" />
+      <Conexion name="Vaciado estomago Sentido-Giro" simulacion="true" ni_device="1" port="2" line="1" />
+      <Conexion name="Bomba vaciado E." simulacion="false" ni_device="1" port="0" line="0" />
+      <Calibracion name="Bomba vaciado E." mrpm="1.008" nrpm="-0.1208" mcaudal="0.8" ncaudal="0.0076" />
+      <Conexion name="Vaciado intestino Auto-Manual" simulacion="false" ni_device="1" port="2" line="3" />
+      <Conexion name="Vaciado intestino Stop-Start" simulacion="false" ni_device="1" port="2" line="4" />
+      <Conexion name="Vaciado intestino Sentido-Giro" simulacion="true" ni_device="1" port="2" line="4" />
+      <Conexion name="Bomba vaciado I." simulacion="false" ni_device="1" port="0" line="1" />
+      <Calibracion name="Bomba vaciado I." mrpm="1.0134" nrpm="-0.1295" mcaudal="0.7492" ncaudal="0.0116" />
     </Digestor>
     <Colon>
-      <Conexion name="BombaEntrada" simulacion="false" ni_device="1" port="1" line="0" />
-      <Conexion name="Bomba0_1" simulacion="false" ni_device="1" port="1" line="1" />
-      <Conexion name="Bomba1_2" simulacion="false" ni_device="1" port="1" line="2" />
-      <Conexion name="BombaSalida" simulacion="false" ni_device="1" port="1" line="3" />
-      <Conexion name="BombaPH0" simulacion="false" ni_device="1" port="1" line="4" />
-      <Conexion name="BombaPH1" simulacion="false" ni_device="1" port="1" line="5" />
-      <Conexion name="BombaPH2" simulacion="false" ni_device="1" port="1" line="6" />
-      <Conexion name="SensorNivel0" simulacion="false" ni_device="1" port="0" line="0" />
-      <Conexion name="SensorNivel1" simulacion="false" ni_device="1" port="0" line="1" />
-      <Conexion name="SensorNivel2" simulacion="false" ni_device="1" port="0" line="2" />
+      <Conexion name="Bomba entrada" simulacion="false" ni_device="1" port="1" line="0" />
+      <Conexion name="Bomba 0-1" simulacion="false" ni_device="1" port="1" line="1" />
+      <Conexion name="Bomba 1-2" simulacion="false" ni_device="1" port="1" line="2" />
+      <Conexion name="Bomba salida" simulacion="false" ni_device="1" port="1" line="3" />
+      <Conexion name="Bomba PH0" simulacion="false" ni_device="1" port="1" line="4" />
+      <Conexion name="Bomba PH1" simulacion="false" ni_device="1" port="1" line="5" />
+      <Conexion name="Bomba PH2" simulacion="false" ni_device="1" port="1" line="6" />
+      <Conexion name="Control nivel 0" simulacion="false" ni_device="1" port="0" line="0" />
+      <Conexion name="Control nivel 1" simulacion="false" ni_device="1" port="0" line="1" />
+      <Conexion name="Control nivel 2" simulacion="false" ni_device="1" port="0" line="2" />
     </Colon>
   </NIConexions>
 </Conexions>

@@ -24,68 +24,12 @@ namespace Digestor_Suplente_y_Colon
         {
             InitializeComponent();
 
-            List<string> devicesList = new List<string>
-            {
-                "BombaCultivo",
-                "BombaHClEstomago",
-                "BombaTrasvaseE_I",
-                "BombaNaOHIntestino",
-                "BombaPancreatinaIntestino",
-                "BombaPepsina",
-                "BombaEntrada",
-                "Bomba0_1",
-                "Bomba1_2",
-                "BombaSalida",
-                "BombaPH0",
-                "BombaPH1",
-                "BombaPH2",
-                "Bomba_Lipasa",
-                "Bomba_Extracto_Biliar4",
-                "Bomba_Extracto_Biliar2",
-                "Bomba_Electrolitos",
-                "Bomba_Vaciado_Estomago",
-                "Bomba_Vaciado_Intestino",
-                "MiControlPHEstomago",
-                "MiControlPHIntestino",
-                "MiControlPH0",
-                "MiControlPH1",
-                "MiControlPH2",
-                "MiControlNivel0",
-                "MiControlNivel1",
-                "MiControlNivel2",
-                "RESTART",
-                "STOP_ESTOMAGO",
-                "STOP_INTESTINO",
-                "STOP_COLON",
-                "STOP_SISTEMA"
-            };
-
-            List<string> actionsListAll = new List<string>
-            {
-                "Start",
-                "Stop",
-                "Set",
-                "SetCaudal",
-                "Temporizar",
-                "STOP_INTESTINO",
-                "STOP_ESTOMAGO",
-                "STOP_COLON",
-                "STOP_SISTEMA",
-                "RESTART"
-            };
-
             DCB = new ComboBox();
-            foreach (string device in devicesList)
-            {
-                DCB.Items.Add(device);
-            }
+            DCB.Items.AddRange(Config.ConvertStructToObjects(new Config.Devices()));
             ((DataGridViewComboBoxColumn)dataGridView1.Columns["Equipo"]).DataSource = DCB.Items;
 
             ICB = new ComboBox();
-            foreach (string action in actionsListAll)
-            {
-                ICB.Items.Add(action);
-            }
+            ICB.Items.AddRange(Config.ConvertStructToObjects(new Config.Actions()));
             ((DataGridViewComboBoxColumn)dataGridView1.Columns["Instruccion"]).DataSource = ICB.Items;
 
             // Make button1's dialog result OK.
@@ -334,11 +278,11 @@ namespace Digestor_Suplente_y_Colon
                     dataGridView1.CurrentRow.Cells[2].ReadOnly = true;
                     switch (dataGridView1.CurrentRow.Cells[0].FormattedValue)
                     {
-                        case "STOP_INTESTINO":
-                        case "STOP_ESTOMAGO":
-                        case "STOP_COLON":
-                        case "STOP_SISTEMA":
-                        case "RESTART":
+                        case Config.Devices.STOP_INTESTINO:
+                        case Config.Devices.STOP_ESTOMAGO:
+                        case Config.Devices.STOP_COLON:
+                        case Config.Devices.STOP_SISTEMA:
+                        case Config.Devices.RESTART:
                             dataGridView1.CurrentRow.Cells[1].Value = dataGridView1.CurrentRow.Cells[0].Value;
                             dataGridView1.CurrentRow.Cells[2].Value = dataGridView1.CurrentRow.Cells[0].Value;
                             dataGridView1.CurrentRow.Cells[1].ReadOnly = true;
@@ -354,13 +298,13 @@ namespace Digestor_Suplente_y_Colon
                     dataGridView1.CurrentRow.Cells[2].ReadOnly = true;
                     switch (dataGridView1.CurrentRow.Cells[1].FormattedValue)
                     {
-                        case "Start":
-                        case "Stop":
+                        case Config.Actions.Start:
+                        case Config.Actions.Stop:
                             dataGridView1.CurrentRow.Cells[2].Value = dataGridView1.CurrentRow.Cells[1].Value;
                             break;
-                        case "Set":
-                        case "SetCaudal":
-                        case "Temporizar":
+                        case Config.Actions.Set:
+                        case Config.Actions.SetCaudal:
+                        case Config.Actions.Timer:
                             dataGridView1.CurrentRow.Cells[2].ReadOnly = false;
                             break;
                         default:

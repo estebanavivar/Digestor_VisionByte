@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -131,90 +131,89 @@ namespace Digestor_Suplente_y_Colon
                 NIConnection conexionNI = conexions.conexionsNI[i];
                 switch (conexionNI.name)
                 {
-                    case "BombaCultivo":
+                    case Config.Devices.BombaCultivo:
                         BombaCultivo = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "BombaHClEstomago":
+                    case Config.Devices.BombaHClEstomago:
                         BombaHClEstomago = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "BombaPepsina":
+                    case Config.Devices.BombaPepsina:
                         BombaPepsina = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "Bomba_Lipasa":
+                    case Config.Devices.BombaLipasa:
                         Bomba_Lipasa = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
                     case "Bomba_Electrolitos":
                         Bomba_Electrolitos = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "BombaTrasvaseE_I":
+                    case Config.Devices.BombaTrasvaseE_I:
                         BombaTrasvaseE_I = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "Bomba_Extracto_Biliar4":
+                    case Config.Devices.BombaExtractoBiliar4:
                         Bomba_Extracto_Biliar4 = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "Bomba_Extracto_Biliar2":
+                    case Config.Devices.BombaExtractoBiliar2:
                         Bomba_Extracto_Biliar2 = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "BombaPancreatinaIntestino":
+                    case Config.Devices.BombaPancreatinaIntestino:
                         BombaPancreatinaIntestino = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "BombaNaOHIntestino":
+                    case Config.Devices.BombaNaOHIntestino:
                         BombaNaOHIntestino = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "BombaEntrada":
+                    case Config.Devices.BombaEntrada:
                         BombaEntrada = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "Bomba0_1":
+                    case Config.Devices.Bomba0_1:
                         Bomba0_1 = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "Bomba1_2":
+                    case Config.Devices.Bomba1_2:
                         Bomba1_2 = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "BombaSalida":
+                    case Config.Devices.BombaSalida:
                         BombaSalida = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "BombaPH0":
+                    case Config.Devices.BombaPH0:
                         BombaPH0 = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "BombaPH1":
+                    case Config.Devices.BombaPH1:
                         BombaPH1 = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "BombaPH2":
+                    case Config.Devices.BombaPH2:
                         BombaPH2 = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-
-                    case "Vaciado_Estomago_Auto_Manual":
+                    case Config.DevicesActions.Vaciado_Estomago_Auto_Manual:
                         Vaciado_Estomago_Auto_Manual = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "Vaciado_Estomago_Stop_Start":
+                    case Config.DevicesActions.Vaciado_Estomago_Stop_Start:
                         Vaciado_Estomago_Stop_Start = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "Vaciado_Estomago_Sentido_Giro":
+                    case Config.DevicesActions.Vaciado_Estomago_Sentido_Giro:
                         Vaciado_Estomago_Sentido_Giro = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "Bomba_Vaciado_Estomago":
+                    case Config.Devices.BombaVaciadoEstomago:
                         Bomba_Vaciado_Estomago = new BombaVaciado("Estomago", conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.line, Vaciado_Estomago_Auto_Manual, Vaciado_Estomago_Stop_Start, Vaciado_Estomago_Sentido_Giro);
                         break;
-                    case "Vaciado_Intestino_Auto_Manual":
+                    case Config.DevicesActions.Vaciado_Intestino_Auto_Manual:
                         Vaciado_Intestino_Auto_Manual = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "Vaciado_Intestino_Stop_Start":
+                    case Config.DevicesActions.Vaciado_Intestino_Stop_Start:
                         Vaciado_Intestino_Stop_Start = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "Vaciado_Intestino_Sentido_Giro":
+                    case Config.DevicesActions.Vaciado_Intestino_Sentido_Giro:
                         Vaciado_Intestino_Sentido_Giro = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "Bomba_Vaciado_Intestino":
+                    case Config.Devices.BombaVaciadoIntestino:
                         Bomba_Vaciado_Intestino = new BombaVaciado("Intestino", conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.line, Vaciado_Intestino_Auto_Manual, Vaciado_Intestino_Stop_Start, Vaciado_Intestino_Sentido_Giro);
                         break;
 
-                    case "SensorNivel0":
+                    case Config.Devices.MiControlNivel0:
                         SensorNivel0 = new NIDI(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "SensorNivel1":
+                    case Config.Devices.MiControlNivel1:
                         SensorNivel1 = new NIDI(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
-                    case "SensorNivel2":
+                    case Config.Devices.MiControlNivel2:
                         SensorNivel2 = new NIDI(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
                 }
@@ -225,13 +224,13 @@ namespace Digestor_Suplente_y_Colon
                 BombaVaciadoCalibracion bombaVaciadoCalibracion = conexions.bombasVaciado[i];
                 switch (bombaVaciadoCalibracion.name)
                 {
-                    case "Bomba_Vaciado_Estomago":
+                    case Config.Devices.BombaVaciadoEstomago:
                         Bomba_Vaciado_Estomago.Mrpm = bombaVaciadoCalibracion.mrpm;
                         Bomba_Vaciado_Estomago.Nrpm = bombaVaciadoCalibracion.nrpm;
                         Bomba_Vaciado_Estomago.Mcaudal = bombaVaciadoCalibracion.mcaudal;
                         Bomba_Vaciado_Estomago.Ncaudal = bombaVaciadoCalibracion.ncaudal;
                         break;
-                    case "Bomba_Vaciado_Intestino":
+                    case Config.Devices.BombaVaciadoIntestino:
                         Bomba_Vaciado_Intestino.Mrpm = bombaVaciadoCalibracion.mrpm;
                         Bomba_Vaciado_Intestino.Nrpm = bombaVaciadoCalibracion.nrpm;
                         Bomba_Vaciado_Intestino.Mcaudal = bombaVaciadoCalibracion.mcaudal;
@@ -251,23 +250,23 @@ namespace Digestor_Suplente_y_Colon
                 USBConnection conexionUSB = conexions.conexionsUSB[i];
                 switch (conexionUSB.name)
                 {
-                    case "PHmetroEstomago":
+                    case Config.Devices.MiControlPHEstomago:
                         PHmetroEstomago = new Portavo(conexionUSB.serialNumber);
                         MiControlPHEstomago_tipo = conexionUSB.tipoControl;
                         break;
-                    case "PHmetroIntestino":
+                    case Config.Devices.MiControlPHIntestino:
                         PHmetroIntestino = new Portavo(conexionUSB.serialNumber);
                         MiControlPHIntestino_tipo = conexionUSB.tipoControl;
                         break;
-                    case "PHmetro0":
+                    case Config.Devices.MiControlPH0:
                         PHmetro0 = new Portavo(conexionUSB.serialNumber);
                         MiControlPH0_tipo = conexionUSB.tipoControl;
                         break;
-                    case "PHmetro1":
+                    case Config.Devices.MiControlPH1:
                         PHmetro1 = new Portavo(conexionUSB.serialNumber);
                         MiControlPH1_tipo = conexionUSB.tipoControl;
                         break;
-                    case "PHmetro2":
+                    case Config.Devices.MiControlPH2:
                         PHmetro2 = new Portavo(conexionUSB.serialNumber);
                         MiControlPH2_tipo = conexionUSB.tipoControl;
                         break;
@@ -342,13 +341,13 @@ namespace Digestor_Suplente_y_Colon
         public void controlBombaONOFF(NIDO bombaONOFF, Instruction instruction)
         {
             // Accion de la bombaEstomago y traduccion del resto de instrucciones ON/OFF Caudal Sentido...
-            if (instruction.action == "Temporizar")
+            if (instruction.action == Config.Actions.Timer)
                 bombaONOFF.SetTimer(Convert.ToInt32(instruction.value)); //Temporización bomba alimentación
-            else if (instruction.action == "Start")
+            else if (instruction.action == Config.Actions.Start)
             {
                 bombaONOFF.SetDO(true);
             }
-            else if (instruction.action == "Stop")
+            else if (instruction.action == Config.Actions.Stop)
             {
                 bombaONOFF.SetDO(false);
             }
@@ -357,19 +356,19 @@ namespace Digestor_Suplente_y_Colon
         public void controlBombaCaudal(BombaVaciado bombaCaudal, NIDO bombaTension, Instruction instruction)
         {
             // Accion de la bombaEstomago y traduccion del resto de instrucciones ON/OFF Caudal Sentido...
-            if (instruction.action == "SetCaudal")
+            if (instruction.action == Config.Actions.SetCaudal)
                 bombaCaudal.SetCaudal(Double.Parse(instruction.value, System.Globalization.CultureInfo.InvariantCulture));        //Set del caudal inicial
-            else if (instruction.action == "Start")
+            else if (instruction.action == Config.Actions.Start)
             {
                 bombaCaudal.Start();
                 bombaTension.SetDO(true);                
             }
-            else if (instruction.action == "Stop")
+            else if (instruction.action == Config.Actions.Stop)
             {
                 bombaCaudal.Stop();
                 bombaTension.SetDO(false);
             }
-            else if (instruction.action == "Temporizar")
+            else if (instruction.action == Config.Actions.Timer)
             {
                 bombaCaudal.SetTimer(Convert.ToInt32(instruction.value)); //Temporización bomba alimentación
                 bombaTension.SetDO(true);
@@ -380,11 +379,11 @@ namespace Digestor_Suplente_y_Colon
         {
             PHRef = controlPH.PHref;
             // Accion del pHmetro
-            if (instruction.action == "Start")
+            if (instruction.action == Config.Actions.Start)
                 controlPH.Start();
-            else if (instruction.action == "Stop")
+            else if (instruction.action == Config.Actions.Stop)
                 controlPH.Stop();
-            else if (instruction.action == "Set")
+            else if (instruction.action == Config.Actions.Set)
             {
                 controlPH.SetPH(Double.Parse(instruction.value, System.Globalization.CultureInfo.InvariantCulture));
                 PHRef = Double.Parse(instruction.value, System.Globalization.CultureInfo.InvariantCulture);
@@ -399,130 +398,119 @@ namespace Digestor_Suplente_y_Colon
                 Instruction instruction = actionNow.instructions[i];
                 switch (instruction.name)
                 {
-                    #region CASE BOMBAS ON/OFF
-                    case "BombaCultivo":
+                    case Config.Devices.BombaCultivo:
                         controlBombaONOFF(BombaCultivo, instruction);
                         break;
-                    case "BombaHClEstomago":
+                    case Config.Devices.BombaHClEstomago:
                         controlBombaONOFF(BombaHClEstomago, instruction);
                         break;
-                    case "BombaTrasvaseE_I":
+                    case Config.Devices.BombaTrasvaseE_I:
                         controlBombaONOFF(BombaTrasvaseE_I, instruction);
                         break;
-                    case "BombaNaOHIntestino":
+                    case Config.Devices.BombaNaOHIntestino:
                         controlBombaONOFF(BombaNaOHIntestino, instruction);
                         break;
-                    case "BombaPancreatinaIntestino":
+                    case Config.Devices.BombaPancreatinaIntestino:
                         controlBombaONOFF(BombaPancreatinaIntestino, instruction);
                         break;
-                    case "BombaPepsina":
+                    case Config.Devices.BombaPepsina:
                         controlBombaONOFF(BombaPepsina, instruction);
                         break;
-                    case "BombaEntrada":
+                    case Config.Devices.BombaEntrada:
                         controlBombaONOFF(BombaEntrada, instruction);
                         break;
-                    case "Bomba0_1":
+                    case Config.Devices.Bomba0_1:
                         controlBombaONOFF(Bomba0_1, instruction);
                         break;
-                    case "Bomba1_2":
+                    case Config.Devices.Bomba1_2:
                         controlBombaONOFF(Bomba1_2, instruction);
                         break;
-                    case "BombaSalida":
+                    case Config.Devices.BombaSalida:
                         controlBombaONOFF(BombaSalida, instruction);
                         break;
-                    case "BombaPH0":
+                    case Config.Devices.BombaPH0:
                         controlBombaONOFF(BombaPH0, instruction);
                         break;
-                    case "BombaPH1":
+                    case Config.Devices.BombaPH1:
                         controlBombaONOFF(BombaPH1, instruction);
                         break;
-                    case "BombaPH2":
+                    case Config.Devices.BombaPH2:
                         controlBombaONOFF(BombaPH2, instruction);
                         break;
-                    case "Bomba_Lipasa":
+                    case Config.Devices.BombaLipasa:
                         controlBombaONOFF(Bomba_Lipasa, instruction);
                         break;
-                    case "Bomba_Extracto_Biliar4":
+                    case Config.Devices.BombaExtractoBiliar4:
                         controlBombaONOFF(Bomba_Extracto_Biliar4, instruction);
                         break;
-                    case "Bomba_Extracto_Biliar2":
+                    case Config.Devices.BombaExtractoBiliar2:
                         controlBombaONOFF(Bomba_Extracto_Biliar2, instruction);
                         break;
                     case "Bomba_Electrolitos":
                         controlBombaONOFF(Bomba_Electrolitos, instruction);
                         break;
-                    #endregion
-
-                    #region CASE BOMBAS VOLTAJE
-                    case "Bomba_Vaciado_Estomago":
+                    case Config.Devices.BombaVaciadoEstomago:
                         controlBombaCaudal(Bomba_Vaciado_Estomago, BombaTrasvaseE_I, instruction);
                         break;
-                    case "Bomba_Vaciado_Intestino":
+                    case Config.Devices.BombaVaciadoIntestino:
                         controlBombaCaudal(Bomba_Vaciado_Intestino, BombaEntrada, instruction);
                         break;
-                    #endregion
 
-                    #region phMetros
-                    case "MiControlPHEstomago":
+                    case Config.Devices.MiControlPHEstomago:
                         controlPH(MiControlPHEstomago, instruction, out PHE);
                         break;
-                    case "MiControlPHIntestino":
+                    case Config.Devices.MiControlPHIntestino:
                         controlPH(MiControlPHIntestino, instruction, out PHI);
                         break;
-                    case "MiControlPH0":
+                    case Config.Devices.MiControlPH0:
                         controlPH(MiControlPH0, instruction, out PHC0);
                         break;
-                    case "MiControlPH1":
+                    case Config.Devices.MiControlPH1:
                         controlPH(MiControlPH1, instruction, out PHC1);
                         break;
-                    case "MiControlPH2":
+                    case Config.Devices.MiControlPH2:
                         controlPH(MiControlPH2, instruction, out PHC2);
                         break;
-                    #endregion
 
-                    #region Niveles
-                    case "MiControlNivel0":
+                    case Config.Devices.MiControlNivel0:
                         // Accion del pHmetro estomago
-                        if (instruction.action == "Start")
+                        if (instruction.action == Config.Actions.Start)
                             MiControlNivel0.Start();
-                        else if (instruction.action == "Stop")
+                        else if (instruction.action == Config.Actions.Stop)
                             MiControlNivel0.Stop();
                         break;
 
-                    case "MiControlNivel1":
+                    case Config.Devices.MiControlNivel1:
                         // Accion del pHmetro estomago
-                        if (instruction.action == "Start")
+                        if (instruction.action == Config.Actions.Start)
                             MiControlNivel1.Start();
-                        else if (instruction.action == "Stop")
+                        else if (instruction.action == Config.Actions.Stop)
                             MiControlNivel1.Stop();
                         break;
 
-                    case "MiControlNivel2":
+                    case Config.Devices.MiControlNivel2:
                         // Accion del pHmetro estomago
-                        if (instruction.action == "Start")
+                        if (instruction.action == Config.Actions.Start)
                             MiControlNivel2.Start();
-                        else if (instruction.action == "Stop")
+                        else if (instruction.action == Config.Actions.Stop)
                             MiControlNivel2.Stop();
                         break;
-                    #endregion
 
-                    #region Controles sistema
-                    case "RESTART":
+                    case Config.Actions.Restart:
                         Restart();
                         break;
-                    case "STOP_ESTOMAGO":
+                    case Config.Actions.StopStomach:
                         StopEstomago();
                         break;
-                    case "STOP_INTESTINO":
+                    case Config.Actions.StopIntestine:
                         StopIntestino();
                         break;
-                    case "STOP_COLON":
+                    case Config.Actions.StopColon:
                         StopColon();
                         break;
-                    case "STOP_SISTEMA":
+                    case Config.Actions.StopSystem:
                         StopSystem();
                         break;
-                    #endregion
 
                     default:
                         Console.WriteLine("Default case");
