@@ -57,7 +57,7 @@
             this.buttonInsert = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.Equipo = new System.Windows.Forms.DataGridViewComboBoxColumn();
-            this.Instruccion = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Instruccion = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.Valor = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
             this.buttonOK = new System.Windows.Forms.Button();
@@ -443,6 +443,9 @@
             // 
             this.Instruccion.HeaderText = "Instruccion";
             this.Instruccion.Name = "Instruccion";
+            this.Instruccion.ReadOnly = true;
+            this.Instruccion.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.Instruccion.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
             this.Instruccion.Width = 125;
             // 
             // Valor
@@ -450,6 +453,7 @@
             this.Valor.FillWeight = 40F;
             this.Valor.HeaderText = "Valor";
             this.Valor.Name = "Valor";
+            this.Valor.ReadOnly = true;
             // 
             // tableLayoutPanel3
             // 
@@ -556,7 +560,7 @@
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.Button buttonDelete;
         private System.Windows.Forms.DataGridViewComboBoxColumn Equipo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Instruccion;
+        private System.Windows.Forms.DataGridViewComboBoxColumn Instruccion;
         private System.Windows.Forms.DataGridViewTextBoxColumn Valor;
     }
 }

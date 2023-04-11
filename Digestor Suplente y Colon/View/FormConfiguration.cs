@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using System.IO;
@@ -15,54 +15,22 @@ namespace Digestor_Suplente_y_Colon
         public Control control;
         string fileName;
 
+        private ComboBox DCB;
+        private ComboBox ICB;
+
         private string CELL_TEXT_ERROR = "Celda incompleta";
 
         public frmConfiguration(Control control_)
         {
             InitializeComponent();
 
-            List<string> listActionsString = new List<string>
-            {
-                "BombaCultivo",
-                "BombaHClEstomago",
-                "BombaTrasvaseE_I",
-                "BombaNaOHIntestino",
-                "BombaPancreatinaIntestino",
-                "BombaPepsina",
-                "BombaEntrada",
-                "Bomba0_1",
-                "Bomba1_2",
-                "BombaSalida",
-                "BombaPH0",
-                "BombaPH1",
-                "BombaPH2",
-                "Bomba_Lipasa",
-                "Bomba_Extracto_Biliar4",
-                "Bomba_Extracto_Biliar2",
-                "Bomba_Electrolitos",
-                "Bomba_Vaciado_Estomago",
-                "Bomba_Vaciado_Intestino",
-                "MiControlPHEstomago",
-                "MiControlPHIntestino",
-                "MiControlPH0",
-                "MiControlPH1",
-                "MiControlPH2",
-                "MiControlNivel0",
-                "MiControlNivel1",
-                "MiControlNivel2",
-                "RESTART",
-                "STOP_ESTOMAGO",
-                "STOP_INTESTINO",
-                "STOP_COLON",
-                "STOP_SISTEMA"
-            };
+            DCB = new ComboBox();
+            DCB.Items.AddRange(Config.ConvertStructToObjects(new Config.Devices()));
+            ((DataGridViewComboBoxColumn)dataGridView1.Columns["Equipo"]).DataSource = DCB.Items;
 
-            ComboBox CB = new ComboBox();
-            foreach (string action in listActionsString)
-            {
-                CB.Items.Add(action);
-            }
-            ((DataGridViewComboBoxColumn)dataGridView1.Columns["Equipo"]).DataSource = CB.Items;
+            ICB = new ComboBox();
+            ICB.Items.AddRange(Config.ConvertStructToObjects(new Config.Actions()));
+            ((DataGridViewComboBoxColumn)dataGridView1.Columns["Instruccion"]).DataSource = ICB.Items;
 
             // Make button1's dialog result OK.
             buttonOK.DialogResult = DialogResult.OK;
@@ -300,6 +268,53 @@ namespace Digestor_Suplente_y_Colon
 
         private void dataGridView1_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
+            if (dataGridView1.Rows[0].Cells[0].Value != null)
+            {
+                dataGridView1.CellValueChanged -= new DataGridViewCellEventHandler(dataGridView1_CellValueChanged);
+                if (e.ColumnIndex == 0)
+                {
+                    dataGridView1.CurrentRow.Cells[1].Value = string.Empty;
+                    dataGridView1.CurrentRow.Cells[2].Value = string.Empty;
+                    dataGridView1.CurrentRow.Cells[2].ReadOnly = true;
+                    switch (dataGridView1.CurrentRow.Cells[0].FormattedValue)
+                    {
+                        case Config.Devices.STOP_INTESTINO:
+                        case Config.Devices.STOP_ESTOMAGO:
+                        case Config.Devices.STOP_COLON:
+                        case Config.Devices.STOP_SISTEMA:
+                        case Config.Devices.RESTART:
+                            dataGridView1.CurrentRow.Cells[1].Value = dataGridView1.CurrentRow.Cells[0].Value;
+                            dataGridView1.CurrentRow.Cells[2].Value = dataGridView1.CurrentRow.Cells[0].Value;
+                            dataGridView1.CurrentRow.Cells[1].ReadOnly = true;
+                            break;
+                        default:
+                            dataGridView1.CurrentRow.Cells[1].ReadOnly = false;
+                            break;
+                    }
+                }
+                else if (e.ColumnIndex == 1)
+                {
+                    dataGridView1.CurrentRow.Cells[2].Value = string.Empty;
+                    dataGridView1.CurrentRow.Cells[2].ReadOnly = true;
+                    switch (dataGridView1.CurrentRow.Cells[1].FormattedValue)
+                    {
+                        case Config.Actions.Start:
+                        case Config.Actions.Stop:
+                            dataGridView1.CurrentRow.Cells[2].Value = dataGridView1.CurrentRow.Cells[1].Value;
+                            break;
+                        case Config.Actions.Set:
+                        case Config.Actions.SetCaudal:
+                        case Config.Actions.Timer:
+                            dataGridView1.CurrentRow.Cells[2].ReadOnly = false;
+                            break;
+                        default:
+                            dataGridView1.CurrentRow.Cells[1].Value = null;
+                            dataGridView1.CurrentRow.Cells[2].Value = null;
+                            break;
+                    }
+                }
+                dataGridView1.CellValueChanged += new DataGridViewCellEventHandler(dataGridView1_CellValueChanged);
+            }
            ModifyXML();
         }
 
