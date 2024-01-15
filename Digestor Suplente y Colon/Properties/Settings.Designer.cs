@@ -25,7 +25,9 @@ namespace Digestor_Suplente_y_Colon.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        [global::System.Configuration.DefaultSettingValueAttribute("AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAuA3m3698IU2CUHPb/MixAgAAAAACAAAAAAADZgAAwAAAABAAA" +
+            "ADJxs3iP/4yuThKK3Hgiq1oAAAAAASAAACgAAAAEAAAAHJHHkq+o501gRnesvJOlugIAAAAV5Nx3l6LD" +
+            "SgUAAAAx9JWhiLWsb+/zbqMLn68WJnhEuI=")]
         public string password {
             get {
                 return ((string)(this["password"]));
@@ -37,7 +39,7 @@ namespace Digestor_Suplente_y_Colon.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        [global::System.Configuration.DefaultSettingValueAttribute("X0iuXhRTfr5Nw/13fhGV1BNwl9k=")]
         public string entropy {
             get {
                 return ((string)(this["entropy"]));
