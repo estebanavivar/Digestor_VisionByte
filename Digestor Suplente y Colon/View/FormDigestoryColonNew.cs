@@ -233,7 +233,11 @@ namespace Digestor_Suplente_y_Colon
 
         private void pictureBoxBloqueo_Click(object sender, EventArgs e)
         {
-            BlockInterface();
+            FormPassword frmPassword = new FormPassword();
+            if (frmPassword.ShowDialog() == DialogResult.OK)
+            {
+                BlockInterface();
+            }
         }
 
         private void BlockInterface()
