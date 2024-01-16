@@ -62,6 +62,7 @@
             this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
             this.buttonOK = new System.Windows.Forms.Button();
             this.buttonNOK = new System.Windows.Forms.Button();
+            this.changePasswordButton = new System.Windows.Forms.Button();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             this.tableLayoutPanel4.SuspendLayout();
@@ -141,13 +142,15 @@
             // 
             // tableLayoutPanel5
             // 
-            this.tableLayoutPanel5.ColumnCount = 4;
+            this.tableLayoutPanel5.ColumnCount = 5;
+            this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 120F));
             this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 60F));
-            this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 63F));
-            this.tableLayoutPanel5.Controls.Add(this.loadButton, 2, 0);
-            this.tableLayoutPanel5.Controls.Add(this.saveButton, 3, 0);
+            this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 60F));
+            this.tableLayoutPanel5.Controls.Add(this.loadButton, 3, 0);
+            this.tableLayoutPanel5.Controls.Add(this.saveButton, 4, 0);
+            this.tableLayoutPanel5.Controls.Add(this.changePasswordButton, 0, 0);
             this.tableLayoutPanel5.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel5.Location = new System.Drawing.Point(3, 83);
             this.tableLayoutPanel5.Name = "tableLayoutPanel5";
@@ -159,22 +162,22 @@
             // loadButton
             // 
             this.loadButton.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.loadButton.Location = new System.Drawing.Point(673, 3);
+            this.loadButton.Location = new System.Drawing.Point(675, 3);
             this.loadButton.Name = "loadButton";
             this.loadButton.Size = new System.Drawing.Size(54, 28);
             this.loadButton.TabIndex = 2;
-            this.loadButton.Text = "Load";
+            this.loadButton.Text = "Cargar";
             this.loadButton.UseVisualStyleBackColor = true;
             this.loadButton.Click += new System.EventHandler(this.loadButton_Click);
             // 
             // saveButton
             // 
             this.saveButton.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.saveButton.Location = new System.Drawing.Point(733, 3);
+            this.saveButton.Location = new System.Drawing.Point(735, 3);
             this.saveButton.Name = "saveButton";
-            this.saveButton.Size = new System.Drawing.Size(57, 28);
+            this.saveButton.Size = new System.Drawing.Size(55, 28);
             this.saveButton.TabIndex = 4;
-            this.saveButton.Text = "Save";
+            this.saveButton.Text = "Guardar";
             this.saveButton.UseVisualStyleBackColor = true;
             this.saveButton.Click += new System.EventHandler(this.saveButton_Click);
             // 
@@ -399,7 +402,7 @@
             this.buttonDelete.Name = "buttonDelete";
             this.buttonDelete.Size = new System.Drawing.Size(148, 28);
             this.buttonDelete.TabIndex = 2;
-            this.buttonDelete.Text = "Delete";
+            this.buttonDelete.Text = "Borrar";
             this.buttonDelete.UseVisualStyleBackColor = true;
             this.buttonDelete.Click += new System.EventHandler(this.buttonDelete_Click);
             // 
@@ -411,7 +414,7 @@
             this.buttonInsert.Name = "buttonInsert";
             this.buttonInsert.Size = new System.Drawing.Size(148, 28);
             this.buttonInsert.TabIndex = 0;
-            this.buttonInsert.Text = "Insert";
+            this.buttonInsert.Text = "Insertar";
             this.buttonInsert.UseVisualStyleBackColor = true;
             this.buttonInsert.Click += new System.EventHandler(this.buttonInsert_Click);
             // 
@@ -493,6 +496,17 @@
             this.buttonNOK.Text = "CANCELAR";
             this.buttonNOK.UseVisualStyleBackColor = true;
             // 
+            // changePasswordButton
+            // 
+            this.changePasswordButton.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.changePasswordButton.Location = new System.Drawing.Point(3, 3);
+            this.changePasswordButton.Name = "changePasswordButton";
+            this.changePasswordButton.Size = new System.Drawing.Size(114, 28);
+            this.changePasswordButton.TabIndex = 5;
+            this.changePasswordButton.Text = "Cambiar contraseña";
+            this.changePasswordButton.UseVisualStyleBackColor = true;
+            this.changePasswordButton.Click += new System.EventHandler(this.changePasswordButton_Click);
+            // 
             // frmConfiguration
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -562,5 +576,6 @@
         private System.Windows.Forms.DataGridViewComboBoxColumn Equipo;
         private System.Windows.Forms.DataGridViewComboBoxColumn Instruccion;
         private System.Windows.Forms.DataGridViewTextBoxColumn Valor;
+        private System.Windows.Forms.Button changePasswordButton;
     }
 }

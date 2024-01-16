@@ -49,21 +49,5 @@ namespace Digestor_Suplente_y_Colon
 
             return false;
         }
-
-        private void storePassword(string password)
-        {
-            byte[] plaintext = Encoding.UTF8.GetBytes(password);
-
-            byte[] entropy = new byte[20];
-            using (RNGCryptoServiceProvider rng = new RNGCryptoServiceProvider())
-            {
-                rng.GetBytes(entropy);
-            }
-            byte[] ciphertext = ProtectedData.Protect(plaintext, entropy, DataProtectionScope.CurrentUser);
-            Properties.Settings.Default.password = Convert.ToBase64String(ciphertext);
-            Properties.Settings.Default.entropy = Convert.ToBase64String(entropy);
-
-            Properties.Settings.Default.Save();
-        }
     }
 }
