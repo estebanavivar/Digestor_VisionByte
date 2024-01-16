@@ -95,6 +95,8 @@
       <RequiredTargetFramework>3.5</RequiredTargetFramework>
     </Reference>
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml.Linq">
       <RequiredTargetFramework>3.5</RequiredTargetFramework>
@@ -124,6 +126,23 @@
     <Compile Include="Hardware\NationalInstruments\NIDO.cs" />
     <Compile Include="Hardware\Pumps\PumpsConfiguration.cs" />
     <Compile Include="Logic\CodeTimeChecker.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="View\FormChangePassword.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\FormChangePassword.Designer.cs">
+      <DependentUpon>FormChangePassword.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\FormPassword.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\FormPassword.Designer.cs">
+      <DependentUpon>FormPassword.cs</DependentUpon>
+    </Compile>
     <Compile Include="View\FormPumpCalibration.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -160,11 +179,17 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="View\FormChangePassword.resx">
+      <DependentUpon>FormChangePassword.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="View\FormConfiguration.resx">
       <DependentUpon>FormConfiguration.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="View\FormDigestoryColonNew.resx">
       <DependentUpon>FormDigestoryColonNew.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\FormPassword.resx">
+      <DependentUpon>FormPassword.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="View\FormPumpCalibration.resx">
       <DependentUpon>FormPumpCalibration.cs</DependentUpon>
@@ -185,6 +210,10 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="License-LGPL.txt" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
     <None Include="Resources\icons8-walking-80.png" />
     <None Include="Resources\icons8-snail-80.png" />
     <None Include="Resources\icons8-settings-2401.png" />

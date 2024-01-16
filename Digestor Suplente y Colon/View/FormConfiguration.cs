@@ -322,5 +322,11 @@ namespace Digestor_Suplente_y_Colon
         {
             ModifyXML();
         }
+
+        private void changePasswordButton_Click(object sender, EventArgs e)
+        {
+            FormChangePassword frmChangePassword = new FormChangePassword();
+            frmChangePassword.ShowDialog();
+        }
     }
 }
