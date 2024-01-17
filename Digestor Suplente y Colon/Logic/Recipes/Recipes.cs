@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Newtonsoft.Json;
 
 namespace Digestor_Suplente_y_Colon
 {
@@ -37,6 +38,49 @@ namespace Digestor_Suplente_y_Colon
             name = Name;
             action = Action;
             value = Value;
+        }
+    }
+
+    public class RecipeTracker
+    {
+        public int Time;
+        public string Name;
+        public List<Action> Actions;
+        public int CurrentAction;
+
+        public RecipeTracker()
+        { }
+
+        public RecipeTracker(int time, string name, List<Action> actions, int currentAction)
+        {
+            Time = time;
+            Name = name;
+            Actions = actions;
+            CurrentAction = currentAction;
+        }
+
+        public void Update(int time, int currentAction)
+        {
+            Time = time;
+            CurrentAction = currentAction;
+            UpdateTracker();
+        }
+        
+        public RecipeTracker ResumeTracker()
+        {
+            return JsonConvert.DeserializeObject<RecipeTracker>(Properties.Settings.Default.tracker);
+        }
+
+        private void UpdateTracker()
+        {
+            Properties.Settings.Default.tracker = JsonConvert.SerializeObject(this);
+            Properties.Settings.Default.Save();
+        }
+
+        private void ResetTracker()
+        {
+            Properties.Settings.Default.tracker = "";
+            Properties.Settings.Default.Save();
         }
     }
 }

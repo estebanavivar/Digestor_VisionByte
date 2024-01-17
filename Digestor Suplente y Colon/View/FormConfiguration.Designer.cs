@@ -36,6 +36,7 @@
             this.tableLayoutPanel5 = new System.Windows.Forms.TableLayoutPanel();
             this.loadButton = new System.Windows.Forms.Button();
             this.saveButton = new System.Windows.Forms.Button();
+            this.changePasswordButton = new System.Windows.Forms.Button();
             this.tableLayoutPanel6 = new System.Windows.Forms.TableLayoutPanel();
             this.richTextBox1 = new System.Windows.Forms.RichTextBox();
             this.tableLayoutPanel7 = new System.Windows.Forms.TableLayoutPanel();
@@ -62,7 +63,6 @@
             this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
             this.buttonOK = new System.Windows.Forms.Button();
             this.buttonNOK = new System.Windows.Forms.Button();
-            this.changePasswordButton = new System.Windows.Forms.Button();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             this.tableLayoutPanel4.SuspendLayout();
@@ -147,7 +147,7 @@
             this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 60F));
-            this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 60F));
+            this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 61F));
             this.tableLayoutPanel5.Controls.Add(this.loadButton, 3, 0);
             this.tableLayoutPanel5.Controls.Add(this.saveButton, 4, 0);
             this.tableLayoutPanel5.Controls.Add(this.changePasswordButton, 0, 0);
@@ -180,6 +180,17 @@
             this.saveButton.Text = "Guardar";
             this.saveButton.UseVisualStyleBackColor = true;
             this.saveButton.Click += new System.EventHandler(this.saveButton_Click);
+            // 
+            // changePasswordButton
+            // 
+            this.changePasswordButton.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.changePasswordButton.Location = new System.Drawing.Point(3, 3);
+            this.changePasswordButton.Name = "changePasswordButton";
+            this.changePasswordButton.Size = new System.Drawing.Size(114, 28);
+            this.changePasswordButton.TabIndex = 5;
+            this.changePasswordButton.Text = "Cambiar contraseña";
+            this.changePasswordButton.UseVisualStyleBackColor = true;
+            this.changePasswordButton.Click += new System.EventHandler(this.changePasswordButton_Click);
             // 
             // tableLayoutPanel6
             // 
@@ -495,17 +506,6 @@
             this.buttonNOK.TabIndex = 1;
             this.buttonNOK.Text = "CANCELAR";
             this.buttonNOK.UseVisualStyleBackColor = true;
-            // 
-            // changePasswordButton
-            // 
-            this.changePasswordButton.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.changePasswordButton.Location = new System.Drawing.Point(3, 3);
-            this.changePasswordButton.Name = "changePasswordButton";
-            this.changePasswordButton.Size = new System.Drawing.Size(114, 28);
-            this.changePasswordButton.TabIndex = 5;
-            this.changePasswordButton.Text = "Cambiar contraseña";
-            this.changePasswordButton.UseVisualStyleBackColor = true;
-            this.changePasswordButton.Click += new System.EventHandler(this.changePasswordButton_Click);
             // 
             // frmConfiguration
             // 

@@ -48,5 +48,17 @@ namespace Digestor_Suplente_y_Colon.Properties {
                 this["entropy"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string tracker {
+            get {
+                return ((string)(this["tracker"]));
+            }
+            set {
+                this["tracker"] = value;
+            }
+        }
     }
 }
