@@ -221,12 +221,13 @@ namespace Digestor_Suplente_y_Colon
             {
                 control.buttonSTOP_Click();
                 pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_toggle_off_240;
+                restartPictureBox.Enabled = true;
             }
             else
             {
                 control.buttonSTART_Click();
                 pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_toggle_on_240;
-
+                restartPictureBox.Enabled = false;
                 ClearGraphs();
             }
         }    
