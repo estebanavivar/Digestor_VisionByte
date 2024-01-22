@@ -1,9 +1,9 @@
 ﻿using System.Drawing;
 using ZedGraph;
 
-namespace Digestor_Suplente_y_Colon
+namespace Digestor_Suplente_y_Colon.View
 {
-    public class ZedGraph
+    public class ZedGraphManager
     {
         ZedGraphControl zgc;                        //Objeto gráfica
         public GraphPane myPane;                    //Objeto panel de gráfica
@@ -15,7 +15,7 @@ namespace Digestor_Suplente_y_Colon
         PointPairList list = new PointPairList();   //Lista de puntos almacenada. De momento no lo uso.
 
 
-        public ZedGraph(ZedGraphControl zgc_, string Title_, string Xaxis_, string Yaxis_)
+        public ZedGraphManager(ZedGraphControl zgc_, string Title_, string Xaxis_, string Yaxis_)
         {
             Title = Title_;
             Xaxis = Xaxis_;

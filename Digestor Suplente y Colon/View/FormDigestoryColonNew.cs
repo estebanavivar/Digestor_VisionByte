@@ -1,6 +1,7 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
+using Digestor_Suplente_y_Colon.View;
 
 namespace Digestor_Suplente_y_Colon
 {
@@ -10,12 +11,12 @@ namespace Digestor_Suplente_y_Colon
         // SE DECLARAN Y ACTUALIZAN EN EL FORM
 
         //Digestor
-        ZedGraph GraficaPHE;                          //Gráfica para mostrar el PH del estómago
-        ZedGraph GraficaPHI;                          //Gráfica para mostrar el PH del intestino
+        ZedGraphManager GraficaPHE;                          //Gráfica para mostrar el PH del estómago
+        ZedGraphManager GraficaPHI;                          //Gráfica para mostrar el PH del intestino
         //Colon
-        ZedGraph GraficaPH0;                          //Gráfica para mostrar el PH0 Colon Ascendente
-        ZedGraph GraficaPH1;                          //Gráfica para mostrar el PH1 Colon transversal
-        ZedGraph GraficaPH2;                          //Gráfica para mostrar el PH2 Colon Descendente
+        ZedGraphManager GraficaPH0;                          //Gráfica para mostrar el PH0 Colon Ascendente
+        ZedGraphManager GraficaPH1;                          //Gráfica para mostrar el PH1 Colon transversal
+        ZedGraphManager GraficaPH2;                          //Gráfica para mostrar el PH2 Colon Descendente
 
         private readonly string Time = "time";
         private readonly string PH = "PH";
@@ -30,12 +31,12 @@ namespace Digestor_Suplente_y_Colon
 
             control = new Control(this);
 
-            GraficaPHE = new ZedGraph(zedGraphControlPHE, "PHE", Time, PH);
-            GraficaPHI = new ZedGraph(zedGraphControlPHI, "PHI", Time, PH);
+            GraficaPHE = new ZedGraphManager(zedGraphControlPHE, "PHE", Time, PH);
+            GraficaPHI = new ZedGraphManager(zedGraphControlPHI, "PHI", Time, PH);
             
-            GraficaPH0 = new ZedGraph(zedGraphControlPH0, "PH0", Time, PH);
-            GraficaPH1 = new ZedGraph(zedGraphControlPH1, "PH1", Time, PH);
-            GraficaPH2 = new ZedGraph(zedGraphControlPH2, "PH2", Time, PH);
+            GraficaPH0 = new ZedGraphManager(zedGraphControlPH0, "PH0", Time, PH);
+            GraficaPH1 = new ZedGraphManager(zedGraphControlPH1, "PH1", Time, PH);
+            GraficaPH2 = new ZedGraphManager(zedGraphControlPH2, "PH2", Time, PH);
         }
 
         public void RefreshButton(Button button, bool active)
@@ -61,11 +62,11 @@ namespace Digestor_Suplente_y_Colon
 
                 if (control.Start_Colon)
                 {
-                    pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_toggle_on_240;
+                    pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_pausa_80;
                 }
                 else
                 {
-                    pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_toggle_off_240;
+                    pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_play_80;
                 }
 
                 if (control.Modo)
@@ -220,14 +221,12 @@ namespace Digestor_Suplente_y_Colon
             if(control.Start_Colon)
             {
                 control.buttonSTOP_Click();
-                pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_toggle_off_240;
+                pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_pausa_80;
                 restartPictureBox.Enabled = true;
             }
             else
             {
-                control.buttonSTART_Click();
-                pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_toggle_on_240;
-                restartPictureBox.Enabled = false;
+                pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_play_80;
                 ClearGraphs();
             }
         }    
@@ -399,6 +398,15 @@ namespace Digestor_Suplente_y_Colon
         private void labelTipoControl2_Click(object sender, EventArgs e)
         {
             control.labelTipoControl2_Click();
+        }
+
+        private void restartPictureBox_Click(object sender, EventArgs e)
+        {
+            if (control.Start_Colon || control.Pause_Colon)
+            {
+                control.buttonSTOP_Click();
+                pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_play_80;
+            }
         }
     }
 }

@@ -133,6 +133,16 @@ namespace Digestor_Suplente_y_Colon.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap icons8_detener_80 {
+            get {
+                object obj = ResourceManager.GetObject("icons8_detener_80", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap icons8_download_from_the_cloud_240 {
             get {
                 object obj = ResourceManager.GetObject("icons8-download-from-the-cloud-240", resourceCulture);
@@ -196,6 +206,26 @@ namespace Digestor_Suplente_y_Colon.Properties {
         internal static System.Drawing.Bitmap icons8_padlock_240 {
             get {
                 object obj = ResourceManager.GetObject("icons8-padlock-240", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap icons8_pausa_80 {
+            get {
+                object obj = ResourceManager.GetObject("icons8_pausa_80", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap icons8_play_80 {
+            get {
+                object obj = ResourceManager.GetObject("icons8_play_80", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
