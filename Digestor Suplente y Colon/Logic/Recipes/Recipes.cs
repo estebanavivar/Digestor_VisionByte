@@ -47,16 +47,20 @@ namespace Digestor_Suplente_y_Colon
         public string Name;
         public List<Action> Actions;
         public int CurrentAction;
+        public int CycleNumber;
 
         public RecipeTracker()
         { }
 
-        public RecipeTracker(int time, string name, List<Action> actions, int currentAction)
+        public RecipeTracker(int time, string name, List<Action> actions, int currentAction, int cycle, bool newTrial = false)
         {
             Time = time;
             Name = name;
             Actions = actions;
             CurrentAction = currentAction;
+            CycleNumber = cycle;
+            if (newTrial)
+                ResetTracker();
         }
 
         public void Update(int time, int currentAction)
@@ -64,11 +68,6 @@ namespace Digestor_Suplente_y_Colon
             Time = time;
             CurrentAction = currentAction;
             UpdateTracker();
-        }
-        
-        public RecipeTracker ResumeTracker()
-        {
-            return JsonConvert.DeserializeObject<RecipeTracker>(Properties.Settings.Default.tracker);
         }
 
         private void UpdateTracker()

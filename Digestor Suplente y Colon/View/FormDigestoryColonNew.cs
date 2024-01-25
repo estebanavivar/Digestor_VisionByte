@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 using Digestor_Suplente_y_Colon.View;
@@ -20,6 +20,7 @@ namespace Digestor_Suplente_y_Colon
 
         private readonly string Time = "time";
         private readonly string PH = "PH";
+        public bool newTrial = true;
 
         public frmDigestoryColonNew()
         {
@@ -49,9 +50,9 @@ namespace Digestor_Suplente_y_Colon
             BeginInvoke((MethodInvoker)(() =>
             {
                 if(control.Start_Colon)
-                    labelProgSelccionado.Text = "Ejecutando: " + control.tituloAcciones;
+                    labelProgSelccionado.Text = "Ejecutando: " + control.recipeTitle;
                 else
-                    labelProgSelccionado.Text = "Programa: " + control.tituloAcciones;
+                    labelProgSelccionado.Text = "Programa: " + control.recipeTitle;
 
                 labelAcciones.Text = control.Acciones;
                 labelCiclo.Text = control.NumeroCiclo.ToString();
@@ -220,12 +221,13 @@ namespace Digestor_Suplente_y_Colon
         {
             if(control.Start_Colon)
             {
-                control.buttonSTOP_Click();
+                control.buttonPAUSE_Click();
                 pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_pausa_80;
-                restartPictureBox.Enabled = true;
+                newTrial = false;
             }
             else
             {
+                control.buttonSTART_Click(newTrial);
                 pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_play_80;
                 ClearGraphs();
             }
@@ -405,9 +407,9 @@ namespace Digestor_Suplente_y_Colon
             if (control.Start_Colon || control.Pause_Colon)
             {
                 if (MessageBox.Show("¿Está seguro de querer parar el proceso completamente?", "Advertencia", MessageBoxButtons.YesNo) == DialogResult.Yes)
-            {
-                control.buttonSTOP_Click();
-                pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_play_80;
+                {
+                    control.buttonSTOP_Click();
+                    pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_play_80;
                 }
             }
         }
