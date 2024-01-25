@@ -63,10 +63,11 @@ namespace Digestor_Suplente_y_Colon
                 ResetTracker();
         }
 
-        public void Update(int time, int currentAction)
+        public void Update(int time, int currentAction, int cycle)
         {
             Time = time;
             CurrentAction = currentAction;
+            CycleNumber = cycle;
             UpdateTracker();
         }
 

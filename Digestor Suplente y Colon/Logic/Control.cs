@@ -37,7 +37,7 @@ namespace Digestor_Suplente_y_Colon
         public DateTime timeStartCiclo;
         public DateTime timeNextAction;
         public DateTime timeFinCiclo;        
-        System.Timers.Timer TimerT2 = new System.Timers.Timer(700);      
+        System.Timers.Timer TimerT2 = new System.Timers.Timer(500);      
 
         //Logger Digestor Suplente
         Logger LoggerDigestorSuplente;                     //Objeto logger digestor Suplente
@@ -530,7 +530,7 @@ namespace Digestor_Suplente_y_Colon
 
             if (TimeNow >= timeNextAction)
             {                
-                recipeTracker.Update(listActions[executionAction].time, executionAction);
+                recipeTracker.Update(listActions[executionAction].time, executionAction, NumeroCiclo);
                 executionAction++;
                 Acciones = executionAction.ToString();
                 // Ejecutamos las instrucciones de esta accion
@@ -538,7 +538,7 @@ namespace Digestor_Suplente_y_Colon
             }
             else
             {
-                recipeTracker.Update(NumeroPeriodo, executionAction);
+                recipeTracker.Update(NumeroPeriodo, executionAction, NumeroCiclo);
             }
         }
         
@@ -902,7 +902,7 @@ namespace Digestor_Suplente_y_Colon
                             NumeroCiclo = recipeTracker.CycleNumber;
                             NumeroPeriodo = recipeTracker.Time;
                             RefreshGuiGeneral();
-                            StartColon(resume: true);
+                            ResumeAbortedColon();
                         }
                     }
                     else
@@ -924,6 +924,31 @@ namespace Digestor_Suplente_y_Colon
                 StartColon(resume: true);
                 MessageBox.Show("Proceso reanudado");
             }
+        }
+
+        private void ResumeAbortedColon()
+        {
+            TimeNow = DateTime.UtcNow;
+            timeStart = TimeNow.Subtract(new TimeSpan(0, 0, recipeTracker.Time));
+            timeStartCiclo = TimeNow.Subtract(new TimeSpan(0, 0, recipeTracker.Time));
+            Acciones = executionAction.ToString();
+
+            if (Modo)
+            {
+                timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[executionAction].time - recipeTracker.Time));
+                timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[listActions.Count - 1].time - recipeTracker.Time));
+            }
+            else
+            {
+                timeNextAction = timeStartCiclo.Add(new TimeSpan(0, listActions[executionAction].time - recipeTracker.Time, 0));
+                timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, listActions[listActions.Count - 1].time - recipeTracker.Time, 0));
+            }
+
+            LoggerDigestorSuplente = new Logger(System.Environment.CurrentDirectory, "LogDigestorSuplente", FieldsDigestorSuplente);
+            LoggerColon = new Logger(System.Environment.CurrentDirectory, "LogColon", FieldsColon);
+
+            Pause_Colon = false;
+            Start_Colon = true;                                 // Empieza el proceso
         }
 
         private void StartColon(bool resume = false)
@@ -948,12 +973,12 @@ namespace Digestor_Suplente_y_Colon
                 timeStartCiclo = TimeNow;
                 if (Modo)
                 {
-                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[executionAction + 1].time));
+                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[executionAction].time));
                     timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[listActions.Count - 1].time));
                 }
                 else
                 {
-                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, listActions[executionAction + 1].time, 0));
+                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, listActions[executionAction].time, 0));
                     timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, listActions[listActions.Count - 1].time, 0));
                 }
             }
