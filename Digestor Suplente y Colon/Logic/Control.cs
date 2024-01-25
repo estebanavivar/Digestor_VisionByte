@@ -933,7 +933,10 @@ namespace Digestor_Suplente_y_Colon
         public void buttonSTOP_Click()
         {
             Start_Colon = false;                            //Paramos el proceso                      
+            frmDigestoryColonNew.newTrial = true;
+            timePaused.Reset();
 
+            InitialTime = 0;
             executionAction = 0;
             Acciones = executionAction.ToString();
             MuestrasRefresco = 0;                           //Reseteamos variable de muestreo de timer de refresco
