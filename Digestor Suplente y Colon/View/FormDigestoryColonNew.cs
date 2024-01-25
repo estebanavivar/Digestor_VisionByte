@@ -404,8 +404,11 @@ namespace Digestor_Suplente_y_Colon
         {
             if (control.Start_Colon || control.Pause_Colon)
             {
+                if (MessageBox.Show("¿Está seguro de querer parar el proceso completamente?", "Advertencia", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            {
                 control.buttonSTOP_Click();
                 pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_play_80;
+                }
             }
         }
     }
