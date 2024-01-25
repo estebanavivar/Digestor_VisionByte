@@ -328,5 +328,10 @@ namespace Digestor_Suplente_y_Colon
             FormChangePassword frmChangePassword = new FormChangePassword();
             frmChangePassword.ShowDialog();
         }
+
+        private void textBoxTime_TextChanged(object sender, EventArgs e)
+        {
+            ModifyXML();
+        }
     }
 }

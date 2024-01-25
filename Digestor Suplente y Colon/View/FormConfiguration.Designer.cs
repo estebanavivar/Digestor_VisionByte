@@ -388,6 +388,7 @@
             this.textBoxTime.Name = "textBoxTime";
             this.textBoxTime.Size = new System.Drawing.Size(42, 20);
             this.textBoxTime.TabIndex = 3;
+            this.textBoxTime.TextChanged += new System.EventHandler(this.textBoxTime_TextChanged);
             // 
             // tableLayoutPanel12
             // 
