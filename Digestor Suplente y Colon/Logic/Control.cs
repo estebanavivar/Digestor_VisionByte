@@ -1,12 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Diagnostics;
 using System.Timers;
 using System.Windows.Forms;
-using System.Xml;
-
+using Newtonsoft.Json;
 
 namespace Digestor_Suplente_y_Colon
 {
@@ -14,29 +11,33 @@ namespace Digestor_Suplente_y_Colon
     {
         private frmDigestoryColonNew frmDigestoryColonNew = null;
         private frmConfiguration frmConfiguration = null;
-        public bool Start_Colon = false;        
-        bool Simulacion = false;
+        private RecipeTracker recipeTracker = new RecipeTracker();
+        public bool Start_Colon = false;
+        public bool Pause_Colon = false;
+        public bool Resume_Colon = false;
+        bool Simulacion = true;
         
         public bool AdultoNiño = true;                          //Modo adulto=true. Modo niño=false;
         public bool Modo = true;                                //Modo rápido true. Modo normal false
-        int nextAction = 0;                                     //Al iniciar o acbar ciclo set a 0 (empieza por la uno)
+        int executionAction = 0;                                     //Al iniciar o acbar ciclo set a 0 (empieza por la uno)
         public string Acciones = "0";                           //string para almacenar el segundo/minuto de las acciones realizadas
         public int MuestrasRefresco = 0;                             //Variable contador para visualización de gráficas en refresco
         public int NumeroPeriodo = 0;                           //Numero de periodos de muestreo
         public int NumeroCiclo = 0;                             //Número de ciclo del proceso (1 ciclo cada 8 horas)
         List<Action> listActions = new List<Action>();
-        public string tituloAcciones = "No seleccionado";
+        public string recipeTitle = "No seleccionado";
         RecipesManager manageXML = new RecipesManager();
         Connections conexions;
 
         CodeTimeChecker CTCTimerT;      //Checker del TimerT de periodo de proceso
         CodeTimeChecker CTCTimerRefresh;//Checker del Timerrefresh 
         public DateTime TimeNow;
+        public Stopwatch timePaused = new Stopwatch();
         public DateTime timeStart;
         public DateTime timeStartCiclo;
         public DateTime timeNextAction;
         public DateTime timeFinCiclo;        
-        System.Timers.Timer TimerT2 = new System.Timers.Timer(700);      
+        System.Timers.Timer TimerT2 = new System.Timers.Timer(500);      
 
         //Logger Digestor Suplente
         Logger LoggerDigestorSuplente;                     //Objeto logger digestor Suplente
@@ -521,19 +522,24 @@ namespace Digestor_Suplente_y_Colon
         
         public void checkTimeChange()
         {
-            // Obtenemos el tiempo en el que hay que aplicar la siguiente accion (Modo normal(false) o rapido(true) = en min o en seg)                        
+            // Obtenemos el tiempo en el que hay que aplicar la siguiente accion (Modo normal(false) o rapido(true) = en min o en seg)
             if (Modo)
-                timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[nextAction].time*2));            
+                timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[executionAction].time + (int)timePaused.Elapsed.TotalSeconds));
             else
-                timeNextAction = timeStartCiclo.Add(new TimeSpan(0, listActions[nextAction].time, 0));
+                timeNextAction = timeStartCiclo.Add(new TimeSpan(0, listActions[executionAction].time + (int)timePaused.Elapsed.TotalMinutes, 0));
 
             if (TimeNow >= timeNextAction)
             {                
-                nextAction++;
-                Acciones = nextAction.ToString();
+                recipeTracker.Update(listActions[executionAction].time, executionAction, NumeroCiclo);
+                executionAction++;
+                Acciones = executionAction.ToString();
                 // Ejecutamos las instrucciones de esta accion
-                convertAction(listActions[nextAction-1]);                  
-            }            
+                convertAction(listActions[executionAction-1]);
+            }
+            else
+            {
+                recipeTracker.Update(NumeroPeriodo, executionAction, NumeroCiclo);
+            }
         }
         
         public void OnTimedEvent(object source, ElapsedEventArgs e)
@@ -542,9 +548,8 @@ namespace Digestor_Suplente_y_Colon
 
             if (Start_Colon == true)
             {
-                CTCTimerT.Start();               
-
-                NumeroPeriodo = (int)((TimeNow - timeStartCiclo).TotalSeconds); //Aumentamos el número de periodo
+                CTCTimerT.Start();
+                NumeroPeriodo = (int)(TimeNow - timeStartCiclo).TotalSeconds - (int)timePaused.Elapsed.TotalSeconds;
 
                 checkTimeChange();
 
@@ -669,7 +674,8 @@ namespace Digestor_Suplente_y_Colon
             ClearGraphs();
 
             NumeroCiclo++;
-            nextAction = 0;
+            executionAction = 0;
+            timePaused.Reset();
 
             timeStartCiclo = TimeNow;
             if (Modo)
@@ -776,11 +782,12 @@ namespace Digestor_Suplente_y_Colon
         {
             Start_Colon = false;                            //Paramos el proceso                      
 
-            nextAction = 0;
-            Acciones = nextAction.ToString();
+            executionAction = 0;
+            Acciones = executionAction.ToString();
             MuestrasRefresco = 0;                           //Reseteamos variable de muestreo de timer de refresco
             NumeroPeriodo = 0;                              //Reseteamos NumeroPeriodo
             NumeroCiclo = 0;                                //Reseteamos NumeroCiclo
+            timePaused.Reset();
 
             MiControlNivel0.Stop();
             MiControlNivel1.Stop();
@@ -861,8 +868,8 @@ namespace Digestor_Suplente_y_Colon
             DisposePhmeters();                         //Dispose objetos phmetros serie
 
             TimerT2.Enabled = false;
-            nextAction = 0;
-            Acciones = nextAction.ToString();
+            executionAction = 0;
+            Acciones = executionAction.ToString();
             MuestrasRefresco = 0;                       //Reseteamos variable de muestreo de timer de refresco
             NumeroPeriodo = 0;                          //Reseteamos NumeroPeriodo
             NumeroCiclo = 0;                            //Reseteamos NumeroCiclo            
@@ -870,39 +877,127 @@ namespace Digestor_Suplente_y_Colon
             MessageBox.Show("PROCESO PARADO");
         }
         
-        public void buttonSTART_Click()
+        public void buttonSTART_Click(bool newTrial)
         {
-            StopSystem(); // Paramos todo por si habia algo encendido
-
-            if (listActions.Count > 0)
+            if (newTrial)
             {
-                MessageBox.Show("PROCESO INICIADO");
+                if (listActions.Count > 0)
+                {
+                    StopSystem(); // Paramos todo por si habia algo encendido
+                    recipeTracker = new RecipeTracker(0, recipeTitle, listActions, 0, 0);
+                    MessageBox.Show("Proceso iniciado");
+                    StartColon();
+                }
+                else
+                {
+                    if (Properties.Settings.Default.tracker.Length > 0)
+                    {
+                        DialogResult dialogResult = MessageBox.Show("No se ha seleccionado programa, sin embargo existe un programa abortado, ¿Desea reanudar el programa desde donde lo dejó? NOTA: Si lanza uno nuevo, perderá el progreso.", "Precaución", MessageBoxButtons.OKCancel);
+                        if (dialogResult == DialogResult.OK)
+                        {
+                            recipeTracker = JsonConvert.DeserializeObject<RecipeTracker>(Properties.Settings.Default.tracker);
+                            listActions = recipeTracker.Actions;
+                            recipeTitle = recipeTracker.Name;
+                            executionAction = recipeTracker.CurrentAction;
+                            NumeroCiclo = recipeTracker.CycleNumber;
+                            NumeroPeriodo = recipeTracker.Time;
+                            RefreshGuiGeneral();
+                            ResumeAbortedColon();
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("Programa no seleccionado");
+                    }
+                }
+            }
+            else
+            {
+                timePaused.Stop();
+                recipeTracker = JsonConvert.DeserializeObject<RecipeTracker>(Properties.Settings.Default.tracker);
+                listActions = recipeTracker.Actions;
+                recipeTitle = recipeTracker.Name;
+                executionAction = recipeTracker.CurrentAction;
+                NumeroCiclo = recipeTracker.CycleNumber;
+                NumeroPeriodo = recipeTracker.Time;
+                RefreshGuiGeneral();
+                StartColon(resume: true);
+                MessageBox.Show("Proceso reanudado");
+            }
+        }
 
+        private void ResumeAbortedColon()
+        {
+            TimeNow = DateTime.UtcNow;
+            timeStart = TimeNow.Subtract(new TimeSpan(0, 0, recipeTracker.Time));
+            timeStartCiclo = TimeNow.Subtract(new TimeSpan(0, 0, recipeTracker.Time));
+            Acciones = executionAction.ToString();
+
+            if (Modo)
+            {
+                timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[executionAction].time - recipeTracker.Time));
+                timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[listActions.Count - 1].time - recipeTracker.Time));
+            }
+            else
+            {
+                timeNextAction = timeStartCiclo.Add(new TimeSpan(0, listActions[executionAction].time - recipeTracker.Time, 0));
+                timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, listActions[listActions.Count - 1].time - recipeTracker.Time, 0));
+            }
+
+            LoggerDigestorSuplente = new Logger(System.Environment.CurrentDirectory, "LogDigestorSuplente", FieldsDigestorSuplente);
+            LoggerColon = new Logger(System.Environment.CurrentDirectory, "LogColon", FieldsColon);
+
+            Pause_Colon = false;
+            Start_Colon = true;                                 // Empieza el proceso
+        }
+
+        private void StartColon(bool resume = false)
+        {
+            if (resume) //TODO: Revisar esto, no sé si son minutos o segundos
+            {
+                if (Modo)
+                {
+                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[executionAction].time + (int)timePaused.Elapsed.TotalSeconds));
+                    timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[listActions.Count - 1].time + (int)timePaused.Elapsed.TotalSeconds));
+                }
+                else
+                {
+                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, listActions[executionAction].time + (int)timePaused.Elapsed.TotalMinutes, 0));
+                    timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, listActions[listActions.Count - 1].time + (int)timePaused.Elapsed.TotalMinutes, 0));
+                }
+            }
+            else
+            {
                 TimeNow = DateTime.UtcNow;
                 timeStart = TimeNow;
                 timeStartCiclo = TimeNow;
                 if (Modo)
-                    timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[listActions.Count - 1].time * 2));
+                {
+                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[executionAction].time));
+                    timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[listActions.Count - 1].time));
+                }
                 else
+                {
+                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, listActions[executionAction].time, 0));
                     timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, listActions[listActions.Count - 1].time, 0));
-
-                LoggerDigestorSuplente = new Logger(System.Environment.CurrentDirectory, "LogDigestorSuplente", FieldsDigestorSuplente);
-                LoggerColon = new Logger(System.Environment.CurrentDirectory, "LogColon", FieldsColon);
-
-                Start_Colon = true;                                 // Empieza el proceso
+                }
             }
-            else
-            {
-                MessageBox.Show("PROGRAMA NO SELECCIONADO");
-            }
+
+            LoggerDigestorSuplente = new Logger(System.Environment.CurrentDirectory, "LogDigestorSuplente", FieldsDigestorSuplente);
+            LoggerColon = new Logger(System.Environment.CurrentDirectory, "LogColon", FieldsColon);
+
+            Pause_Colon = false;
+            Start_Colon = true;                                 // Empieza el proceso
         }
 
         public void buttonSTOP_Click()
         {
-            Start_Colon = false;                            //Paramos el proceso                      
+            Start_Colon = false;                            //Paramos el proceso
+            frmDigestoryColonNew.newTrial = true;
+            timePaused.Reset();
 
-            nextAction = 0;
-            Acciones = nextAction.ToString();
+            executionAction = 0;
+            Acciones = executionAction.ToString();
             MuestrasRefresco = 0;                           //Reseteamos variable de muestreo de timer de refresco
             NumeroPeriodo = 0;                              //Reseteamos NumeroPeriodo
             NumeroCiclo = 0;                                //Reseteamos NumeroCiclo
@@ -925,6 +1020,14 @@ namespace Digestor_Suplente_y_Colon
             MessageBox.Show("PROCESO PARADO");
         }
 
+        public void buttonPAUSE_Click()
+        {
+            timePaused.Start();
+            Start_Colon = false;
+            Pause_Colon = true;
+            MessageBox.Show("Proceso pausado", "Alerta");
+        }
+
         public void buttonMODO_Click()
         {
             if(Start_Colon == false)
@@ -941,7 +1044,8 @@ namespace Digestor_Suplente_y_Colon
                 if (frmConfiguration.ShowDialog() == DialogResult.OK)
                 {
                     listActions = frmConfiguration.Actions;
-                    tituloAcciones = frmConfiguration.Title;
+                    recipeTitle = frmConfiguration.Title;
+                    frmDigestoryColonNew.newTrial = true;
                 }
             } 
             else

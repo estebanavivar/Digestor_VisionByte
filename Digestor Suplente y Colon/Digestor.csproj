@@ -89,6 +89,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\Program Files (x86)\National Instruments\MeasurementStudioVS2012\DotNET\Assemblies (64-bit)\21.3.45.49317\NationalInstruments.DAQmx.dll</HintPath>
     </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.configuration" />
     <Reference Include="System.Core">
@@ -167,7 +170,7 @@
     <Compile Include="View\FormTestBombaVaciado.designer.cs">
       <DependentUpon>FormTestBombaVaciado.cs</DependentUpon>
     </Compile>
-    <Compile Include="View\ZedGraph.cs" />
+    <Compile Include="View\ZedGraphManager.cs" />
     <Compile Include="Logic\Recipes\RecipesManager.cs" />
     <Compile Include="Hardware\Pumps\Portavo.cs" />
     <Compile Include="Program.cs" />
@@ -210,6 +213,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="License-LGPL.txt" />
+    <None Include="Resources\icons8-play-80.png" />
+    <None Include="Resources\icons8-pausa-80.png" />
+    <None Include="Resources\icons8-detener-80.png" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

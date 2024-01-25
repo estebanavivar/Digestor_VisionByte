@@ -8,5 +8,8 @@
     <Setting Name="entropy" Type="System.String" Scope="User">
       <Value Profile="(Default)">X0iuXhRTfr5Nw/13fhGV1BNwl9k=</Value>
     </Setting>
+    <Setting Name="tracker" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
   </Settings>
 </SettingsFile>
