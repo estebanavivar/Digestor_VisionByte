@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmTestBombaVaciado));
             this.buttonStart = new System.Windows.Forms.Button();
             this.buttonStop = new System.Windows.Forms.Button();
             this.textBoxVoltaje = new System.Windows.Forms.TextBox();
@@ -280,6 +281,7 @@
             this.Controls.Add(this.textBoxVoltaje);
             this.Controls.Add(this.buttonStop);
             this.Controls.Add(this.buttonStart);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "frmTestBombaVaciado";
             this.Text = "Bomba vaciado";
             ((System.ComponentModel.ISupportInitialize)(this.trackBarV)).EndInit();

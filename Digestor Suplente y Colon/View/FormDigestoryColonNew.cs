@@ -72,11 +72,11 @@ namespace Digestor_Suplente_y_Colon
 
                 if (control.Modo)
                 {
-                    pictureBoxMODO.Image = Properties.Resources.icons8_exercise_80;
+                    pictureBoxMODO.Image = Properties.Resources.icons8_running_rabbit_80;
                 }
                 else
                 {
-                    pictureBoxMODO.Image = Properties.Resources.icons8_walking_80;
+                    pictureBoxMODO.Image = Properties.Resources.icons8_snail_80;
                 }
             }));
         }
