@@ -2539,10 +2539,11 @@
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(1638, 979);
             this.Controls.Add(this.tableLayoutPanel37);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MinimumSize = new System.Drawing.Size(1024, 900);
             this.Name = "frmDigestoryColonNew";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "frmDigestoryColonNew";
+            this.Text = "Digestor suplente y cólon";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmDigestoryColonNew_FormClosing);
             this.tabControl.ResumeLayout(false);
