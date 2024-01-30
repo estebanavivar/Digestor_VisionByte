@@ -213,6 +213,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="License-LGPL.txt" />
+    <None Include="Resources\icons8-programa-80.png" />
     <None Include="Resources\A.ico" />
     <None Include="Resources\icons8-play-80.png" />
     <None Include="Resources\icons8-pausa-80.png" />
