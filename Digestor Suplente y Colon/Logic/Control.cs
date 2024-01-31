@@ -10,7 +10,7 @@ namespace Digestor_Suplente_y_Colon
     public class Control
     {
         private frmDigestoryColonNew frmDigestoryColonNew = null;
-        private frmConfiguration frmConfiguration = null;
+        private frmRecipeConfig frmConfiguration = null;
         private RecipeTracker recipeTracker = new RecipeTracker();
         public bool Start_Colon = false;
         public bool Pause_Colon = false;
@@ -1040,7 +1040,7 @@ namespace Digestor_Suplente_y_Colon
         {
             if (Start_Colon == false)
             {
-                frmConfiguration = new frmConfiguration(this);
+                frmConfiguration = new frmRecipeConfig(this);
                 if (frmConfiguration.ShowDialog() == DialogResult.OK)
                 {
                     listActions = frmConfiguration.Actions;
