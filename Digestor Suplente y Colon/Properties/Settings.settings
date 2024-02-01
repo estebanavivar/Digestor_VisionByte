@@ -11,5 +11,35 @@
     <Setting Name="tracker" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
+    <Setting Name="ControlPHE" Type="System.String" Scope="User">
+      <Value Profile="(Default)">2322395</Value>
+    </Setting>
+    <Setting Name="ControlPHI" Type="System.String" Scope="User">
+      <Value Profile="(Default)">2322394</Value>
+    </Setting>
+    <Setting Name="ControlPH0" Type="System.String" Scope="User">
+      <Value Profile="(Default)">2322397</Value>
+    </Setting>
+    <Setting Name="ControlPH1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">2322396</Value>
+    </Setting>
+    <Setting Name="ControlPH2" Type="System.String" Scope="User">
+      <Value Profile="(Default)">2322393</Value>
+    </Setting>
+    <Setting Name="PHEType" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="PHIType" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="PH0Type" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="PH1Type" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="PH2Type" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

@@ -152,6 +152,12 @@
     <Compile Include="View\FormPassword.Designer.cs">
       <DependentUpon>FormPassword.cs</DependentUpon>
     </Compile>
+    <Compile Include="View\FormPHMeterConfiguration.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\FormPHMeterConfiguration.Designer.cs">
+      <DependentUpon>FormPHMeterConfiguration.cs</DependentUpon>
+    </Compile>
     <Compile Include="View\FormPumpCalibration.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -193,6 +199,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="View\FormChangePassword.resx">
       <DependentUpon>FormChangePassword.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\FormPHMeterConfiguration.resx">
+      <DependentUpon>FormPHMeterConfiguration.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="View\FormRecipeConfig.resx">
       <DependentUpon>FormRecipeConfig.cs</DependentUpon>

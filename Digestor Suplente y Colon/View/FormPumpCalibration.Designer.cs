@@ -30,22 +30,22 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormPumpCalibration));
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            this.NumericUpDownNRPM = new System.Windows.Forms.NumericUpDown();
-            this.NumericUpDownMRPM = new System.Windows.Forms.NumericUpDown();
-            this.NumericUpDownMCaudal = new System.Windows.Forms.NumericUpDown();
-            this.NumericUpDownNCaudal = new System.Windows.Forms.NumericUpDown();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.NumericUpDownNCaudal = new System.Windows.Forms.NumericUpDown();
+            this.NumericUpDownMCaudal = new System.Windows.Forms.NumericUpDown();
+            this.NumericUpDownMRPM = new System.Windows.Forms.NumericUpDown();
+            this.NumericUpDownNRPM = new System.Windows.Forms.NumericUpDown();
             this.buttonSavePumpConfiguration = new System.Windows.Forms.Button();
             this.labelNombre = new System.Windows.Forms.Label();
             this.buttonCancelPumpConfiguration = new System.Windows.Forms.Button();
             this.tableLayoutPanel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownNRPM)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownMRPM)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownMCaudal)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownNCaudal)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownMCaudal)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownMRPM)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownNRPM)).BeginInit();
             this.SuspendLayout();
             // 
             // tableLayoutPanel1
@@ -71,53 +71,89 @@
             this.tableLayoutPanel1.Size = new System.Drawing.Size(457, 108);
             this.tableLayoutPanel1.TabIndex = 20;
             // 
-            // NumericUpDownNRPM
+            // label3
             // 
-            this.NumericUpDownNRPM.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.NumericUpDownNRPM.DecimalPlaces = 4;
-            this.NumericUpDownNRPM.Increment = new decimal(new int[] {
+            this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Verdana", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            this.label3.Location = new System.Drawing.Point(3, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(131, 54);
+            this.label3.TabIndex = 19;
+            this.label3.Text = "mcaudal";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label4
+            // 
+            this.label4.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Verdana", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            this.label4.Location = new System.Drawing.Point(231, 0);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(131, 54);
+            this.label4.TabIndex = 20;
+            this.label4.Text = "mrpm";
+            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label5
+            // 
+            this.label5.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Verdana", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            this.label5.Location = new System.Drawing.Point(231, 54);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(131, 54);
+            this.label5.TabIndex = 21;
+            this.label5.Text = "nrpm";
+            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label6
+            // 
+            this.label6.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Verdana", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            this.label6.Location = new System.Drawing.Point(3, 54);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(131, 54);
+            this.label6.TabIndex = 22;
+            this.label6.Text = "ncaudal";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // NumericUpDownNCaudal
+            // 
+            this.NumericUpDownNCaudal.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.NumericUpDownNCaudal.DecimalPlaces = 4;
+            this.NumericUpDownNCaudal.Increment = new decimal(new int[] {
             1,
             0,
             0,
             262144});
-            this.NumericUpDownNRPM.Location = new System.Drawing.Point(368, 71);
-            this.NumericUpDownNRPM.Maximum = new decimal(new int[] {
+            this.NumericUpDownNCaudal.Location = new System.Drawing.Point(140, 71);
+            this.NumericUpDownNCaudal.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
-            this.NumericUpDownNRPM.Minimum = new decimal(new int[] {
+            this.NumericUpDownNCaudal.Minimum = new decimal(new int[] {
             1000,
             0,
             0,
             -2147483648});
-            this.NumericUpDownNRPM.Name = "NumericUpDownNRPM";
-            this.NumericUpDownNRPM.Size = new System.Drawing.Size(86, 20);
-            this.NumericUpDownNRPM.TabIndex = 27;
-            // 
-            // NumericUpDownMRPM
-            // 
-            this.NumericUpDownMRPM.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.NumericUpDownMRPM.DecimalPlaces = 4;
-            this.NumericUpDownMRPM.Increment = new decimal(new int[] {
-            1,
-            0,
-            0,
-            262144});
-            this.NumericUpDownMRPM.Location = new System.Drawing.Point(368, 17);
-            this.NumericUpDownMRPM.Maximum = new decimal(new int[] {
-            1000,
-            0,
-            0,
-            0});
-            this.NumericUpDownMRPM.Minimum = new decimal(new int[] {
-            1000,
-            0,
-            0,
-            -2147483648});
-            this.NumericUpDownMRPM.Name = "NumericUpDownMRPM";
-            this.NumericUpDownMRPM.Size = new System.Drawing.Size(86, 20);
-            this.NumericUpDownMRPM.TabIndex = 26;
+            this.NumericUpDownNCaudal.Name = "NumericUpDownNCaudal";
+            this.NumericUpDownNCaudal.Size = new System.Drawing.Size(85, 20);
+            this.NumericUpDownNCaudal.TabIndex = 25;
             // 
             // NumericUpDownMCaudal
             // 
@@ -144,89 +180,53 @@
             this.NumericUpDownMCaudal.Size = new System.Drawing.Size(85, 20);
             this.NumericUpDownMCaudal.TabIndex = 23;
             // 
-            // NumericUpDownNCaudal
+            // NumericUpDownMRPM
             // 
-            this.NumericUpDownNCaudal.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.NumericUpDownNCaudal.DecimalPlaces = 4;
-            this.NumericUpDownNCaudal.Increment = new decimal(new int[] {
+            this.NumericUpDownMRPM.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.NumericUpDownMRPM.DecimalPlaces = 4;
+            this.NumericUpDownMRPM.Increment = new decimal(new int[] {
             1,
             0,
             0,
             262144});
-            this.NumericUpDownNCaudal.Location = new System.Drawing.Point(140, 71);
-            this.NumericUpDownNCaudal.Maximum = new decimal(new int[] {
+            this.NumericUpDownMRPM.Location = new System.Drawing.Point(368, 17);
+            this.NumericUpDownMRPM.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
-            this.NumericUpDownNCaudal.Minimum = new decimal(new int[] {
+            this.NumericUpDownMRPM.Minimum = new decimal(new int[] {
             1000,
             0,
             0,
             -2147483648});
-            this.NumericUpDownNCaudal.Name = "NumericUpDownNCaudal";
-            this.NumericUpDownNCaudal.Size = new System.Drawing.Size(85, 20);
-            this.NumericUpDownNCaudal.TabIndex = 25;
+            this.NumericUpDownMRPM.Name = "NumericUpDownMRPM";
+            this.NumericUpDownMRPM.Size = new System.Drawing.Size(86, 20);
+            this.NumericUpDownMRPM.TabIndex = 26;
             // 
-            // label6
+            // NumericUpDownNRPM
             // 
-            this.label6.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Verdana", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.label6.Location = new System.Drawing.Point(3, 54);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(131, 54);
-            this.label6.TabIndex = 22;
-            this.label6.Text = "ncaudal";
-            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label5
-            // 
-            this.label5.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Verdana", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.label5.Location = new System.Drawing.Point(231, 54);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(131, 54);
-            this.label5.TabIndex = 21;
-            this.label5.Text = "nrpm";
-            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label4
-            // 
-            this.label4.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Verdana", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.label4.Location = new System.Drawing.Point(231, 0);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(131, 54);
-            this.label4.TabIndex = 20;
-            this.label4.Text = "mrpm";
-            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label3
-            // 
-            this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Verdana", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.label3.Location = new System.Drawing.Point(3, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(131, 54);
-            this.label3.TabIndex = 19;
-            this.label3.Text = "mcaudal";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.NumericUpDownNRPM.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.NumericUpDownNRPM.DecimalPlaces = 4;
+            this.NumericUpDownNRPM.Increment = new decimal(new int[] {
+            1,
+            0,
+            0,
+            262144});
+            this.NumericUpDownNRPM.Location = new System.Drawing.Point(368, 71);
+            this.NumericUpDownNRPM.Maximum = new decimal(new int[] {
+            1000,
+            0,
+            0,
+            0});
+            this.NumericUpDownNRPM.Minimum = new decimal(new int[] {
+            1000,
+            0,
+            0,
+            -2147483648});
+            this.NumericUpDownNRPM.Name = "NumericUpDownNRPM";
+            this.NumericUpDownNRPM.Size = new System.Drawing.Size(86, 20);
+            this.NumericUpDownNRPM.TabIndex = 27;
             // 
             // buttonSavePumpConfiguration
             // 
@@ -274,10 +274,10 @@
             this.Text = "Calibración";
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownNRPM)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownMRPM)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownMCaudal)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownNCaudal)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownMCaudal)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownMRPM)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownNRPM)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

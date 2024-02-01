@@ -8,11 +8,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Digestor_Suplente_y_Colon.View
+namespace Digestor_Suplente_y_Colon
 {
-    public partial class frmConfiguration : Form
+    public partial class FormConfiguration : Form
     {
-        public frmConfiguration()
+        public FormConfiguration()
         {
             InitializeComponent();
         }
@@ -21,12 +21,6 @@ namespace Digestor_Suplente_y_Colon.View
         {
             FormChangePassword frmChangePassword = new FormChangePassword();
             frmChangePassword.ShowDialog();
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            FormPHMeterConfiguration frmPHMeter = new FormPHMeterConfiguration();
-            frmPHMeter.ShowDialog();
         }
     }
 }

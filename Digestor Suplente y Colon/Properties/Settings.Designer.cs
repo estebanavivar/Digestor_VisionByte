@@ -60,5 +60,125 @@ namespace Digestor_Suplente_y_Colon.Properties {
                 this["tracker"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2322395")]
+        public string ControlPHE {
+            get {
+                return ((string)(this["ControlPHE"]));
+            }
+            set {
+                this["ControlPHE"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2322394")]
+        public string ControlPHI {
+            get {
+                return ((string)(this["ControlPHI"]));
+            }
+            set {
+                this["ControlPHI"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2322397")]
+        public string ControlPH0 {
+            get {
+                return ((string)(this["ControlPH0"]));
+            }
+            set {
+                this["ControlPH0"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2322396")]
+        public string ControlPH1 {
+            get {
+                return ((string)(this["ControlPH1"]));
+            }
+            set {
+                this["ControlPH1"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2322393")]
+        public string ControlPH2 {
+            get {
+                return ((string)(this["ControlPH2"]));
+            }
+            set {
+                this["ControlPH2"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool PHEType {
+            get {
+                return ((bool)(this["PHEType"]));
+            }
+            set {
+                this["PHEType"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool PHIType {
+            get {
+                return ((bool)(this["PHIType"]));
+            }
+            set {
+                this["PHIType"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool PH0Type {
+            get {
+                return ((bool)(this["PH0Type"]));
+            }
+            set {
+                this["PH0Type"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool PH1Type {
+            get {
+                return ((bool)(this["PH1Type"]));
+            }
+            set {
+                this["PH1Type"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool PH2Type {
+            get {
+                return ((bool)(this["PH2Type"]));
+            }
+            set {
+                this["PH2Type"] = value;
+            }
+        }
     }
 }

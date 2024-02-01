@@ -63,9 +63,6 @@ namespace Digestor_Suplente_y_Colon
         public PHMeterController MiControlPHEstomago;      //Thread de control PHE
         public PHMeterController MiControlPHIntestino;     //Thread de control PHI
 
-        public bool MiControlPHEstomago_tipo;           //Thread de control PHE
-        public bool MiControlPHIntestino_tipo;          //Thread de control PHI
-
         public NIDO BombaCultivo;                       //Bomba de Entrada de medio al digestor suplente
         public NIDO BombaHClEstomago;                   //Bomba control PH estómago
         public NIDO BombaPepsina;                       //Bomba adición Pepsina
@@ -101,10 +98,6 @@ namespace Digestor_Suplente_y_Colon
         public PHMeterController MiControlPH1;             //Thread de control PH del tanque1 Colon transversal
         public PHMeterController MiControlPH2;             //Thread de control PH del tanque2 colon descendente
 
-        public bool MiControlPH0_tipo;                  //Thread de control PH del tanque0 Colon Ascendente
-        public bool MiControlPH1_tipo;                  //Thread de control PH del tanque1 Colon transversal
-        public bool MiControlPH2_tipo;                  //Thread de control PH del tanque2 colon descendente
-
         public NIDI SensorNivel0;                       //Sensor nivel 0 Colon Ascendente
         public NIDI SensorNivel1;                       //Sensor nivel 1 Colon tranversal
         public NIDI SensorNivel2;                       //Sensor nivel 2 Colon descendente
@@ -125,7 +118,6 @@ namespace Digestor_Suplente_y_Colon
         public void defineIO()
         {           
             Console.WriteLine("1 Instanciamos Actuadores NI");
-
 
             for (int i = 0; i < conexions.conexionsNI.Count; i++)
             {
@@ -245,46 +237,7 @@ namespace Digestor_Suplente_y_Colon
             MiControlNivel2 = new LevelController(BombaSalida, SensorNivel2, 1000);
 
             Console.WriteLine("3 Instanciamos Phmetros USB");
-
-            for (int i = 0; i < conexions.conexionsUSB.Count; i++)
-            {
-                USBConnection conexionUSB = conexions.conexionsUSB[i];
-                switch (conexionUSB.name)
-                {
-                    case Config.Devices.MiControlPHEstomago:
-                        PHmetroEstomago = new Portavo(conexionUSB.serialNumber);
-                        MiControlPHEstomago_tipo = conexionUSB.tipoControl;
-                        break;
-                    case Config.Devices.MiControlPHIntestino:
-                        PHmetroIntestino = new Portavo(conexionUSB.serialNumber);
-                        MiControlPHIntestino_tipo = conexionUSB.tipoControl;
-                        break;
-                    case Config.Devices.MiControlPH0:
-                        PHmetro0 = new Portavo(conexionUSB.serialNumber);
-                        MiControlPH0_tipo = conexionUSB.tipoControl;
-                        break;
-                    case Config.Devices.MiControlPH1:
-                        PHmetro1 = new Portavo(conexionUSB.serialNumber);
-                        MiControlPH1_tipo = conexionUSB.tipoControl;
-                        break;
-                    case Config.Devices.MiControlPH2:
-                        PHmetro2 = new Portavo(conexionUSB.serialNumber);
-                        MiControlPH2_tipo = conexionUSB.tipoControl;
-                        break;
-                }
-            }
-
-            PHmetroEstomago.Conectar();
-            PHmetroIntestino.Conectar();
-            PHmetro0.Conectar();
-            PHmetro1.Conectar();
-            PHmetro2.Conectar();
-
-            MiControlPH0 = new PHMeterController(BombaPH0, PHmetro0, 1000, PHC0, MiControlPH0_tipo);
-            MiControlPH1 = new PHMeterController(BombaPH1, PHmetro1, 1000, PHC1, MiControlPH1_tipo);
-            MiControlPH2 = new PHMeterController(BombaPH2, PHmetro2, 1000, PHC2, MiControlPH2_tipo);
-            MiControlPHEstomago = new PHMeterController(BombaHClEstomago, PHmetroEstomago, 1000, PHE, MiControlPHEstomago_tipo);
-            MiControlPHIntestino = new PHMeterController(BombaNaOHIntestino, PHmetroIntestino, 1000, PHI, MiControlPHIntestino_tipo);
+            InitializePHMeters();
 
             FieldsDigestorSuplente[0] = "Id";
             FieldsDigestorSuplente[1] = BombaCultivo.Name;
@@ -374,6 +327,60 @@ namespace Digestor_Suplente_y_Colon
                 bombaCaudal.SetTimer(Convert.ToInt32(instruction.value)); //Temporización bomba alimentación
                 bombaTension.SetDO(true);
             }
+        }
+
+        public void InitializePHMeters()
+        {
+            PHmetroEstomago = new Portavo(Properties.Settings.Default.ControlPHE.ToString());
+            PHmetroIntestino = new Portavo(Properties.Settings.Default.ControlPHI.ToString());
+            PHmetro0 = new Portavo(Properties.Settings.Default.ControlPH0.ToString());
+            PHmetro1 = new Portavo(Properties.Settings.Default.ControlPH1.ToString());
+            PHmetro2 = new Portavo(Properties.Settings.Default.ControlPH2.ToString());
+
+            PHmetroEstomago.Conectar();
+            PHmetroIntestino.Conectar();
+            PHmetro0.Conectar();
+            PHmetro1.Conectar();
+            PHmetro2.Conectar();
+
+            MiControlPH0 = new PHMeterController(BombaPH0, PHmetro0, 1000, PHC0, Properties.Settings.Default.PH0Type);
+            MiControlPH1 = new PHMeterController(BombaPH1, PHmetro1, 1000, PHC1, Properties.Settings.Default.PH1Type);
+            MiControlPH2 = new PHMeterController(BombaPH2, PHmetro2, 1000, PHC2, Properties.Settings.Default.PH2Type);
+            MiControlPHEstomago = new PHMeterController(BombaHClEstomago, PHmetroEstomago, 1000, PHE, Properties.Settings.Default.PHEType);
+            MiControlPHIntestino = new PHMeterController(BombaNaOHIntestino, PHmetroIntestino, 1000, PHI, Properties.Settings.Default.PHIType);
+        }
+
+        public void RestartStomachPHMeter()
+        {
+            PHmetroEstomago.SN = Properties.Settings.Default.ControlPHE.ToString();
+            PHmetroEstomago.Restart();
+            MiControlPHEstomago = new PHMeterController(BombaHClEstomago, PHmetroEstomago, 1000, PHE, Properties.Settings.Default.PHEType);
+        }
+
+        public void RestartIntestinePHMeter()
+        {
+            PHmetroIntestino.SN = Properties.Settings.Default.ControlPHI.ToString();
+            PHmetroIntestino.Restart();
+            MiControlPHIntestino = new PHMeterController(BombaNaOHIntestino, PHmetroIntestino, 1000, PHI, Properties.Settings.Default.PHIType);
+        }
+
+        public void RestartPH0PHMeter()
+        {
+            PHmetro0.SN = Properties.Settings.Default.ControlPH0.ToString();
+            PHmetro0.Restart();
+            MiControlPH0 = new PHMeterController(BombaPH0, PHmetro0, 1000, PHC0, Properties.Settings.Default.PH0Type);
+        }
+        public void RestartPH1PHMeter()
+        {
+            PHmetro1.SN = Properties.Settings.Default.ControlPH1.ToString();
+            PHmetro1.Restart();
+            MiControlPH1 = new PHMeterController(BombaPH1, PHmetro1, 1000, PHC1, Properties.Settings.Default.PH1Type);
+        }
+        public void RestartPH2PHMeter()
+        {
+            PHmetro2.SN = Properties.Settings.Default.ControlPH2.ToString();
+            PHmetro2.Restart();
+            MiControlPH2 = new PHMeterController(BombaPH2, PHmetro2, 1000, PHC2, Properties.Settings.Default.PH2Type);
         }
 
         public void controlPH(PHMeterController controlPH, Instruction instruction, out double PHRef)
