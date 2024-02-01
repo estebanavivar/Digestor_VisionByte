@@ -1126,6 +1126,8 @@ namespace Digestor_Suplente_y_Colon
             try
             {
                 MiControlPHEstomago.ControlAcido = !MiControlPHEstomago.ControlAcido;
+                Properties.Settings.Default.PHEType = MiControlPHEstomago.ControlAcido;
+                Properties.Settings.Default.Save();
                 RefreshGuiDigestorSuplente();
             }
             catch
@@ -1139,6 +1141,8 @@ namespace Digestor_Suplente_y_Colon
             try
             {
                 MiControlPHIntestino.ControlAcido = !MiControlPHIntestino.ControlAcido;
+                Properties.Settings.Default.PHIType = MiControlPHIntestino.ControlAcido;
+                Properties.Settings.Default.Save();
                 RefreshGuiDigestorSuplente();
             }
             catch
@@ -1203,6 +1207,8 @@ namespace Digestor_Suplente_y_Colon
             try
             {
                 MiControlPH0.ControlAcido = !MiControlPH0.ControlAcido;
+                Properties.Settings.Default.PH0Type = MiControlPH0.ControlAcido;
+                Properties.Settings.Default.Save();
                 RefreshGuiColon();
             }
             catch
@@ -1216,6 +1222,8 @@ namespace Digestor_Suplente_y_Colon
             try
             {
                 MiControlPH1.ControlAcido = !MiControlPH1.ControlAcido;
+                Properties.Settings.Default.PH1Type = MiControlPH1.ControlAcido;
+                Properties.Settings.Default.Save();
                 RefreshGuiColon();
             }
             catch
@@ -1229,6 +1237,8 @@ namespace Digestor_Suplente_y_Colon
             try
             {
                 MiControlPH2.ControlAcido = !MiControlPH2.ControlAcido;
+                Properties.Settings.Default.PH2Type = MiControlPH2.ControlAcido;
+                Properties.Settings.Default.Save();
                 RefreshGuiColon();
             }
             catch
