@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
 using Digestor_Suplente_y_Colon.View;
 
@@ -21,6 +23,9 @@ namespace Digestor_Suplente_y_Colon
         private readonly string Time = "time";
         private readonly string PH = "PH";
         public bool newTrial = true;
+
+        private int clickCounter = 0;
+        private DateTime lastClick = DateTime.Now;
 
         public frmDigestoryColonNew()
         {
@@ -468,6 +473,30 @@ namespace Digestor_Suplente_y_Colon
                 Properties.Settings.Default.Save();
                 control.RestartPH2PHMeter();
             }
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+            DateTime now = DateTime.Now;
+
+            if ((now - lastClick).TotalMilliseconds < 1000)
+            {
+                clickCounter++;
+
+                if (clickCounter >= 3)
+                {
+                    string tempLocPdf = Path.Combine(Path.GetTempPath(), "dig_user_manual.pdf");
+                    File.WriteAllBytes(tempLocPdf, Properties.Resources.NextPM_User_Guide_v3_6);
+                    Process.Start(tempLocPdf);
+                    clickCounter = 0;
+                }
+            }
+            else
+            {
+                clickCounter = 0;
+            }
+
+            lastClick = now;
         }
     }
 }

@@ -411,6 +411,16 @@ namespace Digestor_Suplente_y_Colon.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] NextPM_User_Guide_v3_6 {
+            get {
+                object obj = ResourceManager.GetObject("NextPM_User_Guide_v3_6", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap OFF {
