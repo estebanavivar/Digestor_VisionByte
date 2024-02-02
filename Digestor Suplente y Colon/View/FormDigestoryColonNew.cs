@@ -246,6 +246,7 @@ namespace Digestor_Suplente_y_Colon
         {
             tabControl.Enabled = !tabControl.Enabled;
             pictureBoxSTARTSTOP.Enabled = !pictureBoxSTARTSTOP.Enabled;
+            restartPictureBox.Enabled = !restartPictureBox.Enabled;
             pictureBoxMODO.Enabled = !pictureBoxMODO.Enabled;
             pictureBoxConfigurar.Enabled = !pictureBoxConfigurar.Enabled;
 
@@ -411,15 +412,6 @@ namespace Digestor_Suplente_y_Colon
                     control.buttonSTOP_Click();
                     pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_play_80;
                 }
-            }
-        }
-
-        private void openConfigPictureBox_Click(object sender, EventArgs e)
-        {
-            FormConfiguration frmConfig = new FormConfiguration();
-            if (frmConfig.ShowDialog() == DialogResult.Yes)
-            {
-                //control.RestartPHMeters();
             }
         }
 

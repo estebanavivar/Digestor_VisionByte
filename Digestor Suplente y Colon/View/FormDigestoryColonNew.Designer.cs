@@ -187,7 +187,6 @@
             this.pictureBoxBloqueo = new System.Windows.Forms.PictureBox();
             this.tableLayoutPanel6 = new System.Windows.Forms.TableLayoutPanel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.openConfigPictureBox = new System.Windows.Forms.PictureBox();
             this.tabControl.SuspendLayout();
             this.tabPageDigestor.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
@@ -248,7 +247,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxBloqueo)).BeginInit();
             this.tableLayoutPanel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.openConfigPictureBox)).BeginInit();
             this.SuspendLayout();
             // 
             // tabControl
@@ -353,6 +351,7 @@
             // labelTipoControlI
             // 
             this.labelTipoControlI.AutoSize = true;
+            this.labelTipoControlI.Cursor = System.Windows.Forms.Cursors.Hand;
             this.labelTipoControlI.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelTipoControlI.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelTipoControlI.ForeColor = System.Drawing.Color.Black;
@@ -435,6 +434,7 @@
             // label23
             // 
             this.label23.AutoSize = true;
+            this.label23.Cursor = System.Windows.Forms.Cursors.Hand;
             this.label23.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label23.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label23.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
@@ -536,6 +536,7 @@
             // buttonBiliar4
             // 
             this.buttonBiliar4.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.buttonBiliar4.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonBiliar4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonBiliar4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonBiliar4.Location = new System.Drawing.Point(17, 3);
@@ -549,6 +550,7 @@
             // buttonBiliar2
             // 
             this.buttonBiliar2.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.buttonBiliar2.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonBiliar2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonBiliar2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonBiliar2.Location = new System.Drawing.Point(111, 3);
@@ -562,6 +564,7 @@
             // buttonPancreatina
             // 
             this.buttonPancreatina.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.buttonPancreatina.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonPancreatina.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonPancreatina.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonPancreatina.Location = new System.Drawing.Point(205, 3);
@@ -575,6 +578,7 @@
             // buttonNaOH
             // 
             this.buttonNaOH.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.buttonNaOH.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonNaOH.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonNaOH.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonNaOH.Location = new System.Drawing.Point(299, 3);
@@ -588,6 +592,7 @@
             // buttonBombaIntestino
             // 
             this.buttonBombaIntestino.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.buttonBombaIntestino.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonBombaIntestino.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonBombaIntestino.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonBombaIntestino.Location = new System.Drawing.Point(393, 3);
@@ -781,6 +786,7 @@
             // buttonBombaCultivo
             // 
             this.buttonBombaCultivo.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.buttonBombaCultivo.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonBombaCultivo.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonBombaCultivo.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonBombaCultivo.Location = new System.Drawing.Point(17, 3);
@@ -794,6 +800,7 @@
             // buttonPepsina
             // 
             this.buttonPepsina.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.buttonPepsina.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonPepsina.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonPepsina.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonPepsina.Location = new System.Drawing.Point(205, 3);
@@ -807,6 +814,7 @@
             // buttonBombaHCl
             // 
             this.buttonBombaHCl.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.buttonBombaHCl.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonBombaHCl.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonBombaHCl.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonBombaHCl.Location = new System.Drawing.Point(111, 3);
@@ -820,6 +828,7 @@
             // buttonTrasvaseE_I
             // 
             this.buttonTrasvaseE_I.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.buttonTrasvaseE_I.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonTrasvaseE_I.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonTrasvaseE_I.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonTrasvaseE_I.Location = new System.Drawing.Point(393, 3);
@@ -833,6 +842,7 @@
             // buttonLipasa
             // 
             this.buttonLipasa.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.buttonLipasa.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonLipasa.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonLipasa.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonLipasa.Location = new System.Drawing.Point(299, 3);
@@ -913,6 +923,7 @@
             // label15
             // 
             this.label15.AutoSize = true;
+            this.label15.Cursor = System.Windows.Forms.Cursors.Hand;
             this.label15.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label15.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label15.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
@@ -982,6 +993,7 @@
             // labelTipoControlE
             // 
             this.labelTipoControlE.AutoSize = true;
+            this.labelTipoControlE.Cursor = System.Windows.Forms.Cursors.Hand;
             this.labelTipoControlE.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelTipoControlE.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelTipoControlE.ForeColor = System.Drawing.Color.Black;
@@ -1218,6 +1230,7 @@
             // label19
             // 
             this.label19.AutoSize = true;
+            this.label19.Cursor = System.Windows.Forms.Cursors.Hand;
             this.label19.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label19.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label19.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
@@ -1326,6 +1339,7 @@
             // labelTipoControl2
             // 
             this.labelTipoControl2.AutoSize = true;
+            this.labelTipoControl2.Cursor = System.Windows.Forms.Cursors.Hand;
             this.labelTipoControl2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelTipoControl2.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelTipoControl2.ForeColor = System.Drawing.Color.Black;
@@ -1361,6 +1375,7 @@
             // buttonBomba1_2
             // 
             this.buttonBomba1_2.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.buttonBomba1_2.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonBomba1_2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonBomba1_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonBomba1_2.Location = new System.Drawing.Point(3, 3);
@@ -1374,6 +1389,7 @@
             // buttonBombaSalida
             // 
             this.buttonBombaSalida.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.buttonBombaSalida.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonBombaSalida.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonBombaSalida.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonBombaSalida.Location = new System.Drawing.Point(203, 3);
@@ -1387,6 +1403,7 @@
             // buttonBombaPH2
             // 
             this.buttonBombaPH2.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.buttonBombaPH2.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonBombaPH2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonBombaPH2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonBombaPH2.Location = new System.Drawing.Point(103, 3);
@@ -1497,7 +1514,7 @@
             this.tableLayoutPanel23.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 10F));
             this.tableLayoutPanel23.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel23.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel23.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 19F));
+            this.tableLayoutPanel23.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
             this.tableLayoutPanel23.Controls.Add(this.tableLayoutPanel24, 1, 0);
             this.tableLayoutPanel23.Controls.Add(this.labelTipoControl0, 2, 2);
             this.tableLayoutPanel23.Controls.Add(this.labelControlActivo0, 2, 1);
@@ -1535,6 +1552,7 @@
             // label31
             // 
             this.label31.AutoSize = true;
+            this.label31.Cursor = System.Windows.Forms.Cursors.Hand;
             this.label31.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label31.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label31.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
@@ -1562,6 +1580,7 @@
             // labelTipoControl0
             // 
             this.labelTipoControl0.AutoSize = true;
+            this.labelTipoControl0.Cursor = System.Windows.Forms.Cursors.Hand;
             this.labelTipoControl0.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelTipoControl0.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelTipoControl0.ForeColor = System.Drawing.Color.Black;
@@ -1675,6 +1694,7 @@
             // buttonBombaEntrada
             // 
             this.buttonBombaEntrada.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.buttonBombaEntrada.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonBombaEntrada.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonBombaEntrada.Location = new System.Drawing.Point(48, 3);
             this.buttonBombaEntrada.Name = "buttonBombaEntrada";
@@ -1687,6 +1707,7 @@
             // buttonBombaPH0
             // 
             this.buttonBombaPH0.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.buttonBombaPH0.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonBombaPH0.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonBombaPH0.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonBombaPH0.Location = new System.Drawing.Point(158, 3);
@@ -1777,6 +1798,7 @@
             // label26
             // 
             this.label26.AutoSize = true;
+            this.label26.Cursor = System.Windows.Forms.Cursors.Hand;
             this.label26.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label26.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label26.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
@@ -1804,6 +1826,7 @@
             // labelTipoControl1
             // 
             this.labelTipoControl1.AutoSize = true;
+            this.labelTipoControl1.Cursor = System.Windows.Forms.Cursors.Hand;
             this.labelTipoControl1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelTipoControl1.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelTipoControl1.ForeColor = System.Drawing.Color.Black;
@@ -1946,6 +1969,7 @@
             // buttonBomba0_1
             // 
             this.buttonBomba0_1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.buttonBomba0_1.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonBomba0_1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonBomba0_1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonBomba0_1.Location = new System.Drawing.Point(48, 3);
@@ -1959,6 +1983,7 @@
             // buttonBombaPH1
             // 
             this.buttonBombaPH1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.buttonBombaPH1.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonBombaPH1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonBombaPH1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonBombaPH1.Location = new System.Drawing.Point(158, 3);
@@ -1999,7 +2024,7 @@
             // 
             // pictureBoxSTARTSTOP
             // 
-            this.pictureBoxSTARTSTOP.Cursor = System.Windows.Forms.Cursors.Arrow;
+            this.pictureBoxSTARTSTOP.Cursor = System.Windows.Forms.Cursors.Hand;
             this.pictureBoxSTARTSTOP.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pictureBoxSTARTSTOP.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_play_80;
             this.pictureBoxSTARTSTOP.Location = new System.Drawing.Point(10, 3);
@@ -2012,6 +2037,7 @@
             // 
             // restartPictureBox
             // 
+            this.restartPictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
             this.restartPictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.restartPictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_detener_80;
             this.restartPictureBox.Location = new System.Drawing.Point(73, 3);
@@ -2311,6 +2337,7 @@
             // 
             // pictureBoxMODO
             // 
+            this.pictureBoxMODO.Cursor = System.Windows.Forms.Cursors.Hand;
             this.pictureBoxMODO.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pictureBoxMODO.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_running_rabbit_80;
             this.pictureBoxMODO.Location = new System.Drawing.Point(1, 11);
@@ -2324,6 +2351,7 @@
             // 
             // pictureBoxConfigurar
             // 
+            this.pictureBoxConfigurar.Cursor = System.Windows.Forms.Cursors.Hand;
             this.pictureBoxConfigurar.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pictureBoxConfigurar.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_programa_80;
             this.pictureBoxConfigurar.Location = new System.Drawing.Point(1, 101);
@@ -2511,6 +2539,7 @@
             // 
             // pictureBoxBloqueo
             // 
+            this.pictureBoxBloqueo.Cursor = System.Windows.Forms.Cursors.Hand;
             this.pictureBoxBloqueo.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pictureBoxBloqueo.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_padlock_240;
             this.pictureBoxBloqueo.Location = new System.Drawing.Point(1050, 13);
@@ -2524,11 +2553,10 @@
             // 
             // tableLayoutPanel6
             // 
-            this.tableLayoutPanel6.ColumnCount = 2;
-            this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 81F));
-            this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 19F));
+            this.tableLayoutPanel6.ColumnCount = 1;
+            this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
             this.tableLayoutPanel6.Controls.Add(this.pictureBox1, 0, 0);
-            this.tableLayoutPanel6.Controls.Add(this.openConfigPictureBox, 1, 0);
             this.tableLayoutPanel6.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel6.Location = new System.Drawing.Point(3, 3);
             this.tableLayoutPanel6.Name = "tableLayoutPanel6";
@@ -2543,24 +2571,10 @@
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
             this.pictureBox1.Location = new System.Drawing.Point(3, 3);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(1028, 98);
+            this.pictureBox1.Size = new System.Drawing.Size(1271, 98);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 32;
             this.pictureBox1.TabStop = false;
-            // 
-            // openConfigPictureBox
-            // 
-            this.openConfigPictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.openConfigPictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_settings_240;
-            this.openConfigPictureBox.InitialImage = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_settings_240;
-            this.openConfigPictureBox.Location = new System.Drawing.Point(1047, 13);
-            this.openConfigPictureBox.Margin = new System.Windows.Forms.Padding(13);
-            this.openConfigPictureBox.Name = "openConfigPictureBox";
-            this.openConfigPictureBox.Size = new System.Drawing.Size(217, 78);
-            this.openConfigPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.openConfigPictureBox.TabIndex = 33;
-            this.openConfigPictureBox.TabStop = false;
-            this.openConfigPictureBox.Click += new System.EventHandler(this.openConfigPictureBox_Click);
             // 
             // frmDigestoryColonNew
             // 
@@ -2658,7 +2672,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxBloqueo)).EndInit();
             this.tableLayoutPanel6.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.openConfigPictureBox)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -2821,6 +2834,5 @@
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel8;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel20;
         private System.Windows.Forms.PictureBox restartPictureBox;
-        private System.Windows.Forms.PictureBox openConfigPictureBox;
     }
 }
