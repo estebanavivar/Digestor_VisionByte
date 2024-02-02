@@ -38,9 +38,9 @@
             this.NumericUpDownMCaudal = new System.Windows.Forms.NumericUpDown();
             this.NumericUpDownMRPM = new System.Windows.Forms.NumericUpDown();
             this.NumericUpDownNRPM = new System.Windows.Forms.NumericUpDown();
+            this.buttonSavePumpConfiguration = new System.Windows.Forms.Button();
             this.labelNombre = new System.Windows.Forms.Label();
             this.buttonCancelPumpConfiguration = new System.Windows.Forms.Button();
-            this.buttonSavePumpConfiguration = new System.Windows.Forms.Button();
             this.tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownNCaudal)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.NumericUpDownMCaudal)).BeginInit();
@@ -228,6 +228,16 @@
             this.NumericUpDownNRPM.Size = new System.Drawing.Size(86, 20);
             this.NumericUpDownNRPM.TabIndex = 27;
             // 
+            // buttonSavePumpConfiguration
+            // 
+            this.buttonSavePumpConfiguration.Location = new System.Drawing.Point(37, 203);
+            this.buttonSavePumpConfiguration.Name = "buttonSavePumpConfiguration";
+            this.buttonSavePumpConfiguration.Size = new System.Drawing.Size(120, 62);
+            this.buttonSavePumpConfiguration.TabIndex = 21;
+            this.buttonSavePumpConfiguration.Text = "Guardar";
+            this.buttonSavePumpConfiguration.UseVisualStyleBackColor = true;
+            this.buttonSavePumpConfiguration.Click += new System.EventHandler(this.buttonSavePumpConfiguration_Click);
+            // 
             // labelNombre
             // 
             this.labelNombre.AutoSize = true;
@@ -248,16 +258,6 @@
             this.buttonCancelPumpConfiguration.Text = "Cancelar";
             this.buttonCancelPumpConfiguration.UseVisualStyleBackColor = true;
             this.buttonCancelPumpConfiguration.Click += new System.EventHandler(this.buttonCancelPumpConfiguration_Click);
-            // 
-            // buttonSavePumpConfiguration
-            // 
-            this.buttonSavePumpConfiguration.Location = new System.Drawing.Point(37, 203);
-            this.buttonSavePumpConfiguration.Name = "buttonSavePumpConfiguration";
-            this.buttonSavePumpConfiguration.Size = new System.Drawing.Size(120, 62);
-            this.buttonSavePumpConfiguration.TabIndex = 21;
-            this.buttonSavePumpConfiguration.Text = "Guardar";
-            this.buttonSavePumpConfiguration.UseVisualStyleBackColor = true;
-            this.buttonSavePumpConfiguration.Click += new System.EventHandler(this.buttonSavePumpConfiguration_Click);
             // 
             // FormPumpCalibration
             // 
@@ -290,12 +290,12 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Label labelNombre;
-        private System.Windows.Forms.Button buttonCancelPumpConfiguration;
-        private System.Windows.Forms.Button buttonSavePumpConfiguration;
-        private System.Windows.Forms.NumericUpDown NumericUpDownMCaudal;
         private System.Windows.Forms.NumericUpDown NumericUpDownNCaudal;
+        private System.Windows.Forms.NumericUpDown NumericUpDownMCaudal;
         private System.Windows.Forms.NumericUpDown NumericUpDownMRPM;
         private System.Windows.Forms.NumericUpDown NumericUpDownNRPM;
+        private System.Windows.Forms.Button buttonSavePumpConfiguration;
+        private System.Windows.Forms.Label labelNombre;
+        private System.Windows.Forms.Button buttonCancelPumpConfiguration;
     }
 }

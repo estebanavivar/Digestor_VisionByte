@@ -246,6 +246,7 @@ namespace Digestor_Suplente_y_Colon
         {
             tabControl.Enabled = !tabControl.Enabled;
             pictureBoxSTARTSTOP.Enabled = !pictureBoxSTARTSTOP.Enabled;
+            restartPictureBox.Enabled = !restartPictureBox.Enabled;
             pictureBoxMODO.Enabled = !pictureBoxMODO.Enabled;
             pictureBoxConfigurar.Enabled = !pictureBoxConfigurar.Enabled;
 
@@ -411,6 +412,61 @@ namespace Digestor_Suplente_y_Colon
                     control.buttonSTOP_Click();
                     pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_play_80;
                 }
+            }
+        }
+
+        private void label15_Click(object sender, EventArgs e)
+        {
+            FormPHMeterConfiguration formPHMeterConfiguration = new FormPHMeterConfiguration("PH Estómago", Properties.Settings.Default.ControlPHE);
+            if (formPHMeterConfiguration.ShowDialog() == DialogResult.OK)
+            {
+                Properties.Settings.Default.ControlPHE = formPHMeterConfiguration.SN;
+                Properties.Settings.Default.Save();
+                control.RestartStomachPHMeter();
+            }
+        }
+
+        private void label23_Click(object sender, EventArgs e)
+        {
+            FormPHMeterConfiguration formPHMeterConfiguration = new FormPHMeterConfiguration("PH Intestino", Properties.Settings.Default.ControlPHI);
+            if (formPHMeterConfiguration.ShowDialog() == DialogResult.OK)
+            {
+                Properties.Settings.Default.ControlPHI = formPHMeterConfiguration.SN;
+                Properties.Settings.Default.Save();
+                control.RestartIntestinePHMeter();
+            }
+        }
+
+        private void label31_Click(object sender, EventArgs e)
+        {
+            FormPHMeterConfiguration formPHMeterConfiguration = new FormPHMeterConfiguration("PH Colon Ascendente", Properties.Settings.Default.ControlPH0);
+            if (formPHMeterConfiguration.ShowDialog() == DialogResult.OK)
+            {
+                Properties.Settings.Default.ControlPH0 = formPHMeterConfiguration.SN;
+                Properties.Settings.Default.Save();
+                control.RestartPH0PHMeter();
+            }
+        }
+
+        private void label26_Click(object sender, EventArgs e)
+        {
+            FormPHMeterConfiguration formPHMeterConfiguration = new FormPHMeterConfiguration("PH Colon Transversal", Properties.Settings.Default.ControlPH1);
+            if (formPHMeterConfiguration.ShowDialog() == DialogResult.OK)
+            {
+                Properties.Settings.Default.ControlPH1 = formPHMeterConfiguration.SN;
+                Properties.Settings.Default.Save();
+                control.RestartPH1PHMeter();
+            }
+        }
+
+        private void label19_Click(object sender, EventArgs e)
+        {
+            FormPHMeterConfiguration formPHMeterConfiguration = new FormPHMeterConfiguration("PH Colon Descendente", Properties.Settings.Default.ControlPH2);
+            if (formPHMeterConfiguration.ShowDialog() == DialogResult.OK)
+            {
+                Properties.Settings.Default.ControlPH2 = formPHMeterConfiguration.SN;
+                Properties.Settings.Default.Save();
+                control.RestartPH2PHMeter();
             }
         }
     }

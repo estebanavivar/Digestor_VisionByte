@@ -30,6 +30,7 @@
         {
             this.label1 = new System.Windows.Forms.Label();
             this.passwordTextBox = new System.Windows.Forms.TextBox();
+            this.changePasswordLabel = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // label1
@@ -50,11 +51,23 @@
             this.passwordTextBox.UseSystemPasswordChar = true;
             this.passwordTextBox.KeyDown += new System.Windows.Forms.KeyEventHandler(this.passwordTextBox_KeyDown);
             // 
+            // changePasswordLabel
+            // 
+            this.changePasswordLabel.AutoSize = true;
+            this.changePasswordLabel.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.changePasswordLabel.Location = new System.Drawing.Point(74, 75);
+            this.changePasswordLabel.Name = "changePasswordLabel";
+            this.changePasswordLabel.Size = new System.Drawing.Size(101, 13);
+            this.changePasswordLabel.TabIndex = 2;
+            this.changePasswordLabel.Text = "Cambiar contraseña";
+            this.changePasswordLabel.Click += new System.EventHandler(this.changePasswordLabel_Click);
+            // 
             // FormPassword
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(253, 86);
+            this.ClientSize = new System.Drawing.Size(253, 97);
+            this.Controls.Add(this.changePasswordLabel);
             this.Controls.Add(this.passwordTextBox);
             this.Controls.Add(this.label1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
@@ -73,5 +86,6 @@
 
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox passwordTextBox;
+        private System.Windows.Forms.Label changePasswordLabel;
     }
 }

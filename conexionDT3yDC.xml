@@ -1,17 +1,6 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <!--Conexiones Equipo-->
 <Conexions>
-  <PHMetro>
-    <Digestor>
-      <USB name="Control PH E." serialNumber="2322074" tipoControl="true" />
-      <USB name="Control PH I." serialNumber="2322395" tipoControl="false" />
-    </Digestor>
-    <Colon>
-      <USB name="Control PH0" serialNumber="2322394" tipoControl="true" />
-      <USB name="Control PH1" serialNumber="2322397" tipoControl="true" />
-      <USB name="Control PH2" serialNumber="2322396" tipoControl="true" />
-    </Colon>
-  </PHMetro>
   <NIConexions>
     <Digestor>
       <Conexion name="Bomba cultivo" simulacion="false" ni_device="1" port="0" line="3" />

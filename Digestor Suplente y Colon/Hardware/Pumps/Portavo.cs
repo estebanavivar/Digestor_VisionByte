@@ -141,6 +141,12 @@ namespace Digestor_Suplente_y_Colon
 
         }
         
+        public void Restart()
+        {
+            Desconectar();
+            Conectar();
+        }
+
         // Metodo vacio de Dispose (se necesita?)
         public void Dispose()
         {

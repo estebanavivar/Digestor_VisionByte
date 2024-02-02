@@ -49,5 +49,11 @@ namespace Digestor_Suplente_y_Colon
 
             return false;
         }
+
+        private void changePasswordLabel_Click(object sender, EventArgs e)
+        {
+            FormChangePassword formChangePassword = new FormChangePassword();
+            formChangePassword.ShowDialog();
+        }
     }
 }

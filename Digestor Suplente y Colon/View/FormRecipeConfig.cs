@@ -5,7 +5,7 @@ using System.IO;
 
 namespace Digestor_Suplente_y_Colon
 {
-    public partial class frmConfiguration : Form
+    public partial class frmRecipeConfig : Form
     {
         public string Title { get; set; }
 
@@ -20,7 +20,7 @@ namespace Digestor_Suplente_y_Colon
 
         private string CELL_TEXT_ERROR = "Celda incompleta";
 
-        public frmConfiguration(Control control_)
+        public frmRecipeConfig(Control control_)
         {
             InitializeComponent();
 
@@ -321,12 +321,6 @@ namespace Digestor_Suplente_y_Colon
         private void dataGridView1_UserDeletedRow(object sender, DataGridViewRowEventArgs e)
         {
             ModifyXML();
-        }
-
-        private void changePasswordButton_Click(object sender, EventArgs e)
-        {
-            FormChangePassword frmChangePassword = new FormChangePassword();
-            frmChangePassword.ShowDialog();
         }
 
         private void textBoxTime_TextChanged(object sender, EventArgs e)
