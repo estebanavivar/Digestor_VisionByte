@@ -222,6 +222,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="License-LGPL.txt" />
+    <None Include="Resources\NextPM-User-Guide_v3.6.pdf" />
     <None Include="Resources\icons8-programa-80.png" />
     <None Include="Resources\A.ico" />
     <None Include="Resources\icons8-play-80.png" />
