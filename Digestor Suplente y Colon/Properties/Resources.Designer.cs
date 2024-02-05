@@ -73,6 +73,16 @@ namespace Digestor_Suplente_y_Colon.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap icons8_abrir_carpeta_240 {
+            get {
+                object obj = ResourceManager.GetObject("icons8_abrir_carpeta_240", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap icons8_checkmark_240 {
             get {
                 object obj = ResourceManager.GetObject("icons8-checkmark-240", resourceCulture);

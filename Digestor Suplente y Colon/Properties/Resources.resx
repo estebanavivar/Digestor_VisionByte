@@ -238,4 +238,7 @@
   <data name="NextPM_User_Guide_v3_6" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\NextPM-User-Guide_v3.6.pdf;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="icons8_abrir_carpeta_240" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icons8-abrir-carpeta-240.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
 </root>
