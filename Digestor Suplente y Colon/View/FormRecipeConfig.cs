@@ -90,9 +90,6 @@ namespace Digestor_Suplente_y_Colon
 
         private void SelectComboBoxAction(int selected)
         {
-            textBoxID.Text = Actions[selected].ID.ToString();
-            textBoxTime.Text = Actions[selected].time.ToString();
-
             dataGridView1.Rows.Clear();
             dataGridView1.Refresh();
 
@@ -104,6 +101,9 @@ namespace Digestor_Suplente_y_Colon
                 row.Cells[2].Value = instrucciones.value;
                 dataGridView1.Rows.Add(row);
             }
+
+            textBoxID.Text = Actions[selected].ID.ToString();
+            textBoxTime.Text = Actions[selected].time.ToString();
         }
 
         private void UpdateComboboxActions(int selectedIndex)
