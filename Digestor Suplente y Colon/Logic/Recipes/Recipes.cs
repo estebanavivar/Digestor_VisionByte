@@ -8,6 +8,7 @@ namespace Digestor_Suplente_y_Colon
         public string Title { get; set; }
         public List<Action> Actions { get; set; }
 
+        public Recipe() { }
         public Recipe(string title, List<Action> actions)
         {
             Title = title;
