@@ -3,6 +3,18 @@ using Newtonsoft.Json;
 
 namespace Digestor_Suplente_y_Colon
 {
+    public class Recipe
+    {
+        public string Title { get; set; }
+        public List<Action> Actions { get; set; }
+
+        public Recipe(string title, List<Action> actions)
+        {
+            Title = title;
+            Actions = actions;
+        }
+    }
+
     public class Action
     {
         public int ID { get; set; }
