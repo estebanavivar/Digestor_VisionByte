@@ -7,11 +7,12 @@ namespace Digestor_Suplente_y_Colon
 {
     public partial class frmRecipeConfig : Form
     {
+        public Recipe Recipe { get; set; }
         public string Title { get; set; }
 
         public List<Action> Actions { get; set; } = new List<Action>();
 
-        RecipesManager manageXML = new RecipesManager();
+        RecipesManager recipeManager = new RecipesManager();
         public Control control;
         string fileName;
 
@@ -48,7 +49,7 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        private void LoadFile()
+        private void LoadJSONFile()
         {
             OpenFileDialog dialog = new OpenFileDialog
             {
@@ -58,20 +59,29 @@ namespace Digestor_Suplente_y_Colon
 
             if (dialog.ShowDialog() == DialogResult.OK)
             {
-                comboBoxActions.Items.Clear();
+                try
+                {
+                    string Path = dialog.FileName;
+                    Recipe = recipeManager.LoadJSON(Path);
 
-                string Path = dialog.FileName;
-                string title;
-                Actions = manageXML.LoadXML(Path, out title);
-                fileName = dialog.FileName;
+                    comboBoxActions.Items.Clear();
 
-                labelFilename.Text = fileName;
-                Title = title;
-                textBoxTitulo.Text = Title;
+                    fileName = dialog.FileName;
 
-                string content = File.ReadAllText(Path);
-                richTextBox1.Text = content;
-                UpdateGUI();
+                    Actions = Recipe.Actions;
+                    labelFilename.Text = fileName;
+                    Title = Recipe.Title;
+                    textBoxTitulo.Text = Title;
+
+                    string content = File.ReadAllText(Path);
+                    richTextBox1.Text = content;
+                    UpdateGUI();
+
+                }
+                catch
+                {
+                    MessageBox.Show("No se ha podido cargar la receta: receta no compatible.", "Error");
+                }
             }
         }
 
@@ -113,7 +123,7 @@ namespace Digestor_Suplente_y_Colon
             comboBoxActions.SelectedIndex = selectedIndex;
         }
 
-        private void ModifyXML()
+        private void ModifyTextBox()
         {
             try
             {
@@ -162,7 +172,7 @@ namespace Digestor_Suplente_y_Colon
 
                 Actions[actionModify.ID - 1] = actionModify;
 
-                richTextBox1.Text = manageXML.Actions2String(Actions, textBoxTitulo.Text);
+                richTextBox1.Text = Recipe.ToString();
             }
             catch
             { }
@@ -170,14 +180,19 @@ namespace Digestor_Suplente_y_Colon
 
         private void loadButton_Click(object sender, EventArgs e)
         {
-            LoadFile();
+            LoadJSONFile();
         }
 
         private void saveButton_Click(object sender, EventArgs e)
         {
+            SaveJSON();
+        }
+
+        private void SaveJSON()
+        {
             SaveFileDialog savefile = new SaveFileDialog();
             // set a default file name
-            savefile.FileName = "unknown.DigestorColon";
+            savefile.FileName = "unknown";
             // set filters - this can be done in properties as well
             savefile.Filter = "Text files (*.DigestorColon)|*.DigestorColon|All files (*.*)|*.*";
 
@@ -185,12 +200,17 @@ namespace Digestor_Suplente_y_Colon
             {
                 if (!HasDataGridViewError(dataGridView1))
                 {
-                    if (savefile.ShowDialog() == DialogResult.OK)
+                    try
                     {
-                        string content = richTextBox1.Text;
-                        Actions = manageXML.String2XML(content, out string titulo);
-                        manageXML.CreateXML(savefile.FileName, Actions, titulo);
-                        labelFilename.Text = savefile.FileName;
+                        if (savefile.ShowDialog() == DialogResult.OK)
+                        {
+                            recipeManager.CreateJSON(Recipe, savefile.FileName);
+                            labelFilename.Text = savefile.FileName;
+                        }
+                    }
+                    catch
+                    {
+                        MessageBox.Show("Ha ocurrido un error mientras se guardaba la receta.", "Error");
                     }
                 }
                 else
@@ -238,7 +258,7 @@ namespace Digestor_Suplente_y_Colon
             UpdateListActionsIDs();
             UpdateComboboxActions(++selectedIndex);
 
-            ModifyXML();
+            ModifyTextBox();
         }
 
         private void buttonDelete_Click(object sender, EventArgs e)
@@ -252,7 +272,7 @@ namespace Digestor_Suplente_y_Colon
                 UpdateComboboxActions(--selectedIndex < 0 ? 0 : selectedIndex);
             }
 
-            ModifyXML();
+            ModifyTextBox();
         }
 
         private void frmConfiguration_Load(object sender, EventArgs e)
@@ -263,7 +283,7 @@ namespace Digestor_Suplente_y_Colon
 
         private void textBoxTitulo_TextChanged(object sender, EventArgs e)
         {
-            richTextBox1.Text = manageXML.Actions2String(Actions, textBoxTitulo.Text);
+            richTextBox1.Text = Recipe.ToString();
         }
 
         private void dataGridView1_CellValueChanged(object sender, DataGridViewCellEventArgs e)
@@ -315,17 +335,17 @@ namespace Digestor_Suplente_y_Colon
                 }
                 dataGridView1.CellValueChanged += new DataGridViewCellEventHandler(dataGridView1_CellValueChanged);
             }
-           ModifyXML();
+           ModifyTextBox();
         }
 
         private void dataGridView1_UserDeletedRow(object sender, DataGridViewRowEventArgs e)
         {
-            ModifyXML();
+            ModifyTextBox();
         }
 
         private void textBoxTime_TextChanged(object sender, EventArgs e)
         {
-            ModifyXML();
+            ModifyTextBox();
         }
     }
 }
