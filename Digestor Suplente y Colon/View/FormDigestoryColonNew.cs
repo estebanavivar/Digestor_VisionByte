@@ -128,9 +128,7 @@ namespace Digestor_Suplente_y_Colon
                 RefreshPump(cultivoPictureBox, control.BombaCultivo.Status);
                 RefreshPump(HclPictureBox, control.BombaHClEstomago.Status);
                 RefreshPump(pepsinaPictureBox, control.BombaPepsina.Status);
-                if (control.Bomba_Electrolitos != null && control.Bomba_Electrolitos.Status)
-                    RefreshPump(lipasaPictureBox, true);
-                else if (control.Bomba_Lipasa != null && control.Bomba_Lipasa.Status)
+                if (control.Bomba_Lipasa != null && control.Bomba_Lipasa.Status)
                     RefreshPump(lipasaPictureBox, true);
                 else
                     RefreshPump(lipasaPictureBox, false);

@@ -73,7 +73,6 @@ namespace Digestor_Suplente_y_Colon
         public NIDO Bomba_Lipasa;                       //Bomba Lipasa DT2
         public NIDO Bomba_Extracto_Biliar4;             //Bomba Extracto biliar 4%
         public NIDO Bomba_Extracto_Biliar2;             //Bomba Extracto biliar 2%
-        public NIDO Bomba_Electrolitos; 
 
         public BombaVaciado Bomba_Vaciado_Estomago;     //Bomba control fino vaciado estómago
         public BombaVaciado Bomba_Vaciado_Intestino;    //Bomba control fino vaciado intestino
@@ -135,9 +134,6 @@ namespace Digestor_Suplente_y_Colon
                         break;
                     case Config.Devices.BombaLipasa:
                         Bomba_Lipasa = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
-                        break;
-                    case "Bomba_Electrolitos":
-                        Bomba_Electrolitos = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
                     case Config.Devices.BombaTrasvaseE_I:
                         BombaTrasvaseE_I = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
@@ -454,9 +450,6 @@ namespace Digestor_Suplente_y_Colon
                     case Config.Devices.BombaExtractoBiliar2:
                         controlBombaONOFF(Bomba_Extracto_Biliar2, instruction);
                         break;
-                    case "Bomba_Electrolitos":
-                        controlBombaONOFF(Bomba_Electrolitos, instruction);
-                        break;
                     case Config.Devices.BombaVaciadoEstomago:
                         controlBombaCaudal(Bomba_Vaciado_Estomago, BombaTrasvaseE_I, instruction);
                         break;
@@ -727,8 +720,6 @@ namespace Digestor_Suplente_y_Colon
                 BombaNaOHIntestino.SetDO(false);            //Stop Bomba control PH intestino
                 Bomba_Extracto_Biliar2.SetDO(false);
                 Bomba_Extracto_Biliar4.SetDO(false);
-                if (Bomba_Electrolitos.Status)                     // Condicion porque se usa la misma bomba
-                    Bomba_Electrolitos.SetDO(false);
 
                 BombaTrasvaseE_I.StopTimer();
                 BombaPancreatinaIntestino.StopTimer();
