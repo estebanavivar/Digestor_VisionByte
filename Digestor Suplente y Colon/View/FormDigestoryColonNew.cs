@@ -50,6 +50,11 @@ namespace Digestor_Suplente_y_Colon
             button.BackColor = active ? Color.Orange : Color.WhiteSmoke;
         }
 
+        public void RefreshPump(PictureBox pictureBox, bool active)
+        {
+            pictureBox.Image = active ? Properties.Resources.icons8_bomba_100_ON : Properties.Resources.icons8_bomba_100_OFF;
+        }
+
         public void RefreshGuiGeneral()
         {
             BeginInvoke((MethodInvoker)(() =>
@@ -120,16 +125,16 @@ namespace Digestor_Suplente_y_Colon
                     labelTipoControlE.Text = "false";
                 }
 
-                RefreshButton(buttonBombaCultivo, control.BombaCultivo.Status);
-                RefreshButton(buttonBombaHCl, control.BombaHClEstomago.Status);
-                RefreshButton(buttonPepsina, control.BombaPepsina.Status);
+                RefreshPump(cultivoPictureBox, control.BombaCultivo.Status);
+                RefreshPump(HclPictureBox, control.BombaHClEstomago.Status);
+                RefreshPump(pepsinaPictureBox, control.BombaPepsina.Status);
                 if (control.Bomba_Electrolitos != null && control.Bomba_Electrolitos.Status)
-                    RefreshButton(buttonLipasa, true);
+                    RefreshPump(lipasaPictureBox, true);
                 else if (control.Bomba_Lipasa != null && control.Bomba_Lipasa.Status)
-                    RefreshButton(buttonLipasa, true);
+                    RefreshPump(lipasaPictureBox, true);
                 else
-                    RefreshButton(buttonLipasa, false);
-                RefreshButton(buttonTrasvaseE_I, control.BombaTrasvaseE_I.Status);
+                    RefreshPump(lipasaPictureBox, false);
+                RefreshPump(trasvasePictureBox, control.BombaTrasvaseE_I.Status);
 
 
                 labelPHI.Text = control.PHmetroIntestino.PH.ToString("0.00");
@@ -144,12 +149,12 @@ namespace Digestor_Suplente_y_Colon
                 RefreshPHControl(labelTipoControlI, control?.MiControlPHIntestino);
 
 
-                RefreshButton(buttonBiliar2, control.Bomba_Extracto_Biliar2.Status);
-                RefreshButton(buttonBiliar4, control.Bomba_Extracto_Biliar4.Status);
-                RefreshButton(buttonPancreatina, control.BombaPancreatinaIntestino.Status);
-                RefreshButton(buttonNaOH, control.BombaNaOHIntestino.Status);
-                RefreshButton(buttonBombaIntestino, control.BombaEntrada.Status);
-                RefreshButton(buttonBombaEntrada, control.BombaEntrada.Status);
+                RefreshPump(biliar2PictureBox, control.Bomba_Extracto_Biliar2.Status);
+                RefreshPump(biliar4PictureBox, control.Bomba_Extracto_Biliar4.Status);
+                RefreshPump(pancreatinaPictureBox, control.BombaPancreatinaIntestino.Status);
+                RefreshPump(NaOHPictureBox, control.BombaNaOHIntestino.Status);
+                RefreshPump(trasvaseIntestinoPictureBox, control.BombaEntrada.Status);
+                RefreshPump(entradaPictureBox, control.BombaEntrada.Status);
 
                 GraficaPHE.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetroEstomago.PH);
                 GraficaPHI.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetroIntestino.PH);
@@ -160,14 +165,14 @@ namespace Digestor_Suplente_y_Colon
         {
             BeginInvoke((MethodInvoker)(() =>
             {
-                RefreshButton(buttonBombaIntestino, control.BombaEntrada.Status);
-                RefreshButton(buttonBombaEntrada, control.BombaEntrada.Status);
-                RefreshButton(buttonBombaPH0, control.BombaPH0.Status);
-                RefreshButton(buttonBombaPH1, control.BombaPH1.Status);
-                RefreshButton(buttonBombaPH2, control.BombaPH2.Status);
-                RefreshButton(buttonBomba0_1, control.Bomba0_1.Status);
-                RefreshButton(buttonBomba1_2, control.Bomba1_2.Status);
-                RefreshButton(buttonBombaSalida, control.BombaSalida.Status);
+                RefreshPump(trasvaseIntestinoPictureBox, control.BombaEntrada.Status);
+                RefreshPump(entradaPictureBox, control.BombaEntrada.Status);
+                RefreshPump(ph0PictureBox, control.BombaPH0.Status);
+                RefreshPump(ph1PictureBox, control.BombaPH1.Status);
+                RefreshPump(ph2PictureBox, control.BombaPH2.Status);
+                RefreshPump(to1PictureBox, control.Bomba0_1.Status);
+                RefreshPump(to2PictureBox, control.Bomba1_2.Status);
+                RefreshPump(salidaPictureBox, control.BombaSalida.Status);
 
                 RefreshButton(buttonNivel0, control.SensorNivel0.Status);
                 RefreshButton(buttonNivel1, control.SensorNivel1.Status);

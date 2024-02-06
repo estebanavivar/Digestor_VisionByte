@@ -48,11 +48,6 @@
             this.labelPHIref = new System.Windows.Forms.Label();
             this.zedGraphControlPHI = new ZedGraph.ZedGraphControl();
             this.tableLayoutPanel9 = new System.Windows.Forms.TableLayoutPanel();
-            this.buttonBiliar4 = new System.Windows.Forms.Button();
-            this.buttonBiliar2 = new System.Windows.Forms.Button();
-            this.buttonPancreatina = new System.Windows.Forms.Button();
-            this.buttonNaOH = new System.Windows.Forms.Button();
-            this.buttonBombaIntestino = new System.Windows.Forms.Button();
             this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
             this.labelVaciadoI_RPM = new System.Windows.Forms.Label();
             this.labelVaciadoI_V = new System.Windows.Forms.Label();
@@ -65,11 +60,11 @@
             this.tableEstomago = new System.Windows.Forms.TableLayoutPanel();
             this.zedGraphControlPHE = new ZedGraph.ZedGraphControl();
             this.tableLayoutPanel15 = new System.Windows.Forms.TableLayoutPanel();
-            this.buttonBombaCultivo = new System.Windows.Forms.Button();
-            this.buttonPepsina = new System.Windows.Forms.Button();
-            this.buttonBombaHCl = new System.Windows.Forms.Button();
-            this.buttonTrasvaseE_I = new System.Windows.Forms.Button();
-            this.buttonLipasa = new System.Windows.Forms.Button();
+            this.tableLayoutPanel21 = new System.Windows.Forms.TableLayoutPanel();
+            this.cultivoPictureBox = new System.Windows.Forms.PictureBox();
+            this.cultivoLabel = new System.Windows.Forms.Label();
+            this.tableLayoutPanel39 = new System.Windows.Forms.TableLayoutPanel();
+            this.hclLabel = new System.Windows.Forms.Label();
             this.tableEstomagoInfo = new System.Windows.Forms.TableLayoutPanel();
             this.label16 = new System.Windows.Forms.Label();
             this.tableLayoutPanel14 = new System.Windows.Forms.TableLayoutPanel();
@@ -105,9 +100,6 @@
             this.labelControlActivo2 = new System.Windows.Forms.Label();
             this.labelTipoControl2 = new System.Windows.Forms.Label();
             this.tableLayoutPanel36 = new System.Windows.Forms.TableLayoutPanel();
-            this.buttonBomba1_2 = new System.Windows.Forms.Button();
-            this.buttonBombaSalida = new System.Windows.Forms.Button();
-            this.buttonBombaPH2 = new System.Windows.Forms.Button();
             this.buttonNivel2 = new System.Windows.Forms.Button();
             this.zedGraphControlPH2 = new ZedGraph.ZedGraphControl();
             this.groupBox0 = new System.Windows.Forms.GroupBox();
@@ -126,8 +118,6 @@
             this.labelPH0ref = new System.Windows.Forms.Label();
             this.label29 = new System.Windows.Forms.Label();
             this.tableLayoutPanel32 = new System.Windows.Forms.TableLayoutPanel();
-            this.buttonBombaEntrada = new System.Windows.Forms.Button();
-            this.buttonBombaPH0 = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.tableLayoutPanel26 = new System.Windows.Forms.TableLayoutPanel();
             this.tableLayoutPanel27 = new System.Windows.Forms.TableLayoutPanel();
@@ -144,8 +134,6 @@
             this.buttonNivel1 = new System.Windows.Forms.Button();
             this.zedGraphControlPH1 = new ZedGraph.ZedGraphControl();
             this.tableLayoutPanel34 = new System.Windows.Forms.TableLayoutPanel();
-            this.buttonBomba0_1 = new System.Windows.Forms.Button();
-            this.buttonBombaPH1 = new System.Windows.Forms.Button();
             this.groupboxSTARTSTOP = new System.Windows.Forms.GroupBox();
             this.tableLayoutPanel4 = new System.Windows.Forms.TableLayoutPanel();
             this.pictureBoxSTARTSTOP = new System.Windows.Forms.PictureBox();
@@ -187,6 +175,52 @@
             this.pictureBoxBloqueo = new System.Windows.Forms.PictureBox();
             this.tableLayoutPanel6 = new System.Windows.Forms.TableLayoutPanel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.HclPictureBox = new System.Windows.Forms.PictureBox();
+            this.tableLayoutPanel40 = new System.Windows.Forms.TableLayoutPanel();
+            this.pepsinaLabel = new System.Windows.Forms.Label();
+            this.pepsinaPictureBox = new System.Windows.Forms.PictureBox();
+            this.tableLayoutPanel41 = new System.Windows.Forms.TableLayoutPanel();
+            this.lipasaLabel = new System.Windows.Forms.Label();
+            this.lipasaPictureBox = new System.Windows.Forms.PictureBox();
+            this.tableLayoutPanel42 = new System.Windows.Forms.TableLayoutPanel();
+            this.trasvaseLabel = new System.Windows.Forms.Label();
+            this.trasvasePictureBox = new System.Windows.Forms.PictureBox();
+            this.tableLayoutPanel43 = new System.Windows.Forms.TableLayoutPanel();
+            this.biliar4Label = new System.Windows.Forms.Label();
+            this.biliar4PictureBox = new System.Windows.Forms.PictureBox();
+            this.tableLayoutPanel44 = new System.Windows.Forms.TableLayoutPanel();
+            this.biliar2Label = new System.Windows.Forms.Label();
+            this.biliar2PictureBox = new System.Windows.Forms.PictureBox();
+            this.tableLayoutPanel45 = new System.Windows.Forms.TableLayoutPanel();
+            this.pancreatinaLabel = new System.Windows.Forms.Label();
+            this.pancreatinaPictureBox = new System.Windows.Forms.PictureBox();
+            this.tableLayoutPanel46 = new System.Windows.Forms.TableLayoutPanel();
+            this.NaOHLabel = new System.Windows.Forms.Label();
+            this.NaOHPictureBox = new System.Windows.Forms.PictureBox();
+            this.tableLayoutPanel47 = new System.Windows.Forms.TableLayoutPanel();
+            this.trasvaseIntestinoLabel = new System.Windows.Forms.Label();
+            this.trasvaseIntestinoPictureBox = new System.Windows.Forms.PictureBox();
+            this.tableLayoutPanel48 = new System.Windows.Forms.TableLayoutPanel();
+            this.entradaLabel = new System.Windows.Forms.Label();
+            this.entradaPictureBox = new System.Windows.Forms.PictureBox();
+            this.tableLayoutPanel49 = new System.Windows.Forms.TableLayoutPanel();
+            this.ph0Label = new System.Windows.Forms.Label();
+            this.ph0PictureBox = new System.Windows.Forms.PictureBox();
+            this.tableLayoutPanel50 = new System.Windows.Forms.TableLayoutPanel();
+            this.to1Label = new System.Windows.Forms.Label();
+            this.to1PictureBox = new System.Windows.Forms.PictureBox();
+            this.tableLayoutPanel51 = new System.Windows.Forms.TableLayoutPanel();
+            this.ph1Label = new System.Windows.Forms.Label();
+            this.ph1PictureBox = new System.Windows.Forms.PictureBox();
+            this.tableLayoutPanel52 = new System.Windows.Forms.TableLayoutPanel();
+            this.to2Label = new System.Windows.Forms.Label();
+            this.to2PictureBox = new System.Windows.Forms.PictureBox();
+            this.tableLayoutPanel53 = new System.Windows.Forms.TableLayoutPanel();
+            this.ph2Label = new System.Windows.Forms.Label();
+            this.ph2PictureBox = new System.Windows.Forms.PictureBox();
+            this.tableLayoutPanel54 = new System.Windows.Forms.TableLayoutPanel();
+            this.salidaLabel = new System.Windows.Forms.Label();
+            this.salidaPictureBox = new System.Windows.Forms.PictureBox();
             this.tabControl.SuspendLayout();
             this.tabPageDigestor.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
@@ -200,6 +234,9 @@
             this.groupBoxEstomago.SuspendLayout();
             this.tableEstomago.SuspendLayout();
             this.tableLayoutPanel15.SuspendLayout();
+            this.tableLayoutPanel21.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.cultivoPictureBox)).BeginInit();
+            this.tableLayoutPanel39.SuspendLayout();
             this.tableEstomagoInfo.SuspendLayout();
             this.tableLayoutPanel14.SuspendLayout();
             this.tableLayoutPanel13.SuspendLayout();
@@ -247,6 +284,37 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxBloqueo)).BeginInit();
             this.tableLayoutPanel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.HclPictureBox)).BeginInit();
+            this.tableLayoutPanel40.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pepsinaPictureBox)).BeginInit();
+            this.tableLayoutPanel41.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.lipasaPictureBox)).BeginInit();
+            this.tableLayoutPanel42.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.trasvasePictureBox)).BeginInit();
+            this.tableLayoutPanel43.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.biliar4PictureBox)).BeginInit();
+            this.tableLayoutPanel44.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.biliar2PictureBox)).BeginInit();
+            this.tableLayoutPanel45.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pancreatinaPictureBox)).BeginInit();
+            this.tableLayoutPanel46.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NaOHPictureBox)).BeginInit();
+            this.tableLayoutPanel47.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.trasvaseIntestinoPictureBox)).BeginInit();
+            this.tableLayoutPanel48.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.entradaPictureBox)).BeginInit();
+            this.tableLayoutPanel49.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.ph0PictureBox)).BeginInit();
+            this.tableLayoutPanel50.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.to1PictureBox)).BeginInit();
+            this.tableLayoutPanel51.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.ph1PictureBox)).BeginInit();
+            this.tableLayoutPanel52.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.to2PictureBox)).BeginInit();
+            this.tableLayoutPanel53.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.ph2PictureBox)).BeginInit();
+            this.tableLayoutPanel54.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.salidaPictureBox)).BeginInit();
             this.SuspendLayout();
             // 
             // tabControl
@@ -519,11 +587,11 @@
             this.tableLayoutPanel9.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 2F));
             this.tableLayoutPanel9.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 17.2F));
             this.tableLayoutPanel9.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 3F));
-            this.tableLayoutPanel9.Controls.Add(this.buttonBiliar4, 1, 0);
-            this.tableLayoutPanel9.Controls.Add(this.buttonBiliar2, 3, 0);
-            this.tableLayoutPanel9.Controls.Add(this.buttonPancreatina, 5, 0);
-            this.tableLayoutPanel9.Controls.Add(this.buttonNaOH, 7, 0);
-            this.tableLayoutPanel9.Controls.Add(this.buttonBombaIntestino, 9, 0);
+            this.tableLayoutPanel9.Controls.Add(this.tableLayoutPanel43, 1, 0);
+            this.tableLayoutPanel9.Controls.Add(this.tableLayoutPanel44, 3, 0);
+            this.tableLayoutPanel9.Controls.Add(this.tableLayoutPanel45, 5, 0);
+            this.tableLayoutPanel9.Controls.Add(this.tableLayoutPanel46, 7, 0);
+            this.tableLayoutPanel9.Controls.Add(this.tableLayoutPanel47, 9, 0);
             this.tableLayoutPanel9.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel9.Location = new System.Drawing.Point(0, 348);
             this.tableLayoutPanel9.Margin = new System.Windows.Forms.Padding(0);
@@ -532,76 +600,6 @@
             this.tableLayoutPanel9.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel9.Size = new System.Drawing.Size(497, 100);
             this.tableLayoutPanel9.TabIndex = 3;
-            // 
-            // buttonBiliar4
-            // 
-            this.buttonBiliar4.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.buttonBiliar4.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonBiliar4.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonBiliar4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonBiliar4.Location = new System.Drawing.Point(17, 3);
-            this.buttonBiliar4.Name = "buttonBiliar4";
-            this.buttonBiliar4.Size = new System.Drawing.Size(79, 94);
-            this.buttonBiliar4.TabIndex = 27;
-            this.buttonBiliar4.Text = "Bomba Biliar 4%";
-            this.buttonBiliar4.UseVisualStyleBackColor = false;
-            this.buttonBiliar4.Click += new System.EventHandler(this.buttonBiliar4_Click);
-            // 
-            // buttonBiliar2
-            // 
-            this.buttonBiliar2.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.buttonBiliar2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonBiliar2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonBiliar2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonBiliar2.Location = new System.Drawing.Point(111, 3);
-            this.buttonBiliar2.Name = "buttonBiliar2";
-            this.buttonBiliar2.Size = new System.Drawing.Size(79, 94);
-            this.buttonBiliar2.TabIndex = 92;
-            this.buttonBiliar2.Text = "Bomba Biliar 2%";
-            this.buttonBiliar2.UseVisualStyleBackColor = false;
-            this.buttonBiliar2.Click += new System.EventHandler(this.buttonBiliar2_Click);
-            // 
-            // buttonPancreatina
-            // 
-            this.buttonPancreatina.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.buttonPancreatina.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonPancreatina.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonPancreatina.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonPancreatina.Location = new System.Drawing.Point(205, 3);
-            this.buttonPancreatina.Name = "buttonPancreatina";
-            this.buttonPancreatina.Size = new System.Drawing.Size(79, 94);
-            this.buttonPancreatina.TabIndex = 23;
-            this.buttonPancreatina.Text = "Bomba Pancreatina";
-            this.buttonPancreatina.UseVisualStyleBackColor = false;
-            this.buttonPancreatina.Click += new System.EventHandler(this.buttonPancreatina_Click);
-            // 
-            // buttonNaOH
-            // 
-            this.buttonNaOH.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.buttonNaOH.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonNaOH.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonNaOH.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonNaOH.Location = new System.Drawing.Point(299, 3);
-            this.buttonNaOH.Name = "buttonNaOH";
-            this.buttonNaOH.Size = new System.Drawing.Size(79, 94);
-            this.buttonNaOH.TabIndex = 24;
-            this.buttonNaOH.Text = "Bomba NaOH";
-            this.buttonNaOH.UseVisualStyleBackColor = false;
-            this.buttonNaOH.Click += new System.EventHandler(this.buttonNaOH_Click);
-            // 
-            // buttonBombaIntestino
-            // 
-            this.buttonBombaIntestino.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.buttonBombaIntestino.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonBombaIntestino.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonBombaIntestino.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonBombaIntestino.Location = new System.Drawing.Point(393, 3);
-            this.buttonBombaIntestino.Name = "buttonBombaIntestino";
-            this.buttonBombaIntestino.Size = new System.Drawing.Size(79, 94);
-            this.buttonBombaIntestino.TabIndex = 20;
-            this.buttonBombaIntestino.Text = "Bomba Trasvase Intestino";
-            this.buttonBombaIntestino.UseVisualStyleBackColor = false;
-            this.buttonBombaIntestino.Click += new System.EventHandler(this.buttonBombaIntestino_Click);
             // 
             // tableLayoutPanel3
             // 
@@ -769,11 +767,12 @@
             this.tableLayoutPanel15.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 2F));
             this.tableLayoutPanel15.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 17.2F));
             this.tableLayoutPanel15.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 3F));
-            this.tableLayoutPanel15.Controls.Add(this.buttonBombaCultivo, 1, 0);
-            this.tableLayoutPanel15.Controls.Add(this.buttonPepsina, 5, 0);
-            this.tableLayoutPanel15.Controls.Add(this.buttonBombaHCl, 3, 0);
-            this.tableLayoutPanel15.Controls.Add(this.buttonTrasvaseE_I, 9, 0);
-            this.tableLayoutPanel15.Controls.Add(this.buttonLipasa, 7, 0);
+            this.tableLayoutPanel15.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel15.Controls.Add(this.tableLayoutPanel21, 1, 0);
+            this.tableLayoutPanel15.Controls.Add(this.tableLayoutPanel39, 3, 0);
+            this.tableLayoutPanel15.Controls.Add(this.tableLayoutPanel40, 5, 0);
+            this.tableLayoutPanel15.Controls.Add(this.tableLayoutPanel41, 7, 0);
+            this.tableLayoutPanel15.Controls.Add(this.tableLayoutPanel42, 9, 0);
             this.tableLayoutPanel15.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel15.Location = new System.Drawing.Point(0, 348);
             this.tableLayoutPanel15.Margin = new System.Windows.Forms.Padding(0);
@@ -783,75 +782,73 @@
             this.tableLayoutPanel15.Size = new System.Drawing.Size(496, 100);
             this.tableLayoutPanel15.TabIndex = 2;
             // 
-            // buttonBombaCultivo
+            // tableLayoutPanel21
             // 
-            this.buttonBombaCultivo.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.buttonBombaCultivo.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonBombaCultivo.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonBombaCultivo.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonBombaCultivo.Location = new System.Drawing.Point(17, 3);
-            this.buttonBombaCultivo.Name = "buttonBombaCultivo";
-            this.buttonBombaCultivo.Size = new System.Drawing.Size(79, 94);
-            this.buttonBombaCultivo.TabIndex = 13;
-            this.buttonBombaCultivo.Text = "Bomba Cultivo";
-            this.buttonBombaCultivo.UseVisualStyleBackColor = false;
-            this.buttonBombaCultivo.Click += new System.EventHandler(this.buttonBombaCultivo_Click);
+            this.tableLayoutPanel21.ColumnCount = 1;
+            this.tableLayoutPanel21.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel21.Controls.Add(this.cultivoPictureBox, 0, 0);
+            this.tableLayoutPanel21.Controls.Add(this.cultivoLabel, 0, 1);
+            this.tableLayoutPanel21.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel21.Location = new System.Drawing.Point(17, 3);
+            this.tableLayoutPanel21.Name = "tableLayoutPanel21";
+            this.tableLayoutPanel21.RowCount = 2;
+            this.tableLayoutPanel21.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
+            this.tableLayoutPanel21.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel21.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel21.Size = new System.Drawing.Size(79, 94);
+            this.tableLayoutPanel21.TabIndex = 38;
             // 
-            // buttonPepsina
+            // cultivoPictureBox
             // 
-            this.buttonPepsina.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.buttonPepsina.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonPepsina.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonPepsina.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonPepsina.Location = new System.Drawing.Point(205, 3);
-            this.buttonPepsina.Name = "buttonPepsina";
-            this.buttonPepsina.Size = new System.Drawing.Size(79, 94);
-            this.buttonPepsina.TabIndex = 25;
-            this.buttonPepsina.Text = "Bomba Pepsina";
-            this.buttonPepsina.UseVisualStyleBackColor = false;
-            this.buttonPepsina.Click += new System.EventHandler(this.buttonPepsina_Click);
+            this.cultivoPictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.cultivoPictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.cultivoPictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.cultivoPictureBox.Location = new System.Drawing.Point(3, 3);
+            this.cultivoPictureBox.Name = "cultivoPictureBox";
+            this.cultivoPictureBox.Size = new System.Drawing.Size(73, 64);
+            this.cultivoPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.cultivoPictureBox.TabIndex = 1;
+            this.cultivoPictureBox.TabStop = false;
+            this.cultivoPictureBox.Click += new System.EventHandler(this.buttonBombaCultivo_Click);
             // 
-            // buttonBombaHCl
+            // cultivoLabel
             // 
-            this.buttonBombaHCl.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.buttonBombaHCl.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonBombaHCl.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonBombaHCl.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonBombaHCl.Location = new System.Drawing.Point(111, 3);
-            this.buttonBombaHCl.Name = "buttonBombaHCl";
-            this.buttonBombaHCl.Size = new System.Drawing.Size(79, 94);
-            this.buttonBombaHCl.TabIndex = 14;
-            this.buttonBombaHCl.Text = "Bomba HCl";
-            this.buttonBombaHCl.UseVisualStyleBackColor = false;
-            this.buttonBombaHCl.Click += new System.EventHandler(this.buttonBombaHCl_Click);
+            this.cultivoLabel.AutoSize = true;
+            this.cultivoLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.cultivoLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cultivoLabel.Location = new System.Drawing.Point(3, 70);
+            this.cultivoLabel.Name = "cultivoLabel";
+            this.cultivoLabel.Size = new System.Drawing.Size(73, 24);
+            this.cultivoLabel.TabIndex = 0;
+            this.cultivoLabel.Text = "Cultivo";
+            this.cultivoLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
-            // buttonTrasvaseE_I
+            // tableLayoutPanel39
             // 
-            this.buttonTrasvaseE_I.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.buttonTrasvaseE_I.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonTrasvaseE_I.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonTrasvaseE_I.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonTrasvaseE_I.Location = new System.Drawing.Point(393, 3);
-            this.buttonTrasvaseE_I.Name = "buttonTrasvaseE_I";
-            this.buttonTrasvaseE_I.Size = new System.Drawing.Size(79, 94);
-            this.buttonTrasvaseE_I.TabIndex = 37;
-            this.buttonTrasvaseE_I.Text = "Bomba Trasvase";
-            this.buttonTrasvaseE_I.UseVisualStyleBackColor = false;
-            this.buttonTrasvaseE_I.Click += new System.EventHandler(this.buttonTrasvaseE_I_Click);
+            this.tableLayoutPanel39.ColumnCount = 1;
+            this.tableLayoutPanel39.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel39.Controls.Add(this.hclLabel, 0, 1);
+            this.tableLayoutPanel39.Controls.Add(this.HclPictureBox, 0, 0);
+            this.tableLayoutPanel39.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel39.Location = new System.Drawing.Point(111, 3);
+            this.tableLayoutPanel39.Name = "tableLayoutPanel39";
+            this.tableLayoutPanel39.RowCount = 2;
+            this.tableLayoutPanel39.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
+            this.tableLayoutPanel39.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel39.Size = new System.Drawing.Size(79, 94);
+            this.tableLayoutPanel39.TabIndex = 39;
             // 
-            // buttonLipasa
+            // hclLabel
             // 
-            this.buttonLipasa.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.buttonLipasa.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonLipasa.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonLipasa.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonLipasa.Location = new System.Drawing.Point(299, 3);
-            this.buttonLipasa.Name = "buttonLipasa";
-            this.buttonLipasa.Size = new System.Drawing.Size(79, 94);
-            this.buttonLipasa.TabIndex = 26;
-            this.buttonLipasa.Text = "Bomba Lipasa/Electrolito";
-            this.buttonLipasa.UseVisualStyleBackColor = false;
-            this.buttonLipasa.Click += new System.EventHandler(this.buttonLipasa_Click);
+            this.hclLabel.AutoSize = true;
+            this.hclLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.hclLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.hclLabel.Location = new System.Drawing.Point(3, 70);
+            this.hclLabel.Name = "hclLabel";
+            this.hclLabel.Size = new System.Drawing.Size(73, 24);
+            this.hclLabel.TabIndex = 0;
+            this.hclLabel.Text = "HCl";
+            this.hclLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // tableEstomagoInfo
             // 
@@ -1361,9 +1358,9 @@
             this.tableLayoutPanel36.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 10F));
             this.tableLayoutPanel36.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 100F));
             this.tableLayoutPanel36.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
-            this.tableLayoutPanel36.Controls.Add(this.buttonBomba1_2, 1, 0);
-            this.tableLayoutPanel36.Controls.Add(this.buttonBombaSalida, 5, 0);
-            this.tableLayoutPanel36.Controls.Add(this.buttonBombaPH2, 3, 0);
+            this.tableLayoutPanel36.Controls.Add(this.tableLayoutPanel52, 1, 0);
+            this.tableLayoutPanel36.Controls.Add(this.tableLayoutPanel53, 3, 0);
+            this.tableLayoutPanel36.Controls.Add(this.tableLayoutPanel54, 5, 0);
             this.tableLayoutPanel36.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel36.Location = new System.Drawing.Point(13, 351);
             this.tableLayoutPanel36.Name = "tableLayoutPanel36";
@@ -1371,48 +1368,6 @@
             this.tableLayoutPanel36.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel36.Size = new System.Drawing.Size(302, 94);
             this.tableLayoutPanel36.TabIndex = 27;
-            // 
-            // buttonBomba1_2
-            // 
-            this.buttonBomba1_2.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.buttonBomba1_2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonBomba1_2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonBomba1_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonBomba1_2.Location = new System.Drawing.Point(3, 3);
-            this.buttonBomba1_2.Name = "buttonBomba1_2";
-            this.buttonBomba1_2.Size = new System.Drawing.Size(94, 88);
-            this.buttonBomba1_2.TabIndex = 43;
-            this.buttonBomba1_2.Text = "Bomba 1==>2";
-            this.buttonBomba1_2.UseVisualStyleBackColor = false;
-            this.buttonBomba1_2.Click += new System.EventHandler(this.buttonBomba1_2_Click);
-            // 
-            // buttonBombaSalida
-            // 
-            this.buttonBombaSalida.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.buttonBombaSalida.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonBombaSalida.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonBombaSalida.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonBombaSalida.Location = new System.Drawing.Point(203, 3);
-            this.buttonBombaSalida.Name = "buttonBombaSalida";
-            this.buttonBombaSalida.Size = new System.Drawing.Size(94, 88);
-            this.buttonBombaSalida.TabIndex = 17;
-            this.buttonBombaSalida.Text = "Bomba Salida";
-            this.buttonBombaSalida.UseVisualStyleBackColor = false;
-            this.buttonBombaSalida.Click += new System.EventHandler(this.buttonBombaSalida_Click);
-            // 
-            // buttonBombaPH2
-            // 
-            this.buttonBombaPH2.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.buttonBombaPH2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonBombaPH2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonBombaPH2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonBombaPH2.Location = new System.Drawing.Point(103, 3);
-            this.buttonBombaPH2.Name = "buttonBombaPH2";
-            this.buttonBombaPH2.Size = new System.Drawing.Size(94, 88);
-            this.buttonBombaPH2.TabIndex = 20;
-            this.buttonBombaPH2.Text = "Bomba PH2";
-            this.buttonBombaPH2.UseVisualStyleBackColor = false;
-            this.buttonBombaPH2.Click += new System.EventHandler(this.buttonBombaPH2_Click);
             // 
             // buttonNivel2
             // 
@@ -1681,8 +1636,8 @@
             this.tableLayoutPanel32.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 10F));
             this.tableLayoutPanel32.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 100F));
             this.tableLayoutPanel32.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 45F));
-            this.tableLayoutPanel32.Controls.Add(this.buttonBombaEntrada, 1, 0);
-            this.tableLayoutPanel32.Controls.Add(this.buttonBombaPH0, 3, 0);
+            this.tableLayoutPanel32.Controls.Add(this.tableLayoutPanel48, 1, 0);
+            this.tableLayoutPanel32.Controls.Add(this.tableLayoutPanel49, 3, 0);
             this.tableLayoutPanel32.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel32.Location = new System.Drawing.Point(13, 351);
             this.tableLayoutPanel32.Name = "tableLayoutPanel32";
@@ -1690,33 +1645,6 @@
             this.tableLayoutPanel32.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel32.Size = new System.Drawing.Size(300, 94);
             this.tableLayoutPanel32.TabIndex = 27;
-            // 
-            // buttonBombaEntrada
-            // 
-            this.buttonBombaEntrada.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.buttonBombaEntrada.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonBombaEntrada.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonBombaEntrada.Location = new System.Drawing.Point(48, 3);
-            this.buttonBombaEntrada.Name = "buttonBombaEntrada";
-            this.buttonBombaEntrada.Size = new System.Drawing.Size(94, 87);
-            this.buttonBombaEntrada.TabIndex = 14;
-            this.buttonBombaEntrada.Text = "Bomba Entrada";
-            this.buttonBombaEntrada.UseVisualStyleBackColor = false;
-            this.buttonBombaEntrada.Click += new System.EventHandler(this.buttonBombaEntrada_Click);
-            // 
-            // buttonBombaPH0
-            // 
-            this.buttonBombaPH0.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.buttonBombaPH0.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonBombaPH0.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonBombaPH0.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonBombaPH0.Location = new System.Drawing.Point(158, 3);
-            this.buttonBombaPH0.Name = "buttonBombaPH0";
-            this.buttonBombaPH0.Size = new System.Drawing.Size(94, 88);
-            this.buttonBombaPH0.TabIndex = 18;
-            this.buttonBombaPH0.Text = "Bomba PH0";
-            this.buttonBombaPH0.UseVisualStyleBackColor = false;
-            this.buttonBombaPH0.Click += new System.EventHandler(this.buttonBombaPH0_Click);
             // 
             // groupBox1
             // 
@@ -1956,8 +1884,8 @@
             this.tableLayoutPanel34.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 10F));
             this.tableLayoutPanel34.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 100F));
             this.tableLayoutPanel34.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 45F));
-            this.tableLayoutPanel34.Controls.Add(this.buttonBomba0_1, 1, 0);
-            this.tableLayoutPanel34.Controls.Add(this.buttonBombaPH1, 3, 0);
+            this.tableLayoutPanel34.Controls.Add(this.tableLayoutPanel50, 1, 0);
+            this.tableLayoutPanel34.Controls.Add(this.tableLayoutPanel51, 3, 0);
             this.tableLayoutPanel34.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel34.Location = new System.Drawing.Point(13, 351);
             this.tableLayoutPanel34.Name = "tableLayoutPanel34";
@@ -1965,34 +1893,6 @@
             this.tableLayoutPanel34.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel34.Size = new System.Drawing.Size(301, 94);
             this.tableLayoutPanel34.TabIndex = 27;
-            // 
-            // buttonBomba0_1
-            // 
-            this.buttonBomba0_1.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.buttonBomba0_1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonBomba0_1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonBomba0_1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonBomba0_1.Location = new System.Drawing.Point(48, 3);
-            this.buttonBomba0_1.Name = "buttonBomba0_1";
-            this.buttonBomba0_1.Size = new System.Drawing.Size(94, 88);
-            this.buttonBomba0_1.TabIndex = 42;
-            this.buttonBomba0_1.Text = "Bomba 0==>1";
-            this.buttonBomba0_1.UseVisualStyleBackColor = false;
-            this.buttonBomba0_1.Click += new System.EventHandler(this.buttonBomba0_1_Click);
-            // 
-            // buttonBombaPH1
-            // 
-            this.buttonBombaPH1.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.buttonBombaPH1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonBombaPH1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonBombaPH1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonBombaPH1.Location = new System.Drawing.Point(158, 3);
-            this.buttonBombaPH1.Name = "buttonBombaPH1";
-            this.buttonBombaPH1.Size = new System.Drawing.Size(94, 88);
-            this.buttonBombaPH1.TabIndex = 19;
-            this.buttonBombaPH1.Text = "Bomba PH1";
-            this.buttonBombaPH1.UseVisualStyleBackColor = false;
-            this.buttonBombaPH1.Click += new System.EventHandler(this.buttonBombaPH1_Click);
             // 
             // groupboxSTARTSTOP
             // 
@@ -2577,6 +2477,633 @@
             this.pictureBox1.TabStop = false;
             this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
+            // HclPictureBox
+            // 
+            this.HclPictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.HclPictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.HclPictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.HclPictureBox.Location = new System.Drawing.Point(3, 3);
+            this.HclPictureBox.Name = "HclPictureBox";
+            this.HclPictureBox.Size = new System.Drawing.Size(73, 64);
+            this.HclPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.HclPictureBox.TabIndex = 1;
+            this.HclPictureBox.TabStop = false;
+            this.HclPictureBox.Click += new System.EventHandler(this.buttonBombaHCl_Click);
+            // 
+            // tableLayoutPanel40
+            // 
+            this.tableLayoutPanel40.ColumnCount = 1;
+            this.tableLayoutPanel40.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel40.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel40.Controls.Add(this.pepsinaLabel, 0, 1);
+            this.tableLayoutPanel40.Controls.Add(this.pepsinaPictureBox, 0, 0);
+            this.tableLayoutPanel40.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel40.Location = new System.Drawing.Point(205, 3);
+            this.tableLayoutPanel40.Name = "tableLayoutPanel40";
+            this.tableLayoutPanel40.RowCount = 2;
+            this.tableLayoutPanel40.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
+            this.tableLayoutPanel40.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel40.Size = new System.Drawing.Size(79, 94);
+            this.tableLayoutPanel40.TabIndex = 40;
+            // 
+            // pepsinaLabel
+            // 
+            this.pepsinaLabel.AutoSize = true;
+            this.pepsinaLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pepsinaLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.pepsinaLabel.Location = new System.Drawing.Point(3, 70);
+            this.pepsinaLabel.Name = "pepsinaLabel";
+            this.pepsinaLabel.Size = new System.Drawing.Size(73, 24);
+            this.pepsinaLabel.TabIndex = 0;
+            this.pepsinaLabel.Text = "Pepsina";
+            this.pepsinaLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // pepsinaPictureBox
+            // 
+            this.pepsinaPictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pepsinaPictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pepsinaPictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.pepsinaPictureBox.Location = new System.Drawing.Point(3, 3);
+            this.pepsinaPictureBox.Name = "pepsinaPictureBox";
+            this.pepsinaPictureBox.Size = new System.Drawing.Size(73, 64);
+            this.pepsinaPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pepsinaPictureBox.TabIndex = 1;
+            this.pepsinaPictureBox.TabStop = false;
+            this.pepsinaPictureBox.Click += new System.EventHandler(this.buttonPepsina_Click);
+            // 
+            // tableLayoutPanel41
+            // 
+            this.tableLayoutPanel41.ColumnCount = 1;
+            this.tableLayoutPanel41.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel41.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel41.Controls.Add(this.lipasaLabel, 0, 1);
+            this.tableLayoutPanel41.Controls.Add(this.lipasaPictureBox, 0, 0);
+            this.tableLayoutPanel41.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel41.Location = new System.Drawing.Point(299, 3);
+            this.tableLayoutPanel41.Name = "tableLayoutPanel41";
+            this.tableLayoutPanel41.RowCount = 2;
+            this.tableLayoutPanel41.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
+            this.tableLayoutPanel41.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel41.Size = new System.Drawing.Size(79, 94);
+            this.tableLayoutPanel41.TabIndex = 41;
+            // 
+            // lipasaLabel
+            // 
+            this.lipasaLabel.AutoSize = true;
+            this.lipasaLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lipasaLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lipasaLabel.Location = new System.Drawing.Point(3, 70);
+            this.lipasaLabel.Name = "lipasaLabel";
+            this.lipasaLabel.Size = new System.Drawing.Size(73, 24);
+            this.lipasaLabel.TabIndex = 0;
+            this.lipasaLabel.Text = "Lipasa / \r\nElectrolitos";
+            this.lipasaLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // lipasaPictureBox
+            // 
+            this.lipasaPictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.lipasaPictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lipasaPictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.lipasaPictureBox.Location = new System.Drawing.Point(3, 3);
+            this.lipasaPictureBox.Name = "lipasaPictureBox";
+            this.lipasaPictureBox.Size = new System.Drawing.Size(73, 64);
+            this.lipasaPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.lipasaPictureBox.TabIndex = 1;
+            this.lipasaPictureBox.TabStop = false;
+            this.lipasaPictureBox.Click += new System.EventHandler(this.buttonLipasa_Click);
+            // 
+            // tableLayoutPanel42
+            // 
+            this.tableLayoutPanel42.ColumnCount = 1;
+            this.tableLayoutPanel42.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel42.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel42.Controls.Add(this.trasvaseLabel, 0, 1);
+            this.tableLayoutPanel42.Controls.Add(this.trasvasePictureBox, 0, 0);
+            this.tableLayoutPanel42.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel42.Location = new System.Drawing.Point(393, 3);
+            this.tableLayoutPanel42.Name = "tableLayoutPanel42";
+            this.tableLayoutPanel42.RowCount = 2;
+            this.tableLayoutPanel42.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
+            this.tableLayoutPanel42.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel42.Size = new System.Drawing.Size(79, 94);
+            this.tableLayoutPanel42.TabIndex = 0;
+            // 
+            // trasvaseLabel
+            // 
+            this.trasvaseLabel.AutoSize = true;
+            this.trasvaseLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.trasvaseLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.trasvaseLabel.Location = new System.Drawing.Point(3, 70);
+            this.trasvaseLabel.Name = "trasvaseLabel";
+            this.trasvaseLabel.Size = new System.Drawing.Size(73, 24);
+            this.trasvaseLabel.TabIndex = 0;
+            this.trasvaseLabel.Text = "Trasvase";
+            this.trasvaseLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // trasvasePictureBox
+            // 
+            this.trasvasePictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.trasvasePictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.trasvasePictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.trasvasePictureBox.Location = new System.Drawing.Point(3, 3);
+            this.trasvasePictureBox.Name = "trasvasePictureBox";
+            this.trasvasePictureBox.Size = new System.Drawing.Size(73, 64);
+            this.trasvasePictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.trasvasePictureBox.TabIndex = 1;
+            this.trasvasePictureBox.TabStop = false;
+            this.trasvasePictureBox.Click += new System.EventHandler(this.buttonTrasvaseE_I_Click);
+            // 
+            // tableLayoutPanel43
+            // 
+            this.tableLayoutPanel43.ColumnCount = 1;
+            this.tableLayoutPanel43.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel43.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel43.Controls.Add(this.biliar4Label, 0, 1);
+            this.tableLayoutPanel43.Controls.Add(this.biliar4PictureBox, 0, 0);
+            this.tableLayoutPanel43.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel43.Location = new System.Drawing.Point(17, 3);
+            this.tableLayoutPanel43.Name = "tableLayoutPanel43";
+            this.tableLayoutPanel43.RowCount = 2;
+            this.tableLayoutPanel43.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
+            this.tableLayoutPanel43.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel43.Size = new System.Drawing.Size(79, 94);
+            this.tableLayoutPanel43.TabIndex = 93;
+            // 
+            // biliar4Label
+            // 
+            this.biliar4Label.AutoSize = true;
+            this.biliar4Label.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.biliar4Label.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.biliar4Label.Location = new System.Drawing.Point(3, 70);
+            this.biliar4Label.Name = "biliar4Label";
+            this.biliar4Label.Size = new System.Drawing.Size(73, 24);
+            this.biliar4Label.TabIndex = 0;
+            this.biliar4Label.Text = "Biliar 4%";
+            this.biliar4Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // biliar4PictureBox
+            // 
+            this.biliar4PictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.biliar4PictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.biliar4PictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.biliar4PictureBox.Location = new System.Drawing.Point(3, 3);
+            this.biliar4PictureBox.Name = "biliar4PictureBox";
+            this.biliar4PictureBox.Size = new System.Drawing.Size(73, 64);
+            this.biliar4PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.biliar4PictureBox.TabIndex = 1;
+            this.biliar4PictureBox.TabStop = false;
+            this.biliar4PictureBox.Click += new System.EventHandler(this.buttonBiliar4_Click);
+            // 
+            // tableLayoutPanel44
+            // 
+            this.tableLayoutPanel44.ColumnCount = 1;
+            this.tableLayoutPanel44.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel44.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel44.Controls.Add(this.biliar2Label, 0, 1);
+            this.tableLayoutPanel44.Controls.Add(this.biliar2PictureBox, 0, 0);
+            this.tableLayoutPanel44.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel44.Location = new System.Drawing.Point(111, 3);
+            this.tableLayoutPanel44.Name = "tableLayoutPanel44";
+            this.tableLayoutPanel44.RowCount = 2;
+            this.tableLayoutPanel44.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
+            this.tableLayoutPanel44.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel44.Size = new System.Drawing.Size(79, 94);
+            this.tableLayoutPanel44.TabIndex = 94;
+            // 
+            // biliar2Label
+            // 
+            this.biliar2Label.AutoSize = true;
+            this.biliar2Label.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.biliar2Label.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.biliar2Label.Location = new System.Drawing.Point(3, 70);
+            this.biliar2Label.Name = "biliar2Label";
+            this.biliar2Label.Size = new System.Drawing.Size(73, 24);
+            this.biliar2Label.TabIndex = 0;
+            this.biliar2Label.Text = "Biliar 2%";
+            this.biliar2Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // biliar2PictureBox
+            // 
+            this.biliar2PictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.biliar2PictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.biliar2PictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.biliar2PictureBox.Location = new System.Drawing.Point(3, 3);
+            this.biliar2PictureBox.Name = "biliar2PictureBox";
+            this.biliar2PictureBox.Size = new System.Drawing.Size(73, 64);
+            this.biliar2PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.biliar2PictureBox.TabIndex = 1;
+            this.biliar2PictureBox.TabStop = false;
+            this.biliar2PictureBox.Click += new System.EventHandler(this.buttonBiliar2_Click);
+            // 
+            // tableLayoutPanel45
+            // 
+            this.tableLayoutPanel45.ColumnCount = 1;
+            this.tableLayoutPanel45.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel45.Controls.Add(this.pancreatinaLabel, 0, 1);
+            this.tableLayoutPanel45.Controls.Add(this.pancreatinaPictureBox, 0, 0);
+            this.tableLayoutPanel45.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel45.Location = new System.Drawing.Point(205, 3);
+            this.tableLayoutPanel45.Name = "tableLayoutPanel45";
+            this.tableLayoutPanel45.RowCount = 2;
+            this.tableLayoutPanel45.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
+            this.tableLayoutPanel45.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel45.Size = new System.Drawing.Size(79, 94);
+            this.tableLayoutPanel45.TabIndex = 95;
+            // 
+            // pancreatinaLabel
+            // 
+            this.pancreatinaLabel.AutoSize = true;
+            this.pancreatinaLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pancreatinaLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.pancreatinaLabel.Location = new System.Drawing.Point(3, 70);
+            this.pancreatinaLabel.Name = "pancreatinaLabel";
+            this.pancreatinaLabel.Size = new System.Drawing.Size(73, 24);
+            this.pancreatinaLabel.TabIndex = 0;
+            this.pancreatinaLabel.Text = "Pancreatina";
+            this.pancreatinaLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // pancreatinaPictureBox
+            // 
+            this.pancreatinaPictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pancreatinaPictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pancreatinaPictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.pancreatinaPictureBox.Location = new System.Drawing.Point(3, 3);
+            this.pancreatinaPictureBox.Name = "pancreatinaPictureBox";
+            this.pancreatinaPictureBox.Size = new System.Drawing.Size(73, 64);
+            this.pancreatinaPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pancreatinaPictureBox.TabIndex = 1;
+            this.pancreatinaPictureBox.TabStop = false;
+            this.pancreatinaPictureBox.Click += new System.EventHandler(this.buttonPancreatina_Click);
+            // 
+            // tableLayoutPanel46
+            // 
+            this.tableLayoutPanel46.ColumnCount = 1;
+            this.tableLayoutPanel46.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel46.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel46.Controls.Add(this.NaOHLabel, 0, 1);
+            this.tableLayoutPanel46.Controls.Add(this.NaOHPictureBox, 0, 0);
+            this.tableLayoutPanel46.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel46.Location = new System.Drawing.Point(299, 3);
+            this.tableLayoutPanel46.Name = "tableLayoutPanel46";
+            this.tableLayoutPanel46.RowCount = 2;
+            this.tableLayoutPanel46.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
+            this.tableLayoutPanel46.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel46.Size = new System.Drawing.Size(79, 94);
+            this.tableLayoutPanel46.TabIndex = 96;
+            // 
+            // NaOHLabel
+            // 
+            this.NaOHLabel.AutoSize = true;
+            this.NaOHLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.NaOHLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.NaOHLabel.Location = new System.Drawing.Point(3, 70);
+            this.NaOHLabel.Name = "NaOHLabel";
+            this.NaOHLabel.Size = new System.Drawing.Size(73, 24);
+            this.NaOHLabel.TabIndex = 0;
+            this.NaOHLabel.Text = "NaOH";
+            this.NaOHLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // NaOHPictureBox
+            // 
+            this.NaOHPictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.NaOHPictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.NaOHPictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.NaOHPictureBox.Location = new System.Drawing.Point(3, 3);
+            this.NaOHPictureBox.Name = "NaOHPictureBox";
+            this.NaOHPictureBox.Size = new System.Drawing.Size(73, 64);
+            this.NaOHPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.NaOHPictureBox.TabIndex = 1;
+            this.NaOHPictureBox.TabStop = false;
+            this.NaOHPictureBox.Click += new System.EventHandler(this.buttonNaOH_Click);
+            // 
+            // tableLayoutPanel47
+            // 
+            this.tableLayoutPanel47.ColumnCount = 1;
+            this.tableLayoutPanel47.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel47.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel47.Controls.Add(this.trasvaseIntestinoLabel, 0, 1);
+            this.tableLayoutPanel47.Controls.Add(this.trasvaseIntestinoPictureBox, 0, 0);
+            this.tableLayoutPanel47.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel47.Location = new System.Drawing.Point(393, 3);
+            this.tableLayoutPanel47.Name = "tableLayoutPanel47";
+            this.tableLayoutPanel47.RowCount = 2;
+            this.tableLayoutPanel47.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
+            this.tableLayoutPanel47.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel47.Size = new System.Drawing.Size(79, 94);
+            this.tableLayoutPanel47.TabIndex = 97;
+            // 
+            // trasvaseIntestinoLabel
+            // 
+            this.trasvaseIntestinoLabel.AutoSize = true;
+            this.trasvaseIntestinoLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.trasvaseIntestinoLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.trasvaseIntestinoLabel.Location = new System.Drawing.Point(3, 70);
+            this.trasvaseIntestinoLabel.Name = "trasvaseIntestinoLabel";
+            this.trasvaseIntestinoLabel.Size = new System.Drawing.Size(73, 24);
+            this.trasvaseIntestinoLabel.TabIndex = 0;
+            this.trasvaseIntestinoLabel.Text = "Trasvase";
+            this.trasvaseIntestinoLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // trasvaseIntestinoPictureBox
+            // 
+            this.trasvaseIntestinoPictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.trasvaseIntestinoPictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.trasvaseIntestinoPictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.trasvaseIntestinoPictureBox.Location = new System.Drawing.Point(3, 3);
+            this.trasvaseIntestinoPictureBox.Name = "trasvaseIntestinoPictureBox";
+            this.trasvaseIntestinoPictureBox.Size = new System.Drawing.Size(73, 64);
+            this.trasvaseIntestinoPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.trasvaseIntestinoPictureBox.TabIndex = 1;
+            this.trasvaseIntestinoPictureBox.TabStop = false;
+            this.trasvaseIntestinoPictureBox.Click += new System.EventHandler(this.buttonBombaIntestino_Click);
+            // 
+            // tableLayoutPanel48
+            // 
+            this.tableLayoutPanel48.ColumnCount = 1;
+            this.tableLayoutPanel48.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel48.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel48.Controls.Add(this.entradaLabel, 0, 1);
+            this.tableLayoutPanel48.Controls.Add(this.entradaPictureBox, 0, 0);
+            this.tableLayoutPanel48.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel48.Location = new System.Drawing.Point(48, 3);
+            this.tableLayoutPanel48.Name = "tableLayoutPanel48";
+            this.tableLayoutPanel48.RowCount = 2;
+            this.tableLayoutPanel48.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
+            this.tableLayoutPanel48.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel48.Size = new System.Drawing.Size(94, 88);
+            this.tableLayoutPanel48.TabIndex = 19;
+            // 
+            // entradaLabel
+            // 
+            this.entradaLabel.AutoSize = true;
+            this.entradaLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.entradaLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.entradaLabel.Location = new System.Drawing.Point(3, 66);
+            this.entradaLabel.Name = "entradaLabel";
+            this.entradaLabel.Size = new System.Drawing.Size(88, 22);
+            this.entradaLabel.TabIndex = 0;
+            this.entradaLabel.Text = "Entrada";
+            this.entradaLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // entradaPictureBox
+            // 
+            this.entradaPictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.entradaPictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.entradaPictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.entradaPictureBox.Location = new System.Drawing.Point(3, 3);
+            this.entradaPictureBox.Name = "entradaPictureBox";
+            this.entradaPictureBox.Size = new System.Drawing.Size(88, 60);
+            this.entradaPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.entradaPictureBox.TabIndex = 1;
+            this.entradaPictureBox.TabStop = false;
+            this.entradaPictureBox.Click += new System.EventHandler(this.buttonBombaEntrada_Click);
+            // 
+            // tableLayoutPanel49
+            // 
+            this.tableLayoutPanel49.ColumnCount = 1;
+            this.tableLayoutPanel49.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel49.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel49.Controls.Add(this.ph0Label, 0, 1);
+            this.tableLayoutPanel49.Controls.Add(this.ph0PictureBox, 0, 0);
+            this.tableLayoutPanel49.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel49.Location = new System.Drawing.Point(158, 3);
+            this.tableLayoutPanel49.Name = "tableLayoutPanel49";
+            this.tableLayoutPanel49.RowCount = 2;
+            this.tableLayoutPanel49.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
+            this.tableLayoutPanel49.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel49.Size = new System.Drawing.Size(94, 88);
+            this.tableLayoutPanel49.TabIndex = 20;
+            // 
+            // ph0Label
+            // 
+            this.ph0Label.AutoSize = true;
+            this.ph0Label.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.ph0Label.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ph0Label.Location = new System.Drawing.Point(3, 66);
+            this.ph0Label.Name = "ph0Label";
+            this.ph0Label.Size = new System.Drawing.Size(88, 22);
+            this.ph0Label.TabIndex = 0;
+            this.ph0Label.Text = "PH 0";
+            this.ph0Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // ph0PictureBox
+            // 
+            this.ph0PictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.ph0PictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.ph0PictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.ph0PictureBox.Location = new System.Drawing.Point(3, 3);
+            this.ph0PictureBox.Name = "ph0PictureBox";
+            this.ph0PictureBox.Size = new System.Drawing.Size(88, 60);
+            this.ph0PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.ph0PictureBox.TabIndex = 1;
+            this.ph0PictureBox.TabStop = false;
+            this.ph0PictureBox.Click += new System.EventHandler(this.buttonBombaPH0_Click);
+            // 
+            // tableLayoutPanel50
+            // 
+            this.tableLayoutPanel50.ColumnCount = 1;
+            this.tableLayoutPanel50.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel50.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel50.Controls.Add(this.to1Label, 0, 1);
+            this.tableLayoutPanel50.Controls.Add(this.to1PictureBox, 0, 0);
+            this.tableLayoutPanel50.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel50.Location = new System.Drawing.Point(48, 3);
+            this.tableLayoutPanel50.Name = "tableLayoutPanel50";
+            this.tableLayoutPanel50.RowCount = 2;
+            this.tableLayoutPanel50.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
+            this.tableLayoutPanel50.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel50.Size = new System.Drawing.Size(94, 88);
+            this.tableLayoutPanel50.TabIndex = 20;
+            // 
+            // to1Label
+            // 
+            this.to1Label.AutoSize = true;
+            this.to1Label.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.to1Label.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.to1Label.Location = new System.Drawing.Point(3, 66);
+            this.to1Label.Name = "to1Label";
+            this.to1Label.Size = new System.Drawing.Size(88, 22);
+            this.to1Label.TabIndex = 0;
+            this.to1Label.Text = "0 -> 1";
+            this.to1Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // to1PictureBox
+            // 
+            this.to1PictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.to1PictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.to1PictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.to1PictureBox.Location = new System.Drawing.Point(3, 3);
+            this.to1PictureBox.Name = "to1PictureBox";
+            this.to1PictureBox.Size = new System.Drawing.Size(88, 60);
+            this.to1PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.to1PictureBox.TabIndex = 1;
+            this.to1PictureBox.TabStop = false;
+            this.to1PictureBox.Click += new System.EventHandler(this.buttonBomba0_1_Click);
+            // 
+            // tableLayoutPanel51
+            // 
+            this.tableLayoutPanel51.ColumnCount = 1;
+            this.tableLayoutPanel51.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel51.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel51.Controls.Add(this.ph1Label, 0, 1);
+            this.tableLayoutPanel51.Controls.Add(this.ph1PictureBox, 0, 0);
+            this.tableLayoutPanel51.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel51.Location = new System.Drawing.Point(158, 3);
+            this.tableLayoutPanel51.Name = "tableLayoutPanel51";
+            this.tableLayoutPanel51.RowCount = 2;
+            this.tableLayoutPanel51.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
+            this.tableLayoutPanel51.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel51.Size = new System.Drawing.Size(94, 88);
+            this.tableLayoutPanel51.TabIndex = 21;
+            // 
+            // ph1Label
+            // 
+            this.ph1Label.AutoSize = true;
+            this.ph1Label.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.ph1Label.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ph1Label.Location = new System.Drawing.Point(3, 66);
+            this.ph1Label.Name = "ph1Label";
+            this.ph1Label.Size = new System.Drawing.Size(88, 22);
+            this.ph1Label.TabIndex = 0;
+            this.ph1Label.Text = "PH 1";
+            this.ph1Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // ph1PictureBox
+            // 
+            this.ph1PictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.ph1PictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.ph1PictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.ph1PictureBox.Location = new System.Drawing.Point(3, 3);
+            this.ph1PictureBox.Name = "ph1PictureBox";
+            this.ph1PictureBox.Size = new System.Drawing.Size(88, 60);
+            this.ph1PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.ph1PictureBox.TabIndex = 1;
+            this.ph1PictureBox.TabStop = false;
+            this.ph1PictureBox.Click += new System.EventHandler(this.buttonBombaPH1_Click);
+            // 
+            // tableLayoutPanel52
+            // 
+            this.tableLayoutPanel52.ColumnCount = 1;
+            this.tableLayoutPanel52.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel52.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel52.Controls.Add(this.to2Label, 0, 1);
+            this.tableLayoutPanel52.Controls.Add(this.to2PictureBox, 0, 0);
+            this.tableLayoutPanel52.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel52.Location = new System.Drawing.Point(3, 3);
+            this.tableLayoutPanel52.Name = "tableLayoutPanel52";
+            this.tableLayoutPanel52.RowCount = 2;
+            this.tableLayoutPanel52.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
+            this.tableLayoutPanel52.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel52.Size = new System.Drawing.Size(94, 88);
+            this.tableLayoutPanel52.TabIndex = 21;
+            // 
+            // to2Label
+            // 
+            this.to2Label.AutoSize = true;
+            this.to2Label.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.to2Label.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.to2Label.Location = new System.Drawing.Point(3, 66);
+            this.to2Label.Name = "to2Label";
+            this.to2Label.Size = new System.Drawing.Size(88, 22);
+            this.to2Label.TabIndex = 0;
+            this.to2Label.Text = "1 -> 2";
+            this.to2Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // to2PictureBox
+            // 
+            this.to2PictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.to2PictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.to2PictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.to2PictureBox.Location = new System.Drawing.Point(3, 3);
+            this.to2PictureBox.Name = "to2PictureBox";
+            this.to2PictureBox.Size = new System.Drawing.Size(88, 60);
+            this.to2PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.to2PictureBox.TabIndex = 1;
+            this.to2PictureBox.TabStop = false;
+            this.to2PictureBox.Click += new System.EventHandler(this.buttonBomba1_2_Click);
+            // 
+            // tableLayoutPanel53
+            // 
+            this.tableLayoutPanel53.ColumnCount = 1;
+            this.tableLayoutPanel53.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel53.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel53.Controls.Add(this.ph2Label, 0, 1);
+            this.tableLayoutPanel53.Controls.Add(this.ph2PictureBox, 0, 0);
+            this.tableLayoutPanel53.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel53.Location = new System.Drawing.Point(103, 3);
+            this.tableLayoutPanel53.Name = "tableLayoutPanel53";
+            this.tableLayoutPanel53.RowCount = 2;
+            this.tableLayoutPanel53.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
+            this.tableLayoutPanel53.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel53.Size = new System.Drawing.Size(94, 88);
+            this.tableLayoutPanel53.TabIndex = 22;
+            // 
+            // ph2Label
+            // 
+            this.ph2Label.AutoSize = true;
+            this.ph2Label.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.ph2Label.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ph2Label.Location = new System.Drawing.Point(3, 66);
+            this.ph2Label.Name = "ph2Label";
+            this.ph2Label.Size = new System.Drawing.Size(88, 22);
+            this.ph2Label.TabIndex = 0;
+            this.ph2Label.Text = "PH 2";
+            this.ph2Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // ph2PictureBox
+            // 
+            this.ph2PictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.ph2PictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.ph2PictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.ph2PictureBox.Location = new System.Drawing.Point(3, 3);
+            this.ph2PictureBox.Name = "ph2PictureBox";
+            this.ph2PictureBox.Size = new System.Drawing.Size(88, 60);
+            this.ph2PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.ph2PictureBox.TabIndex = 1;
+            this.ph2PictureBox.TabStop = false;
+            this.ph2PictureBox.Click += new System.EventHandler(this.buttonBombaPH2_Click);
+            // 
+            // tableLayoutPanel54
+            // 
+            this.tableLayoutPanel54.ColumnCount = 1;
+            this.tableLayoutPanel54.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel54.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel54.Controls.Add(this.salidaLabel, 0, 1);
+            this.tableLayoutPanel54.Controls.Add(this.salidaPictureBox, 0, 0);
+            this.tableLayoutPanel54.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel54.Location = new System.Drawing.Point(203, 3);
+            this.tableLayoutPanel54.Name = "tableLayoutPanel54";
+            this.tableLayoutPanel54.RowCount = 2;
+            this.tableLayoutPanel54.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
+            this.tableLayoutPanel54.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel54.Size = new System.Drawing.Size(94, 88);
+            this.tableLayoutPanel54.TabIndex = 23;
+            // 
+            // salidaLabel
+            // 
+            this.salidaLabel.AutoSize = true;
+            this.salidaLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.salidaLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.salidaLabel.Location = new System.Drawing.Point(3, 66);
+            this.salidaLabel.Name = "salidaLabel";
+            this.salidaLabel.Size = new System.Drawing.Size(88, 22);
+            this.salidaLabel.TabIndex = 0;
+            this.salidaLabel.Text = "Salida";
+            this.salidaLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // salidaPictureBox
+            // 
+            this.salidaPictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.salidaPictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.salidaPictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.salidaPictureBox.Location = new System.Drawing.Point(3, 3);
+            this.salidaPictureBox.Name = "salidaPictureBox";
+            this.salidaPictureBox.Size = new System.Drawing.Size(88, 60);
+            this.salidaPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.salidaPictureBox.TabIndex = 1;
+            this.salidaPictureBox.TabStop = false;
+            this.salidaPictureBox.Click += new System.EventHandler(this.buttonBombaSalida_Click);
+            // 
             // frmDigestoryColonNew
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -2608,6 +3135,11 @@
             this.groupBoxEstomago.ResumeLayout(false);
             this.tableEstomago.ResumeLayout(false);
             this.tableLayoutPanel15.ResumeLayout(false);
+            this.tableLayoutPanel21.ResumeLayout(false);
+            this.tableLayoutPanel21.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.cultivoPictureBox)).EndInit();
+            this.tableLayoutPanel39.ResumeLayout(false);
+            this.tableLayoutPanel39.PerformLayout();
             this.tableEstomagoInfo.ResumeLayout(false);
             this.tableEstomagoInfo.PerformLayout();
             this.tableLayoutPanel14.ResumeLayout(false);
@@ -2673,6 +3205,52 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxBloqueo)).EndInit();
             this.tableLayoutPanel6.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.HclPictureBox)).EndInit();
+            this.tableLayoutPanel40.ResumeLayout(false);
+            this.tableLayoutPanel40.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pepsinaPictureBox)).EndInit();
+            this.tableLayoutPanel41.ResumeLayout(false);
+            this.tableLayoutPanel41.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.lipasaPictureBox)).EndInit();
+            this.tableLayoutPanel42.ResumeLayout(false);
+            this.tableLayoutPanel42.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.trasvasePictureBox)).EndInit();
+            this.tableLayoutPanel43.ResumeLayout(false);
+            this.tableLayoutPanel43.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.biliar4PictureBox)).EndInit();
+            this.tableLayoutPanel44.ResumeLayout(false);
+            this.tableLayoutPanel44.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.biliar2PictureBox)).EndInit();
+            this.tableLayoutPanel45.ResumeLayout(false);
+            this.tableLayoutPanel45.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pancreatinaPictureBox)).EndInit();
+            this.tableLayoutPanel46.ResumeLayout(false);
+            this.tableLayoutPanel46.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NaOHPictureBox)).EndInit();
+            this.tableLayoutPanel47.ResumeLayout(false);
+            this.tableLayoutPanel47.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.trasvaseIntestinoPictureBox)).EndInit();
+            this.tableLayoutPanel48.ResumeLayout(false);
+            this.tableLayoutPanel48.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.entradaPictureBox)).EndInit();
+            this.tableLayoutPanel49.ResumeLayout(false);
+            this.tableLayoutPanel49.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.ph0PictureBox)).EndInit();
+            this.tableLayoutPanel50.ResumeLayout(false);
+            this.tableLayoutPanel50.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.to1PictureBox)).EndInit();
+            this.tableLayoutPanel51.ResumeLayout(false);
+            this.tableLayoutPanel51.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.ph1PictureBox)).EndInit();
+            this.tableLayoutPanel52.ResumeLayout(false);
+            this.tableLayoutPanel52.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.to2PictureBox)).EndInit();
+            this.tableLayoutPanel53.ResumeLayout(false);
+            this.tableLayoutPanel53.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.ph2PictureBox)).EndInit();
+            this.tableLayoutPanel54.ResumeLayout(false);
+            this.tableLayoutPanel54.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.salidaPictureBox)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -2709,9 +3287,6 @@
         private System.Windows.Forms.Label labelControlActivo2;
         private System.Windows.Forms.Label labelTipoControl2;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel36;
-        private System.Windows.Forms.Button buttonBomba1_2;
-        private System.Windows.Forms.Button buttonBombaSalida;
-        private System.Windows.Forms.Button buttonBombaPH2;
         private System.Windows.Forms.Button buttonNivel2;
         private global::ZedGraph.ZedGraphControl zedGraphControlPH2;
         private System.Windows.Forms.GroupBox groupBox1;
@@ -2730,8 +3305,6 @@
         private System.Windows.Forms.Button buttonNivel1;
         private global::ZedGraph.ZedGraphControl zedGraphControlPH1;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel34;
-        private System.Windows.Forms.Button buttonBomba0_1;
-        private System.Windows.Forms.Button buttonBombaPH1;
         private System.Windows.Forms.GroupBox groupBox0;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel22;
         private global::ZedGraph.ZedGraphControl zedGraphControlPH0;
@@ -2748,8 +3321,6 @@
         private System.Windows.Forms.Label labelPH0ref;
         private System.Windows.Forms.Label label29;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel32;
-        private System.Windows.Forms.Button buttonBombaEntrada;
-        private System.Windows.Forms.Button buttonBombaPH0;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel37;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel38;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
@@ -2768,16 +3339,10 @@
         private System.Windows.Forms.Label labelPHIref;
         private global::ZedGraph.ZedGraphControl zedGraphControlPHI;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel9;
-        private System.Windows.Forms.Button buttonPancreatina;
-        private System.Windows.Forms.Button buttonNaOH;
-        private System.Windows.Forms.Button buttonTrasvaseE_I;
         private System.Windows.Forms.GroupBox groupBoxEstomago;
         private System.Windows.Forms.TableLayoutPanel tableEstomago;
         private global::ZedGraph.ZedGraphControl zedGraphControlPHE;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel15;
-        private System.Windows.Forms.Button buttonBombaCultivo;
-        private System.Windows.Forms.Button buttonPepsina;
-        private System.Windows.Forms.Button buttonBombaHCl;
         private System.Windows.Forms.TableLayoutPanel tableEstomagoInfo;
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel14;
@@ -2825,15 +3390,62 @@
         private System.Windows.Forms.PictureBox pictureBoxBloqueo;
         private System.Windows.Forms.PictureBox pictureBoxMODO;
         private System.Windows.Forms.PictureBox pictureBoxConfigurar;
-        private System.Windows.Forms.Button buttonLipasa;
-        private System.Windows.Forms.Button buttonBiliar4;
-        private System.Windows.Forms.Button buttonBiliar2;
-        private System.Windows.Forms.Button buttonBombaIntestino;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel6;
         private System.Windows.Forms.Label labelProgSelccionado;
         private System.Windows.Forms.PictureBox pictureBoxSTARTSTOP;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel8;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel20;
         private System.Windows.Forms.PictureBox restartPictureBox;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel21;
+        private System.Windows.Forms.Label cultivoLabel;
+        private System.Windows.Forms.PictureBox cultivoPictureBox;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel39;
+        private System.Windows.Forms.Label hclLabel;
+        private System.Windows.Forms.PictureBox HclPictureBox;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel40;
+        private System.Windows.Forms.Label pepsinaLabel;
+        private System.Windows.Forms.PictureBox pepsinaPictureBox;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel41;
+        private System.Windows.Forms.Label lipasaLabel;
+        private System.Windows.Forms.PictureBox lipasaPictureBox;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel42;
+        private System.Windows.Forms.Label trasvaseLabel;
+        private System.Windows.Forms.PictureBox trasvasePictureBox;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel43;
+        private System.Windows.Forms.Label biliar4Label;
+        private System.Windows.Forms.PictureBox biliar4PictureBox;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel44;
+        private System.Windows.Forms.Label biliar2Label;
+        private System.Windows.Forms.PictureBox biliar2PictureBox;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel45;
+        private System.Windows.Forms.Label pancreatinaLabel;
+        private System.Windows.Forms.PictureBox pancreatinaPictureBox;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel46;
+        private System.Windows.Forms.Label NaOHLabel;
+        private System.Windows.Forms.PictureBox NaOHPictureBox;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel47;
+        private System.Windows.Forms.Label trasvaseIntestinoLabel;
+        private System.Windows.Forms.PictureBox trasvaseIntestinoPictureBox;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel48;
+        private System.Windows.Forms.Label entradaLabel;
+        private System.Windows.Forms.PictureBox entradaPictureBox;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel49;
+        private System.Windows.Forms.Label ph0Label;
+        private System.Windows.Forms.PictureBox ph0PictureBox;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel50;
+        private System.Windows.Forms.Label to1Label;
+        private System.Windows.Forms.PictureBox to1PictureBox;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel51;
+        private System.Windows.Forms.Label ph1Label;
+        private System.Windows.Forms.PictureBox ph1PictureBox;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel52;
+        private System.Windows.Forms.Label to2Label;
+        private System.Windows.Forms.PictureBox to2PictureBox;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel53;
+        private System.Windows.Forms.Label ph2Label;
+        private System.Windows.Forms.PictureBox ph2PictureBox;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel54;
+        private System.Windows.Forms.Label salidaLabel;
+        private System.Windows.Forms.PictureBox salidaPictureBox;
     }
 }
