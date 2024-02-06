@@ -50,10 +50,13 @@ namespace Digestor_Suplente_y_Colon
         {
             try
             {
-                OutputChannel.WriteSingleSampleSingleLine(true, estadoDO);
-                Thread.Sleep(delay_acceso_tarjeta);
+                if (OutputChannel != null)
+                {
+                    OutputChannel.WriteSingleSampleSingleLine(true, estadoDO);
+                    Thread.Sleep(delay_acceso_tarjeta);
 
-                Status = estadoDO;
+                    Status = estadoDO;
+                }
             }
             catch
             {

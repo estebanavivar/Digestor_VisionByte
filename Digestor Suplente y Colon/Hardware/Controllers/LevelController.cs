@@ -45,9 +45,12 @@ namespace Digestor_Suplente_y_Colon
         {
             try
             {
-                ControlActivo = false;
-                SalidaDigital.SetDO(false);
-                ControlNivelThread.Abort();
+                if (ControlNivelThread != null)
+                {
+                    ControlActivo = false;
+                    SalidaDigital.SetDO(false);
+                    ControlNivelThread.Abort();
+                }
             }
             catch
             {
