@@ -73,6 +73,26 @@ namespace Digestor_Suplente_y_Colon.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap icono_water_level_OFF {
+            get {
+                object obj = ResourceManager.GetObject("icono_water_level_OFF", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap icono_water_level_ON {
+            get {
+                object obj = ResourceManager.GetObject("icono_water_level_ON", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap icons8_abrir_carpeta_240 {
             get {
                 object obj = ResourceManager.GetObject("icons8_abrir_carpeta_240", resourceCulture);

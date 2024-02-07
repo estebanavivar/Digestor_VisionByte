@@ -247,4 +247,10 @@
   <data name="icons8_bomba_100_ON" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\icons8-bomba-100-ON.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="icono_water_level_OFF" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icono-water-level-OFF.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icono_water_level_ON" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icono-water-level-ON.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
 </root>

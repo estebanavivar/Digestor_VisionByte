@@ -50,6 +50,11 @@ namespace Digestor_Suplente_y_Colon
             button.BackColor = active ? Color.Orange : Color.WhiteSmoke;
         }
 
+        public void RefreshSensor(PictureBox pictureBox, bool active)
+        {
+            pictureBox.Image = active ? Properties.Resources.icono_water_level_ON : Properties.Resources.icono_water_level_OFF;
+        }
+
         public void RefreshPump(PictureBox pictureBox, bool active)
         {
             pictureBox.Image = active ? Properties.Resources.icons8_bomba_100_ON : Properties.Resources.icons8_bomba_100_OFF;
@@ -172,9 +177,9 @@ namespace Digestor_Suplente_y_Colon
                 RefreshPump(to2PictureBox, control.Bomba1_2.Status);
                 RefreshPump(salidaPictureBox, control.BombaSalida.Status);
 
-                RefreshButton(buttonNivel0, control.SensorNivel0.Status);
-                RefreshButton(buttonNivel1, control.SensorNivel1.Status);
-                RefreshButton(buttonNivel2, control.SensorNivel2.Status);
+                RefreshSensor(sensor0PictureBox, control.SensorNivel0.Status);
+                RefreshSensor(sensor1PictureBox, control.SensorNivel1.Status);
+                RefreshSensor(sensor2PictureBox, control.SensorNivel2.Status);
 
                 GraficaPH0.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetro0.PH);
                 GraficaPH1.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetro1.PH);
