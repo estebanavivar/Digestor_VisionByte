@@ -991,6 +991,7 @@ namespace Digestor_Suplente_y_Colon
         public void buttonSTOP_Click()
         {
             Start_Colon = false;                            //Paramos el proceso
+            Pause_Colon = false;
             frmDigestoryColonNew.newTrial = true;
             timePaused.Reset();
 
@@ -1028,10 +1029,10 @@ namespace Digestor_Suplente_y_Colon
 
         public void buttonMODO_Click()
         {
-            if(Start_Colon == false)
+            if(Start_Colon == false && Pause_Colon == false)
                 Modo = !Modo;
             else
-                MessageBox.Show("PROCESO EN EJECUCION");
+                MessageBox.Show("Proceso en ejecución");
         }
 
         public void buttonConfigurar_Click()
