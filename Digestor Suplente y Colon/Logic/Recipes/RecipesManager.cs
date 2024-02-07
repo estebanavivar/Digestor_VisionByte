@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
-using System.Xml;
 using Newtonsoft.Json.Linq;
 
 namespace Digestor_Suplente_y_Colon
