@@ -1734,7 +1734,7 @@
             this.to2Label.Name = "to2Label";
             this.to2Label.Size = new System.Drawing.Size(88, 22);
             this.to2Label.TabIndex = 0;
-            this.to2Label.Text = "1 -> 2";
+            this.to2Label.Text = "R4 -> R5";
             this.to2Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // to2PictureBox
@@ -1775,7 +1775,7 @@
             this.ph2Label.Name = "ph2Label";
             this.ph2Label.Size = new System.Drawing.Size(88, 22);
             this.ph2Label.TabIndex = 0;
-            this.ph2Label.Text = "PH 2";
+            this.ph2Label.Text = "pH R5";
             this.ph2Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // ph2PictureBox
@@ -2175,7 +2175,7 @@
             this.ph0Label.Name = "ph0Label";
             this.ph0Label.Size = new System.Drawing.Size(88, 22);
             this.ph0Label.TabIndex = 0;
-            this.ph0Label.Text = "PH 0";
+            this.ph0Label.Text = "pH R3";
             this.ph0Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // ph0PictureBox
@@ -2464,7 +2464,7 @@
             this.to1Label.Name = "to1Label";
             this.to1Label.Size = new System.Drawing.Size(88, 22);
             this.to1Label.TabIndex = 0;
-            this.to1Label.Text = "0 -> 1";
+            this.to1Label.Text = "R3 -> R4";
             this.to1Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // to1PictureBox
@@ -2505,7 +2505,7 @@
             this.ph1Label.Name = "ph1Label";
             this.ph1Label.Size = new System.Drawing.Size(88, 22);
             this.ph1Label.TabIndex = 0;
-            this.ph1Label.Text = "PH 1";
+            this.ph1Label.Text = "pH R4";
             this.ph1Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // ph1PictureBox
