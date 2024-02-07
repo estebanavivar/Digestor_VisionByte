@@ -8,9 +8,6 @@ namespace Digestor_Suplente_y_Colon
     public partial class frmRecipeConfig : Form
     {
         public Recipe Recipe { get; set; }
-        public string Title { get; set; }
-
-        public List<Action> Actions { get; set; } = new List<Action>();
 
         RecipesManager recipeManager = new RecipesManager();
         public Control control;
@@ -45,9 +42,9 @@ namespace Digestor_Suplente_y_Colon
 
         private void UpdateListActionsIDs()
         {
-            for (int i = 0; i < Actions.Count; i++)
+            for (int i = 0; i < Recipe.Actions.Count; i++)
             {
-                Actions[i].ID = i + 1;
+                Recipe.Actions[i].ID = i + 1;
             }
         }
 
@@ -70,10 +67,8 @@ namespace Digestor_Suplente_y_Colon
 
                     fileName = dialog.FileName;
 
-                    Actions = Recipe.Actions;
                     labelFilename.Text = fileName;
-                    Title = Recipe.Title;
-                    textBoxTitulo.Text = Title;
+                    textBoxTitulo.Text = Recipe.Title;
 
                     string content = File.ReadAllText(Path);
                     richTextBox1.Text = content;
@@ -89,7 +84,7 @@ namespace Digestor_Suplente_y_Colon
 
         private void UpdateGUI()
         {
-            for (int i = 0; i < Actions.Count; i++)
+            for (int i = 0; i < Recipe.Actions.Count; i++)
             {
                 comboBoxActions.Items.Add((i + 1).ToString());
             }
@@ -105,7 +100,7 @@ namespace Digestor_Suplente_y_Colon
             dataGridView1.Rows.Clear();
             dataGridView1.Refresh();
 
-            foreach (Instruction instrucciones in Actions[selected].instructions)
+            foreach (Instruction instrucciones in Recipe.Actions[selected].instructions)
             {
                 DataGridViewRow row = (DataGridViewRow)dataGridView1.Rows[0].Clone();
                 row.Cells[0].Value = instrucciones.name;
@@ -114,8 +109,8 @@ namespace Digestor_Suplente_y_Colon
                 dataGridView1.Rows.Add(row);
             }
 
-            textBoxID.Text = Actions[selected].ID.ToString();
-            textBoxTime.Text = Actions[selected].time.ToString();
+            textBoxID.Text = Recipe.Actions[selected].ID.ToString();
+            textBoxTime.Text = Recipe.Actions[selected].time.ToString();
         }
 
         private void UpdateComboboxActions(int selectedIndex)
@@ -131,8 +126,8 @@ namespace Digestor_Suplente_y_Colon
             {
                 Action actionModify = new Action();
                 List<Instruction> instructions = new List<Instruction>();
-                
-                Title = textBoxTitulo.Text;
+
+                Recipe.Title = textBoxTitulo.Text;
 
                 actionModify.ID = int.Parse(textBoxID.Text);
                 actionModify.time = int.Parse(textBoxTime.Text);
@@ -172,7 +167,7 @@ namespace Digestor_Suplente_y_Colon
 
                 actionModify.instructions = instructions;
 
-                Actions[actionModify.ID - 1] = actionModify;
+                Recipe.Actions[actionModify.ID - 1] = actionModify;
 
                 richTextBox1.Text = Recipe.ToString();
             }
@@ -254,9 +249,9 @@ namespace Digestor_Suplente_y_Colon
         {
             int selectedIndex = comboBoxActions.SelectedIndex;
             int actionId = selectedIndex + 2;
-            int time = Actions[selectedIndex].time + 1;
+            int time = Recipe.Actions[selectedIndex].time + 1;
 
-            Actions.Insert(selectedIndex + 1, new Action(actionId, time, new List<Instruction>()));
+            Recipe.Actions.Insert(selectedIndex + 1, new Action(actionId, time, new List<Instruction>()));
             UpdateListActionsIDs();
             UpdateComboboxActions(++selectedIndex);
 
@@ -267,9 +262,9 @@ namespace Digestor_Suplente_y_Colon
         {
             int selectedIndex = comboBoxActions.SelectedIndex;
 
-            if (Actions.Count > 1)
+            if (Recipe.Actions.Count > 1)
             {
-                Actions.RemoveAt(selectedIndex);
+                Recipe.Actions.RemoveAt(selectedIndex);
                 UpdateListActionsIDs();
                 UpdateComboboxActions(--selectedIndex < 0 ? 0 : selectedIndex);
             }
@@ -279,12 +274,13 @@ namespace Digestor_Suplente_y_Colon
 
         private void frmConfiguration_Load(object sender, EventArgs e)
         {
-            Actions.Insert(0, new Action(1, 0, new List<Instruction>()));
+            Recipe.Actions.Insert(0, new Action(1, 0, new List<Instruction>()));
             UpdateComboboxActions(0);
         }
 
         private void textBoxTitulo_TextChanged(object sender, EventArgs e)
         {
+            Recipe.Title = textBoxTitulo.Text;
             richTextBox1.Text = Recipe.ToString();
         }
 

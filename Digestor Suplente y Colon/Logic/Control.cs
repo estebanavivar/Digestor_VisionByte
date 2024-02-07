@@ -1041,8 +1041,8 @@ namespace Digestor_Suplente_y_Colon
                 frmConfiguration = new frmRecipeConfig(this);
                 if (frmConfiguration.ShowDialog() == DialogResult.OK)
                 {
-                    listActions = frmConfiguration.Actions;
-                    recipeTitle = frmConfiguration.Title;
+                    listActions = frmConfiguration.Recipe.Actions;
+                    recipeTitle = frmConfiguration.Recipe.Title;
                     frmDigestoryColonNew.newTrial = true;
                 }
             } 
