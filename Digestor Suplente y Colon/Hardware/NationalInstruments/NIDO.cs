@@ -13,7 +13,7 @@ namespace Digestor_Suplente_y_Colon
         private Task DigitalIOTask { get; set; }
         private DigitalSingleChannelWriter OutputChannel { get; set; }
 
-        private int output_timing_ms = 1;
+        private int output_timing = 1;
         private string lines;
         Thread oThread;
 
@@ -70,9 +70,9 @@ namespace Digestor_Suplente_y_Colon
             return Status;
         }
 
-        public void SetTimer(int Temporizacion_ms_)
+        public void SetTimer(int time, bool fastMode)
         {
-            output_timing_ms = Temporizacion_ms_;
+            output_timing = ToMilliseconds(time, fastMode);
             oThread = new Thread(new ThreadStart(ActivateTimer));
             oThread.Start();
         }
@@ -97,7 +97,7 @@ namespace Digestor_Suplente_y_Colon
                 OutputChannel.WriteSingleSampleSingleLine(true, true);
 
                 Status = true;
-                Thread.Sleep(output_timing_ms);
+                Thread.Sleep(output_timing);
                 OutputChannel.WriteSingleSampleSingleLine(true, false);
                 Status = false;
 
@@ -107,6 +107,12 @@ namespace Digestor_Suplente_y_Colon
             {
                 Console.WriteLine("PROBLEMAS TEMPORIZAR {0}", this.Name);
             }
+        }
+
+        private int ToMilliseconds(int timer, bool fastMode)
+        {
+            timer *= fastMode ? 1000 : 1000 * 60;
+            return timer;
         }
 
         public void Dispose()
