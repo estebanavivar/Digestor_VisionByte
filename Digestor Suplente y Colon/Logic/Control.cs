@@ -292,7 +292,7 @@ namespace Digestor_Suplente_y_Colon
         {
             // Accion de la bombaEstomago y traduccion del resto de instrucciones ON/OFF Caudal Sentido...
             if (instruction.action == Config.Actions.Timer)
-                bombaONOFF.SetTimer(Convert.ToInt32(instruction.value)); //Temporización bomba alimentación
+                bombaONOFF.SetTimer(Convert.ToInt32(instruction.value), Modo); //Temporización bomba alimentación
             else if (instruction.action == Config.Actions.Start)
             {
                 bombaONOFF.SetDO(true);
@@ -320,7 +320,7 @@ namespace Digestor_Suplente_y_Colon
             }
             else if (instruction.action == Config.Actions.Timer)
             {
-                bombaCaudal.SetTimer(Convert.ToInt32(instruction.value)); //Temporización bomba alimentación
+                bombaCaudal.SetTimer(Convert.ToInt32(instruction.value), Modo); //Temporización bomba alimentación
                 bombaTension.SetDO(true);
             }
         }
@@ -991,6 +991,7 @@ namespace Digestor_Suplente_y_Colon
         public void buttonSTOP_Click()
         {
             Start_Colon = false;                            //Paramos el proceso
+            Pause_Colon = false;
             frmDigestoryColonNew.newTrial = true;
             timePaused.Reset();
 
@@ -1028,10 +1029,10 @@ namespace Digestor_Suplente_y_Colon
 
         public void buttonMODO_Click()
         {
-            if(Start_Colon == false)
+            if(Start_Colon == false && Pause_Colon == false)
                 Modo = !Modo;
             else
-                MessageBox.Show("PROCESO EN EJECUCION");
+                MessageBox.Show("Proceso en ejecución");
         }
 
         public void buttonConfigurar_Click()

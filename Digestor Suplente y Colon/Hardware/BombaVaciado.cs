@@ -42,7 +42,7 @@ namespace Digestor_Suplente_y_Colon
         private NIDO PumpStatus { get; set; }            //1 start 0 stop  
         private NIDO TurnDirection { get; set; }          //1 clockwise 0 anticlockwise
 
-        private int output_timing_ms = 1;            //Duración activación salidas para threads de temporización
+        private int output_timing = 1;            //Duración activación salidas para threads de temporización
 
         public BombaVaciado(string Tipo_, string Nombre_, bool Simulacion_, int Device_, int ai_, NIDO Auto_Manual_, NIDO Start_Stop_, NIDO Sentido_Giro_)
             : base(Nombre_, Simulacion_, Device_, ai_)
@@ -154,9 +154,9 @@ namespace Digestor_Suplente_y_Colon
             TurnDirection.SetDO(false);
         }
 
-        public void SetTimer(int Temporizacion_ms_)
+        public void SetTimer(int time, bool fastMode)
         {
-            output_timing_ms = Temporizacion_ms_;
+            output_timing = ToMilliseconds(time, fastMode);
             oThreadBombaVaciado = new Thread(new ThreadStart(this.ActivateTimer));
             oThreadBombaVaciado.Start();
         }
@@ -183,7 +183,7 @@ namespace Digestor_Suplente_y_Colon
                 Console.WriteLine("{0} TEMPORIZANDO Temporizar2", Name);
 
                 Status = true;
-                Thread.Sleep(output_timing_ms);
+                Thread.Sleep(output_timing);
                 //Apaga bomba vaciado
                 Stop();
 
@@ -194,6 +194,12 @@ namespace Digestor_Suplente_y_Colon
                 Console.WriteLine("PROBLEMAS TEMPORIZAR {0}", this.Name);
             }
 
+        }
+
+        private int ToMilliseconds(int timer, bool fastMode)
+        {
+            timer *= fastMode ? 1000 : 1000 * 60;
+            return timer;
         }
     }
 }
