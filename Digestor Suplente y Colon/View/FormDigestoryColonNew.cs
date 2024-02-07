@@ -252,6 +252,7 @@ namespace Digestor_Suplente_y_Colon
 
         private void BlockInterface()
         {
+            ControlBox = !ControlBox;
             tabControl.Enabled = !tabControl.Enabled;
             pictureBoxSTARTSTOP.Enabled = !pictureBoxSTARTSTOP.Enabled;
             restartPictureBox.Enabled = !restartPictureBox.Enabled;
