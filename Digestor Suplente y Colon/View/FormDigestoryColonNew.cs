@@ -494,9 +494,14 @@ namespace Digestor_Suplente_y_Colon
 
                 if (clickCounter >= 3)
                 {
-                    string tempLocPdf = Path.Combine(Path.GetTempPath(), "dig_user_manual.pdf");
-                    File.WriteAllBytes(tempLocPdf, Properties.Resources.NextPM_User_Guide_v3_6);
-                    Process.Start(tempLocPdf);
+                    try
+                    {
+                        string tempLocPdf = Path.Combine(Path.GetTempPath(), "dig_user_manual.pdf");
+                        File.WriteAllBytes(tempLocPdf, Properties.Resources.NextPM_User_Guide_v3_6);
+                        Process.Start(tempLocPdf);
+                    }
+                    catch
+                    { }
                     clickCounter = 0;
                 }
             }
