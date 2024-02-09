@@ -8,6 +8,8 @@ namespace Digestor_Suplente_y_Colon
     public partial class frmRecipeConfig : Form
     {
         public Recipe Recipe { get; set; }
+        private Logger RecipeLogger { get; set; }
+
 
         RecipesManager recipeManager = new RecipesManager();
         public Control control;
@@ -23,6 +25,7 @@ namespace Digestor_Suplente_y_Colon
             InitializeComponent();
 
             Recipe = new Recipe();
+            RecipeLogger = new Logger(@"C:\AINIA\Logs", "RecipeLogger", new string[] {"Date", "Filename", "Title", "Instruction", "Row"});
 
             DCB = new ComboBox();
             DCB.Items.AddRange(Config.ConvertStructToObjects(new Config.Devices()));
@@ -349,6 +352,11 @@ namespace Digestor_Suplente_y_Colon
         private void textBoxTime_TextChanged(object sender, EventArgs e)
         {
             ModifyTextBox();
+        }
+
+        private void dataGridView1_DataError(object sender, DataGridViewDataErrorEventArgs e)
+        {
+            RecipeLogger.AppendLineaRegistro(new string[] { DateTime.Now.ToString(), labelFilename.Text, Recipe.Title, textBoxID.Text, e.RowIndex.ToString() });
         }
     }
 }
