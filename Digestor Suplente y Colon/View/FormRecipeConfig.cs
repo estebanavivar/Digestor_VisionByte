@@ -124,10 +124,15 @@ namespace Digestor_Suplente_y_Colon
         {
             try
             {
+                if (Recipe == null)
+                {
+                    return;
+                }
+                Recipe.Title = textBoxTitulo.Text;
+                
                 Action actionModify = new Action();
                 List<Instruction> instructions = new List<Instruction>();
 
-                Recipe.Title = textBoxTitulo.Text;
 
                 actionModify.ID = int.Parse(textBoxID.Text);
                 actionModify.time = int.Parse(textBoxTime.Text);
