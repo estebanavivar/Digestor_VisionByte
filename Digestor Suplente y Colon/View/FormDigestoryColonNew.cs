@@ -33,6 +33,49 @@ namespace Digestor_Suplente_y_Colon
             StartPosition = FormStartPosition.CenterScreen;
             WindowState = FormWindowState.Maximized;
 
+#if !FULL_INST
+            tableLayoutPanel15.ColumnStyles.RemoveAt(11);
+            tableLayoutPanel15.ColumnCount--;
+            tableLayoutPanel15.ColumnStyles.RemoveAt(8);
+            tableLayoutPanel15.ColumnCount--;
+            tableLayoutPanel15.ColumnStyles.RemoveAt(9);
+            tableLayoutPanel15.ColumnCount--;
+
+            tableLayoutPanel15.Controls.Clear();
+
+            tableLayoutPanel15.Controls.Add(cultivoPictureBox,1,0);
+            tableLayoutPanel15.Controls.Add(cultivoLabel, 1, 1);
+            tableLayoutPanel15.Controls.Add(HclPictureBox, 3, 0);
+            tableLayoutPanel15.Controls.Add(hclLabel, 3, 1);
+            tableLayoutPanel15.Controls.Add(pepsinaPictureBox, 5, 0);
+            tableLayoutPanel15.Controls.Add(pepsinaLabel, 5, 1);
+            tableLayoutPanel15.Controls.Add(trasvasePictureBox, 7, 0);
+            tableLayoutPanel15.Controls.Add(trasvaseLabel, 7, 1);
+
+
+            tableLayoutPanel9.ColumnStyles.RemoveAt(10);
+            tableLayoutPanel9.ColumnCount--;
+            tableLayoutPanel9.ColumnStyles.RemoveAt(0);
+            tableLayoutPanel9.ColumnCount--;
+            tableLayoutPanel9.ColumnStyles.RemoveAt(1);
+            tableLayoutPanel9.ColumnCount--;
+            tableLayoutPanel9.ColumnStyles.RemoveAt(2);
+            tableLayoutPanel9.ColumnCount--;
+            tableLayoutPanel9.ColumnStyles.RemoveAt(3);
+            tableLayoutPanel9.ColumnCount--;
+            tableLayoutPanel9.ColumnStyles.RemoveAt(4);
+            tableLayoutPanel9.ColumnCount--;
+                            
+            tableLayoutPanel9.Controls.Clear();
+                            
+            tableLayoutPanel9.Controls.Add(pancreatinaPictureBox, 0, 0);
+            tableLayoutPanel9.Controls.Add(pancreatinaLabel, 0, 1);
+            tableLayoutPanel9.Controls.Add(NaOHPictureBox, 2, 0);
+            tableLayoutPanel9.Controls.Add(NaOHLabel, 2, 1);
+            tableLayoutPanel9.Controls.Add(trasvaseIntestinoPictureBox, 4, 0);
+            tableLayoutPanel9.Controls.Add(trasvaseIntestinoLabel, 4, 1);
+#endif
+
             Config.LoadConfig();
 
             control = new Control(this);
@@ -133,10 +176,12 @@ namespace Digestor_Suplente_y_Colon
                 RefreshPump(cultivoPictureBox, control.BombaCultivo.Status);
                 RefreshPump(HclPictureBox, control.BombaHClEstomago.Status);
                 RefreshPump(pepsinaPictureBox, control.BombaPepsina.Status);
+#if FULL_INST
                 if (control.Bomba_Lipasa != null && control.Bomba_Lipasa.Status)
                     RefreshPump(lipasaPictureBox, true);
                 else
                     RefreshPump(lipasaPictureBox, false);
+#endif
                 RefreshPump(trasvasePictureBox, control.BombaTrasvaseE_I.Status);
 
 
@@ -151,9 +196,10 @@ namespace Digestor_Suplente_y_Colon
                 UpdateActiveControl(labelControlActivoI, control?.MiControlPHIntestino);
                 RefreshPHControl(labelTipoControlI, control?.MiControlPHIntestino);
 
-
+#if FULL_INST
                 RefreshPump(biliar2PictureBox, control.Bomba_Extracto_Biliar2.Status);
                 RefreshPump(biliar4PictureBox, control.Bomba_Extracto_Biliar4.Status);
+#endif
                 RefreshPump(pancreatinaPictureBox, control.BombaPancreatinaIntestino.Status);
                 RefreshPump(NaOHPictureBox, control.BombaNaOHIntestino.Status);
                 RefreshPump(trasvaseIntestinoPictureBox, control.BombaEntrada.Status);
