@@ -522,24 +522,34 @@ namespace Digestor_Suplente_y_Colon
         
         public void checkTimeChange()
         {
-            // Obtenemos el tiempo en el que hay que aplicar la siguiente accion (Modo normal(false) o rapido(true) = en min o en seg)
-            if (Modo)
-                timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[executionAction].time + (int)timePaused.Elapsed.TotalSeconds));
-            else
-                timeNextAction = timeStartCiclo.Add(new TimeSpan(0, listActions[executionAction].time + (int)timePaused.Elapsed.TotalMinutes, 0));
-
-            if (TimeNow >= timeNextAction)
-            {                
-                recipeTracker.Update(listActions[executionAction].time, executionAction, NumeroCiclo);
-                executionAction++;
-                Acciones = executionAction.ToString();
-                // Ejecutamos las instrucciones de esta accion
-                convertAction(listActions[executionAction-1]);
+            if (executionAction >= listActions.Count)
+            {
+                // Fin del programa
+                Start_Colon = false;
+                MessageBox.Show("Fin del programa", "Alerta");
             }
             else
             {
-                recipeTracker.Update(NumeroPeriodo, executionAction, NumeroCiclo);
+                // Obtenemos el tiempo en el que hay que aplicar la siguiente accion (Modo normal(false) o rapido(true) = en min o en seg)
+                if (Modo)
+                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[executionAction].time + (int)timePaused.Elapsed.TotalSeconds));
+                else
+                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, listActions[executionAction].time + (int)timePaused.Elapsed.TotalMinutes, 0));
+
+                if (TimeNow >= timeNextAction)
+                {                
+                    recipeTracker.Update(listActions[executionAction].time, executionAction, NumeroCiclo);
+                    executionAction++;
+                    Acciones = executionAction.ToString();
+                    // Ejecutamos las instrucciones de esta accion
+                    convertAction(listActions[executionAction-1]);
+                }
+                else
+                {
+                    recipeTracker.Update(NumeroPeriodo, executionAction, NumeroCiclo);
+                }
             }
+
         }
         
         public void OnTimedEvent(object source, ElapsedEventArgs e)
