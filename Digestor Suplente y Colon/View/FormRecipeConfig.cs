@@ -25,13 +25,7 @@ namespace Digestor_Suplente_y_Colon
             Recipe = new Recipe();
 
             DCB = new ComboBox();
-//#if FULL_INST
-//            Config.Devices ConfigDevices = new Config.Devices();
-//#else
-            //Config.DevicesBase ConfigDevices = new Config.DevicesBase();
-//#endif
 
-            //DCB.Items.AddRange(Config.ConvertStructToObjectsClass(ConfigDevices));
             DCB.Items.AddRange(Config.ConvertStructToObjects(new Config.Devices()));
             ((DataGridViewComboBoxColumn)dataGridView1.Columns["Equipo"]).DataSource = DCB.Items;
 
