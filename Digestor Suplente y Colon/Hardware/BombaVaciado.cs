@@ -154,7 +154,7 @@ namespace Digestor_Suplente_y_Colon
             TurnDirection.SetDO(false);
         }
 
-        public void SetTimer(int time, bool fastMode)
+        public void SetTimer(double time, bool fastMode)
         {
             output_timing = ToMilliseconds(time, fastMode);
             oThreadBombaVaciado = new Thread(new ThreadStart(this.ActivateTimer));
@@ -196,10 +196,10 @@ namespace Digestor_Suplente_y_Colon
 
         }
 
-        private int ToMilliseconds(int timer, bool fastMode)
+        private int ToMilliseconds(double timer, bool fastMode)
         {
             timer *= fastMode ? 1000 : 1000 * 60;
-            return timer;
+            return Convert.ToInt32(timer);
         }
     }
 }
