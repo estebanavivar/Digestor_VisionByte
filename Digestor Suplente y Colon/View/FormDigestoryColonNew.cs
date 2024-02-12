@@ -128,7 +128,7 @@ namespace Digestor_Suplente_y_Colon
                     pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_play_80;
                 }
 
-                if (control.Modo)
+                if (control.FastMode)
                 {
                     pictureBoxMODO.Image = Properties.Resources.icons8_running_rabbit_80;
                 }
@@ -304,13 +304,17 @@ namespace Digestor_Suplente_y_Colon
         private void BlockInterface()
         {
             ControlBox = !ControlBox;
-            tabControl.Enabled = !tabControl.Enabled;
+            ((System.Windows.Forms.Control)tabControl.TabPages[0]).Enabled =
+                !((System.Windows.Forms.Control)tabControl.TabPages[0]).Enabled;
+            ((System.Windows.Forms.Control)tabControl.TabPages[1]).Enabled =
+                !((System.Windows.Forms.Control)tabControl.TabPages[1]).Enabled;
+
             pictureBoxSTARTSTOP.Enabled = !pictureBoxSTARTSTOP.Enabled;
             restartPictureBox.Enabled = !restartPictureBox.Enabled;
             pictureBoxMODO.Enabled = !pictureBoxMODO.Enabled;
             pictureBoxConfigurar.Enabled = !pictureBoxConfigurar.Enabled;
 
-            pictureBoxBloqueo.Image = tabControl.Enabled ?
+            pictureBoxBloqueo.Image = pictureBoxMODO.Enabled ?
                 Properties.Resources.icons8_padlock_240 :
                 Properties.Resources.icons8_lock_240;
         }
@@ -540,9 +544,14 @@ namespace Digestor_Suplente_y_Colon
 
                 if (clickCounter >= 3)
                 {
-                    string tempLocPdf = Path.Combine(Path.GetTempPath(), "dig_user_manual.pdf");
-                    File.WriteAllBytes(tempLocPdf, Properties.Resources.NextPM_User_Guide_v3_6);
-                    Process.Start(tempLocPdf);
+                    try
+                    {
+                        string tempLocPdf = Path.Combine(Path.GetTempPath(), "dig_user_manual.pdf");
+                        File.WriteAllBytes(tempLocPdf, Properties.Resources.NextPM_User_Guide_v3_6);
+                        Process.Start(tempLocPdf);
+                    }
+                    catch
+                    { }
                     clickCounter = 0;
                 }
             }

@@ -15,8 +15,8 @@ namespace Digestor_Suplente_y_Colon
             public const string BombaCultivo = "Bomba cultivo";
             public const string BombaHClEstomago = "Bomba HCl estómago";
             public const string BombaTrasvaseE_I = "Bomba trasvase E-I";
-            public const string BombaNaOHIntestino = "Bomba NaOH I.";
-            public const string BombaPancreatinaIntestino = "Bomba pancreatina I.";
+            public const string BombaNaOHIntestino = "Bomba NaOH I";
+            public const string BombaPancreatinaIntestino = "Bomba pancreatina I";
             public const string BombaPepsina = "Bomba pepsina";
             public const string BombaEntrada = "Bomba entrada";
             public const string Bomba0_1 = "Bomba 0-1";
@@ -30,10 +30,10 @@ namespace Digestor_Suplente_y_Colon
             public const string BombaExtractoBiliar4 = "Bomba extracto biliar 4";
             public const string BombaExtractoBiliar2 = "Bomba extracto biliar 2";
 #endif
-            public const string BombaVaciadoEstomago = "Bomba vaciado E.";
-            public const string BombaVaciadoIntestino = "Bomba vaciado I.";
-            public const string MiControlPHEstomago = "Control PH E.";
-            public const string MiControlPHIntestino = "Control PH I.";
+            public const string BombaVaciadoEstomago = "Bomba vaciado E";
+            public const string BombaVaciadoIntestino = "Bomba vaciado I";
+            public const string MiControlPHEstomago = "Control PH E";
+            public const string MiControlPHIntestino = "Control PH I";
             public const string MiControlPH0 = "Control PH0";
             public const string MiControlPH1 = "Control PH1";
             public const string MiControlPH2 = "Control PH2";

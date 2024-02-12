@@ -2,12 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using System.IO;
+using System.Globalization;
 
 namespace Digestor_Suplente_y_Colon
 {
     public partial class frmRecipeConfig : Form
     {
         public Recipe Recipe { get; set; }
+        private Logger RecipeLogger { get; set; }
+
 
         RecipesManager recipeManager = new RecipesManager();
         public Control control;
@@ -23,6 +26,7 @@ namespace Digestor_Suplente_y_Colon
             InitializeComponent();
 
             Recipe = new Recipe();
+            RecipeLogger = new Logger(@"C:\AINIA\Logs", "RecipeLogger", new string[] {"Date", "Filename", "Title", "Instruction", "Row"});
 
             DCB = new ComboBox();
 
@@ -111,7 +115,7 @@ namespace Digestor_Suplente_y_Colon
             }
 
             textBoxID.Text = Recipe.Actions[selected].ID.ToString();
-            textBoxTime.Text = Recipe.Actions[selected].time.ToString();
+            textBoxTime.Text = Recipe.Actions[selected].time.ToString(CultureInfo.InvariantCulture);
         }
 
         private void UpdateComboboxActions(int selectedIndex)
@@ -125,13 +129,18 @@ namespace Digestor_Suplente_y_Colon
         {
             try
             {
+                if (Recipe == null)
+                {
+                    return;
+                }
+                Recipe.Title = textBoxTitulo.Text;
+                
                 Action actionModify = new Action();
                 List<Instruction> instructions = new List<Instruction>();
 
-                Recipe.Title = textBoxTitulo.Text;
 
                 actionModify.ID = int.Parse(textBoxID.Text);
-                actionModify.time = int.Parse(textBoxTime.Text);
+                actionModify.time = Double.Parse(textBoxTime.Text, CultureInfo.InvariantCulture);
 
                 int i = 0;
                 foreach (DataGridViewRow row in dataGridView1.Rows)
@@ -250,7 +259,7 @@ namespace Digestor_Suplente_y_Colon
         {
             int selectedIndex = comboBoxActions.SelectedIndex;
             int actionId = selectedIndex + 2;
-            int time = Recipe.Actions[selectedIndex].time + 1;
+            double time = Recipe.Actions[selectedIndex].time + 1;
 
             Recipe.Actions.Insert(selectedIndex + 1, new Action(actionId, time, new List<Instruction>()));
             UpdateListActionsIDs();
@@ -345,6 +354,71 @@ namespace Digestor_Suplente_y_Colon
         private void textBoxTime_TextChanged(object sender, EventArgs e)
         {
             ModifyTextBox();
+        }
+
+        private void dataGridView1_DataError(object sender, DataGridViewDataErrorEventArgs e)
+        {
+            RecipeLogger.AppendLineaRegistro(new string[] { DateTime.Now.ToString(), labelFilename.Text, Recipe.Title, textBoxID.Text, e.RowIndex.ToString() });
+        }
+
+        private void dataGridView1_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
+        {
+            e.Control.KeyPress -= new KeyPressEventHandler(Column1_KeyPress);
+            if (dataGridView1.CurrentCell.ColumnIndex == 2) //Desired Column
+            {
+                TextBox tb = e.Control as TextBox;
+                if (tb != null)
+                {
+                    tb.KeyPress += new KeyPressEventHandler(Column1_KeyPress);
+                }
+            }
+        }
+
+        private void Column1_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && e.KeyChar != '.')
+            {
+                e.Handled = true;
+            }
+
+            if (e.KeyChar == '.')
+            {
+                if ((sender as TextBox).Text.IndexOf('.') > -1)
+                    e.Handled = true;
+            }
+        }
+
+        private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.ColumnIndex == 2)
+            {
+                switch (dataGridView1.CurrentRow.Cells[1].FormattedValue)
+                {
+                    case Config.Actions.Set:
+                    case Config.Actions.SetCaudal:
+                    case Config.Actions.Timer:
+                        dataGridView1.CurrentRow.Cells[2].ReadOnly = false;
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+
+        private void textBoxTime_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) &&
+            (e.KeyChar != '.'))
+            {
+                e.Handled = true;
+            }
+
+            // only allow one decimal point
+            if (e.KeyChar == '.')
+            {
+                if ((sender as TextBox).Text.IndexOf('.') > -1)
+                    e.Handled = true;
+            }
         }
     }
 }

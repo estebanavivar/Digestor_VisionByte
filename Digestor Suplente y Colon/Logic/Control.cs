@@ -18,11 +18,11 @@ namespace Digestor_Suplente_y_Colon
         bool Simulacion = true;
         
         public bool AdultoNiño = true;                          //Modo adulto=true. Modo niño=false;
-        public bool Modo = true;                                //Modo rápido true. Modo normal false
+        public bool FastMode = true;                                //Modo rápido true. Modo normal false
         int executionAction = 0;                                     //Al iniciar o acbar ciclo set a 0 (empieza por la uno)
         public string Acciones = "0";                           //string para almacenar el segundo/minuto de las acciones realizadas
         public int MuestrasRefresco = 0;                             //Variable contador para visualización de gráficas en refresco
-        public int NumeroPeriodo = 0;                           //Numero de periodos de muestreo
+        public double NumeroPeriodo = 0;                           //Numero de periodos de muestreo
         public int NumeroCiclo = 0;                             //Número de ciclo del proceso (1 ciclo cada 8 horas)
         List<Action> listActions = new List<Action>();
         public string recipeTitle = "No seleccionado";
@@ -295,7 +295,7 @@ namespace Digestor_Suplente_y_Colon
         {
             // Accion de la bombaEstomago y traduccion del resto de instrucciones ON/OFF Caudal Sentido...
             if (instruction.action == Config.Actions.Timer)
-                bombaONOFF.SetTimer(Convert.ToInt32(instruction.value), Modo); //Temporización bomba alimentación
+                bombaONOFF.SetTimer(Double.Parse(instruction.value, System.Globalization.CultureInfo.InvariantCulture), FastMode); //Temporización bomba alimentación
             else if (instruction.action == Config.Actions.Start)
             {
                 bombaONOFF.SetDO(true);
@@ -323,7 +323,7 @@ namespace Digestor_Suplente_y_Colon
             }
             else if (instruction.action == Config.Actions.Timer)
             {
-                bombaCaudal.SetTimer(Convert.ToInt32(instruction.value), Modo); //Temporización bomba alimentación
+                bombaCaudal.SetTimer(Double.Parse(instruction.value, System.Globalization.CultureInfo.InvariantCulture), FastMode); //Temporización bomba alimentación
                 bombaTension.SetDO(true);
             }
         }
@@ -527,24 +527,37 @@ namespace Digestor_Suplente_y_Colon
         
         public void checkTimeChange()
         {
-            // Obtenemos el tiempo en el que hay que aplicar la siguiente accion (Modo normal(false) o rapido(true) = en min o en seg)
-            if (Modo)
-                timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[executionAction].time + (int)timePaused.Elapsed.TotalSeconds));
-            else
-                timeNextAction = timeStartCiclo.Add(new TimeSpan(0, listActions[executionAction].time + (int)timePaused.Elapsed.TotalMinutes, 0));
-
-            if (TimeNow >= timeNextAction)
-            {                
-                recipeTracker.Update(listActions[executionAction].time, executionAction, NumeroCiclo);
-                executionAction++;
-                Acciones = executionAction.ToString();
-                // Ejecutamos las instrucciones de esta accion
-                convertAction(listActions[executionAction-1]);
+            if (executionAction >= listActions.Count)
+            {
+                // Fin del programa
+                Start_Colon = false;
+                MessageBox.Show("Fin del programa", "Alerta");
             }
             else
             {
-                recipeTracker.Update(NumeroPeriodo, executionAction, NumeroCiclo);
+                // Obtenemos el tiempo en el que hay que aplicar la siguiente accion (Modo normal(false) o rapido(true) = en min o en seg)
+                if (FastMode)
+                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, (int)(listActions[executionAction].time + (int)timePaused.Elapsed.TotalSeconds)));
+                else
+                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, (int)(listActions[executionAction].time * 60 + (int)timePaused.Elapsed.TotalSeconds)));
+
+                if (TimeNow >= timeNextAction)
+                {         
+                    double time = listActions[executionAction].time;
+                    if (!FastMode)
+                        time *= 60;
+                    recipeTracker.Update(time, executionAction, NumeroCiclo);
+                    executionAction++;
+                    Acciones = executionAction.ToString();
+                    // Ejecutamos las instrucciones de esta accion
+                    convertAction(listActions[executionAction-1]);
+                }
+                else
+                {
+                    recipeTracker.Update(NumeroPeriodo, executionAction, NumeroCiclo);
+                }
             }
+
         }
         
         public void OnTimedEvent(object source, ElapsedEventArgs e)
@@ -683,10 +696,10 @@ namespace Digestor_Suplente_y_Colon
             timePaused.Reset();
 
             timeStartCiclo = TimeNow;
-            if (Modo)
-                timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[listActions.Count - 1].time));
+            if (FastMode)
+                timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, 0, (int)listActions[listActions.Count - 1].time));
             else
-                timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, listActions[listActions.Count - 1].time, 0));
+                timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, 0, (int)(listActions[listActions.Count - 1].time * 60)));
         }
 
         public void StopEstomago()                     //Para los objetos del estómago
@@ -908,7 +921,7 @@ namespace Digestor_Suplente_y_Colon
                             recipeTitle = recipeTracker.Name;
                             executionAction = recipeTracker.CurrentAction;
                             NumeroCiclo = recipeTracker.CycleNumber;
-                            NumeroPeriodo = recipeTracker.Time;
+                            NumeroPeriodo = recipeTracker.TimeInSeconds;
                             RefreshGuiGeneral();
                             ResumeAbortedColon();
                         }
@@ -927,7 +940,7 @@ namespace Digestor_Suplente_y_Colon
                 recipeTitle = recipeTracker.Name;
                 executionAction = recipeTracker.CurrentAction;
                 NumeroCiclo = recipeTracker.CycleNumber;
-                NumeroPeriodo = recipeTracker.Time;
+                NumeroPeriodo = recipeTracker.TimeInSeconds;
                 RefreshGuiGeneral();
                 StartColon(resume: true);
                 MessageBox.Show("Proceso reanudado");
@@ -937,19 +950,19 @@ namespace Digestor_Suplente_y_Colon
         private void ResumeAbortedColon()
         {
             TimeNow = DateTime.UtcNow;
-            timeStart = TimeNow.Subtract(new TimeSpan(0, 0, recipeTracker.Time));
-            timeStartCiclo = TimeNow.Subtract(new TimeSpan(0, 0, recipeTracker.Time));
+            timeStart = TimeNow.Subtract(new TimeSpan(0, 0, (int)recipeTracker.TimeInSeconds));
+            timeStartCiclo = TimeNow.Subtract(new TimeSpan(0, 0, (int)recipeTracker.TimeInSeconds));
             Acciones = executionAction.ToString();
 
-            if (Modo)
+            if (FastMode)
             {
-                timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[executionAction].time - recipeTracker.Time));
-                timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[listActions.Count - 1].time - recipeTracker.Time));
+                timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, (int)(listActions[executionAction].time - recipeTracker.TimeInSeconds)));
+                timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, 0, (int)(listActions[listActions.Count - 1].time - recipeTracker.TimeInSeconds)));
             }
             else
             {
-                timeNextAction = timeStartCiclo.Add(new TimeSpan(0, listActions[executionAction].time - recipeTracker.Time, 0));
-                timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, listActions[listActions.Count - 1].time - recipeTracker.Time, 0));
+                timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, (int)(listActions[executionAction].time * 60 - recipeTracker.TimeInSeconds)));
+                timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, 0, (int)(listActions[listActions.Count - 1].time * 60 - recipeTracker.TimeInSeconds)));
             }
 
             LoggerDigestorSuplente = new Logger(System.Environment.CurrentDirectory, "LogDigestorSuplente", FieldsDigestorSuplente);
@@ -963,15 +976,15 @@ namespace Digestor_Suplente_y_Colon
         {
             if (resume) //TODO: Revisar esto, no sé si son minutos o segundos
             {
-                if (Modo)
+                if (FastMode)
                 {
-                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[executionAction].time + (int)timePaused.Elapsed.TotalSeconds));
-                    timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[listActions.Count - 1].time + (int)timePaused.Elapsed.TotalSeconds));
+                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, (int)(listActions[executionAction].time + timePaused.Elapsed.TotalSeconds)));
+                    timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, 0, (int)(listActions[listActions.Count - 1].time + timePaused.Elapsed.TotalSeconds)));
                 }
                 else
                 {
-                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, listActions[executionAction].time + (int)timePaused.Elapsed.TotalMinutes, 0));
-                    timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, listActions[listActions.Count - 1].time + (int)timePaused.Elapsed.TotalMinutes, 0));
+                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, (int)(listActions[executionAction].time * 60 + timePaused.Elapsed.TotalSeconds)));
+                    timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, 0, (int)(listActions[listActions.Count - 1].time * 60 + timePaused.Elapsed.TotalSeconds)));
                 }
             }
             else
@@ -979,15 +992,15 @@ namespace Digestor_Suplente_y_Colon
                 TimeNow = DateTime.UtcNow;
                 timeStart = TimeNow;
                 timeStartCiclo = TimeNow;
-                if (Modo)
+                if (FastMode)
                 {
-                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[executionAction].time));
-                    timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, 0, listActions[listActions.Count - 1].time));
+                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, (int)listActions[executionAction].time));
+                    timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, 0, (int)listActions[listActions.Count - 1].time));
                 }
                 else
                 {
-                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, listActions[executionAction].time, 0));
-                    timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, listActions[listActions.Count - 1].time, 0));
+                    timeNextAction = timeStartCiclo.Add(new TimeSpan(0, 0, (int)(listActions[executionAction].time * 60)));
+                    timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, 0, (int)(listActions[listActions.Count - 1].time * 60)));
                 }
             }
 
@@ -1040,7 +1053,7 @@ namespace Digestor_Suplente_y_Colon
         public void buttonMODO_Click()
         {
             if(Start_Colon == false && Pause_Colon == false)
-                Modo = !Modo;
+                FastMode = !FastMode;
             else
                 MessageBox.Show("Proceso en ejecución");
         }
