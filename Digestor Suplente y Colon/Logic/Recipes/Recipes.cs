@@ -22,7 +22,7 @@ namespace Digestor_Suplente_y_Colon
     public class Action
     {
         public int ID { get; set; }
-        public int time { get; set; }
+        public double time { get; set; }
 
         // Lista de acciones en cada accion ¿string?
         public List<Instruction> instructions;
@@ -30,7 +30,7 @@ namespace Digestor_Suplente_y_Colon
         public Action()
         {}
 
-        public Action(int id, int Time, List<Instruction> Instructions)
+        public Action(int id, double Time, List<Instruction> Instructions)
         {
             ID = id;
             time = Time;
@@ -59,7 +59,7 @@ namespace Digestor_Suplente_y_Colon
 
     public class RecipeTracker
     {
-        public int Time;
+        public double TimeInSeconds;
         public string Name;
         public List<Action> Actions;
         public int CurrentAction;
@@ -70,7 +70,7 @@ namespace Digestor_Suplente_y_Colon
 
         public RecipeTracker(int time, string name, List<Action> actions, int currentAction, int cycle, bool newTrial = false)
         {
-            Time = time;
+            TimeInSeconds = time;
             Name = name;
             Actions = actions;
             CurrentAction = currentAction;
@@ -79,9 +79,9 @@ namespace Digestor_Suplente_y_Colon
                 ResetTracker();
         }
 
-        public void Update(int time, int currentAction, int cycle)
+        public void Update(double time, int currentAction, int cycle)
         {
-            Time = time;
+            TimeInSeconds = time;
             CurrentAction = currentAction;
             CycleNumber = cycle;
             UpdateTracker();

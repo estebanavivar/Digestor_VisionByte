@@ -14,7 +14,6 @@ namespace Digestor_Suplente_y_Colon
 
         public Recipe LoadJSON(string tempJSON)
         {
-            List<Action> actions = new List<Action>();
             JObject jObject = JObject.Parse(File.ReadAllText(tempJSON));
 
             return jObject.ToObject<Recipe>();
