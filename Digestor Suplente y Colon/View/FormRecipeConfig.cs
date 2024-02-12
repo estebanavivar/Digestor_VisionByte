@@ -358,5 +358,49 @@ namespace Digestor_Suplente_y_Colon
         {
             RecipeLogger.AppendLineaRegistro(new string[] { DateTime.Now.ToString(), labelFilename.Text, Recipe.Title, textBoxID.Text, e.RowIndex.ToString() });
         }
+
+        private void dataGridView1_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
+        {
+            e.Control.KeyPress -= new KeyPressEventHandler(Column1_KeyPress);
+            if (dataGridView1.CurrentCell.ColumnIndex == 2) //Desired Column
+            {
+                TextBox tb = e.Control as TextBox;
+                if (tb != null)
+                {
+                    tb.KeyPress += new KeyPressEventHandler(Column1_KeyPress);
+                }
+            }
+        }
+
+        private void Column1_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && e.KeyChar != '.' && e.KeyChar != ',')
+            {
+                e.Handled = true;
+            }
+
+            if (e.KeyChar == '.' || e.KeyChar == ',')
+            {
+                if ((sender as TextBox).Text.IndexOf('.') > -1 || (sender as TextBox).Text.IndexOf(',') > -1)
+                    e.Handled = true;
+            }
+        }
+
+        private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.ColumnIndex == 2)
+            {
+                switch (dataGridView1.CurrentRow.Cells[1].FormattedValue)
+                {
+                    case Config.Actions.Set:
+                    case Config.Actions.SetCaudal:
+                    case Config.Actions.Timer:
+                        dataGridView1.CurrentRow.Cells[2].ReadOnly = false;
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
     }
 }
