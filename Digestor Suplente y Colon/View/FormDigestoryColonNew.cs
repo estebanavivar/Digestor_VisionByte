@@ -85,7 +85,7 @@ namespace Digestor_Suplente_y_Colon
                     pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_play_80;
                 }
 
-                if (control.Modo)
+                if (control.FastMode)
                 {
                     pictureBoxMODO.Image = Properties.Resources.icons8_running_rabbit_80;
                 }

@@ -396,6 +396,7 @@
             this.textBoxTime.Size = new System.Drawing.Size(79, 26);
             this.textBoxTime.TabIndex = 3;
             this.textBoxTime.TextChanged += new System.EventHandler(this.textBoxTime_TextChanged);
+            this.textBoxTime.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.textBoxTime_KeyPress);
             // 
             // tableLayoutPanel12
             // 

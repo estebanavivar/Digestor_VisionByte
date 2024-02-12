@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using System.IO;
+using System.Globalization;
 
 namespace Digestor_Suplente_y_Colon
 {
@@ -113,7 +114,7 @@ namespace Digestor_Suplente_y_Colon
             }
 
             textBoxID.Text = Recipe.Actions[selected].ID.ToString();
-            textBoxTime.Text = Recipe.Actions[selected].time.ToString();
+            textBoxTime.Text = Recipe.Actions[selected].time.ToString(CultureInfo.InvariantCulture);
         }
 
         private void UpdateComboboxActions(int selectedIndex)
@@ -138,7 +139,7 @@ namespace Digestor_Suplente_y_Colon
 
 
                 actionModify.ID = int.Parse(textBoxID.Text);
-                actionModify.time = int.Parse(textBoxTime.Text);
+                actionModify.time = Double.Parse(textBoxTime.Text, CultureInfo.InvariantCulture);
 
                 int i = 0;
                 foreach (DataGridViewRow row in dataGridView1.Rows)
@@ -257,7 +258,7 @@ namespace Digestor_Suplente_y_Colon
         {
             int selectedIndex = comboBoxActions.SelectedIndex;
             int actionId = selectedIndex + 2;
-            int time = Recipe.Actions[selectedIndex].time + 1;
+            double time = Recipe.Actions[selectedIndex].time + 1;
 
             Recipe.Actions.Insert(selectedIndex + 1, new Action(actionId, time, new List<Instruction>()));
             UpdateListActionsIDs();
@@ -374,14 +375,14 @@ namespace Digestor_Suplente_y_Colon
 
         private void Column1_KeyPress(object sender, KeyPressEventArgs e)
         {
-            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && e.KeyChar != '.' && e.KeyChar != ',')
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && e.KeyChar != '.')
             {
                 e.Handled = true;
             }
 
-            if (e.KeyChar == '.' || e.KeyChar == ',')
+            if (e.KeyChar == '.')
             {
-                if ((sender as TextBox).Text.IndexOf('.') > -1 || (sender as TextBox).Text.IndexOf(',') > -1)
+                if ((sender as TextBox).Text.IndexOf('.') > -1)
                     e.Handled = true;
             }
         }
@@ -400,6 +401,22 @@ namespace Digestor_Suplente_y_Colon
                     default:
                         break;
                 }
+            }
+        }
+
+        private void textBoxTime_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) &&
+            (e.KeyChar != '.'))
+            {
+                e.Handled = true;
+            }
+
+            // only allow one decimal point
+            if (e.KeyChar == '.')
+            {
+                if ((sender as TextBox).Text.IndexOf('.') > -1)
+                    e.Handled = true;
             }
         }
     }
