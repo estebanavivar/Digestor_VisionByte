@@ -7,8 +7,8 @@
       <Conexion name="Bomba HCl estómago" simulacion="false" ni_device="1" port="0" line="4" />
       <Conexion name="Bomba pepsina" simulacion="false" ni_device="1" port="1" line="7" />
       <Conexion name="Bomba trasvase E-I" simulacion="false" ni_device="1" port="0" line="5" />
-      <Conexion name="Bomba NaOH I." simulacion="false" ni_device="1" port="0" line="6" />
-      <Conexion name="Bomba pancreatina I." simulacion="false" ni_device="1" port="0" line="7" />
+      <Conexion name="Bomba NaOH I" simulacion="false" ni_device="1" port="0" line="6" />
+      <Conexion name="Bomba pancreatina I" simulacion="false" ni_device="1" port="0" line="7" />
       <Conexion name="Bomba entrada" simulacion="false" ni_device="1" port="0" line="3" />
       <Conexion name="Bomba lipasa" simulacion="false" ni_device="1" port="2" line="5" />
       <Conexion name="Bomba extracto biliar 2" simulacion="false" ni_device="1" port="2" line="7" />
@@ -16,13 +16,13 @@
       <Conexion name="Vaciado estomago Auto-Manual" simulacion="false" ni_device="1" port="2" line="0" />
       <Conexion name="Vaciado estomago Stop-Start" simulacion="false" ni_device="1" port="2" line="1" />
       <Conexion name="Vaciado estomago Sentido-Giro" simulacion="true" ni_device="1" port="2" line="1" />
-      <Conexion name="Bomba vaciado E." simulacion="false" ni_device="1" port="0" line="0" />
-      <Calibracion name="Bomba vaciado E." mrpm="1.008" nrpm="-0.1208" mcaudal="0.8" ncaudal="0.0076" />
+      <Conexion name="Bomba vaciado E" simulacion="false" ni_device="1" port="0" line="0" />
+      <Calibracion name="Bomba vaciado E" mrpm="1.008" nrpm="-0.1208" mcaudal="0.8" ncaudal="0.0076" />
       <Conexion name="Vaciado intestino Auto-Manual" simulacion="false" ni_device="1" port="2" line="3" />
       <Conexion name="Vaciado intestino Stop-Start" simulacion="false" ni_device="1" port="2" line="4" />
       <Conexion name="Vaciado intestino Sentido-Giro" simulacion="true" ni_device="1" port="2" line="4" />
-      <Conexion name="Bomba vaciado I." simulacion="false" ni_device="1" port="0" line="1" />
-      <Calibracion name="Bomba vaciado I." mrpm="1.0134" nrpm="-0.1295" mcaudal="0.7492" ncaudal="0.0116" />
+      <Conexion name="Bomba vaciado I" simulacion="false" ni_device="1" port="0" line="1" />
+      <Calibracion name="Bomba vaciado I" mrpm="1.0134" nrpm="-0.1295" mcaudal="0.7492" ncaudal="0.0116" />
     </Digestor>
     <Colon>
       <Conexion name="Bomba entrada" simulacion="false" ni_device="1" port="1" line="0" />
