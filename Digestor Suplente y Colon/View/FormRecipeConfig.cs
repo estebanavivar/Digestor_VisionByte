@@ -29,6 +29,7 @@ namespace Digestor_Suplente_y_Colon
             RecipeLogger = new Logger(@"C:\AINIA\Logs", "RecipeLogger", new string[] {"Date", "Filename", "Title", "Instruction", "Row"});
 
             DCB = new ComboBox();
+
             DCB.Items.AddRange(Config.ConvertStructToObjects(new Config.Devices()));
             ((DataGridViewComboBoxColumn)dataGridView1.Columns["Equipo"]).DataSource = DCB.Items;
 

@@ -132,11 +132,9 @@ namespace Digestor_Suplente_y_Colon
                     case Config.Devices.BombaPepsina:
                         BombaPepsina = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
+#if FULL_INST
                     case Config.Devices.BombaLipasa:
                         Bomba_Lipasa = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
-                        break;
-                    case Config.Devices.BombaTrasvaseE_I:
-                        BombaTrasvaseE_I = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
                     case Config.Devices.BombaExtractoBiliar4:
                         Bomba_Extracto_Biliar4 = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
@@ -144,6 +142,11 @@ namespace Digestor_Suplente_y_Colon
                     case Config.Devices.BombaExtractoBiliar2:
                         Bomba_Extracto_Biliar2 = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
+#endif
+                    case Config.Devices.BombaTrasvaseE_I:
+                        BombaTrasvaseE_I = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
+                        break;
+                   
                     case Config.Devices.BombaPancreatinaIntestino:
                         BombaPancreatinaIntestino = new NIDO(conexionNI.name, conexionNI.simulacion || Simulacion, conexionNI.ni_device, conexionNI.port, conexionNI.line);
                         break;
@@ -441,6 +444,7 @@ namespace Digestor_Suplente_y_Colon
                     case Config.Devices.BombaPH2:
                         controlBombaONOFF(BombaPH2, instruction);
                         break;
+#if FULL_INST
                     case Config.Devices.BombaLipasa:
                         controlBombaONOFF(Bomba_Lipasa, instruction);
                         break;
@@ -450,6 +454,7 @@ namespace Digestor_Suplente_y_Colon
                     case Config.Devices.BombaExtractoBiliar2:
                         controlBombaONOFF(Bomba_Extracto_Biliar2, instruction);
                         break;
+#endif
                     case Config.Devices.BombaVaciadoEstomago:
                         controlBombaCaudal(Bomba_Vaciado_Estomago, BombaTrasvaseE_I, instruction);
                         break;
@@ -566,7 +571,7 @@ namespace Digestor_Suplente_y_Colon
 
                 checkTimeChange();
 
-                #region REGISTRO DEL DIGESTOR
+#region REGISTRO DEL DIGESTOR
 
                 RegistroDigestorSuplenteT[0] = NumeroPeriodo.ToString();
                 RegistroDigestorSuplenteT[1] = Convert.ToInt16(BombaCultivo.GetDO()).ToString();
@@ -592,9 +597,9 @@ namespace Digestor_Suplente_y_Colon
                     Console.WriteLine("LoggerDigestorSuplente NO instanciado aún");
                 }
 
-                #endregion
+#endregion
 
-                #region REGISTRO DEL COLON
+#region REGISTRO DEL COLON
 
                 RegistroColonT[0] = NumeroPeriodo.ToString();
                 RegistroColonT[1] = Convert.ToInt16(BombaEntrada.GetDO()).ToString();
@@ -626,7 +631,7 @@ namespace Digestor_Suplente_y_Colon
                     Console.WriteLine("LoggerColon NO instanciado aún");
                 }
 
-                #endregion
+#endregion
 
                 Console.WriteLine();
                 Console.WriteLine();
@@ -641,7 +646,7 @@ namespace Digestor_Suplente_y_Colon
             MuestrasRefresco = MuestrasRefresco + 1;
             Console.WriteLine("TIMER REFRESCO");
 
-            #region LECTURA DE PHMETROS Y SENSORES DE NIVEL
+#region LECTURA DE PHMETROS Y SENSORES DE NIVEL
 
             PHmetroEstomago.ReadSensorPH();
             PHmetroIntestino.ReadSensorPH();
@@ -653,7 +658,7 @@ namespace Digestor_Suplente_y_Colon
             SensorNivel1.ReadDI();
             SensorNivel2.ReadDI();
 
-            #endregion
+#endregion
 
             RefreshGuiGeneral();
             RefreshGuiColon();
@@ -823,6 +828,9 @@ namespace Digestor_Suplente_y_Colon
             BombaCultivo.Dispose();
             BombaPepsina.Dispose();
             BombaHClEstomago.Dispose();
+#if FULL_INST
+            Bomba_Lipasa.Dispose();
+#endif
         }
 
         public void DisposeIntestino()                 //Dispose de los objetos del intestino
@@ -830,8 +838,10 @@ namespace Digestor_Suplente_y_Colon
             MiControlPHIntestino.Dispose();
 
             BombaTrasvaseE_I.Dispose();
+#if FULL_INST
             Bomba_Extracto_Biliar2.Dispose();
             Bomba_Extracto_Biliar4.Dispose();
+#endif
             BombaPancreatinaIntestino.Dispose();
             BombaNaOHIntestino.Dispose();
         }

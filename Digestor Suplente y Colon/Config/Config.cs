@@ -25,9 +25,11 @@ namespace Digestor_Suplente_y_Colon
             public const string BombaPH0 = "Bomba PH0";
             public const string BombaPH1 = "Bomba PH1";
             public const string BombaPH2 = "Bomba PH2";
+#if FULL_INST
             public const string BombaLipasa = "Bomba lipasa";
             public const string BombaExtractoBiliar4 = "Bomba extracto biliar 4";
             public const string BombaExtractoBiliar2 = "Bomba extracto biliar 2";
+#endif
             public const string BombaVaciadoEstomago = "Bomba vaciado E";
             public const string BombaVaciadoIntestino = "Bomba vaciado I";
             public const string MiControlPHEstomago = "Control PH E";
@@ -43,7 +45,10 @@ namespace Digestor_Suplente_y_Colon
             public const string STOP_INTESTINO = "Parada Intestino";
             public const string STOP_COLON = "Parada colon";
             public const string STOP_SISTEMA = "Parada del sistema";
+
+
         }
+        
 
         public struct DevicesActions
         {
@@ -93,6 +98,7 @@ namespace Digestor_Suplente_y_Colon
 
             return objects;
         }
+              
 
         public static void UpdateAppSettings(string theKey, string theValue)
         {
