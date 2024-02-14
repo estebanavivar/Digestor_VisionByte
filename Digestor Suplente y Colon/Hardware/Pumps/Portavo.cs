@@ -4,57 +4,27 @@ using System.Runtime.InteropServices;
 
 namespace Digestor_Suplente_y_Colon
 {
-    public class Portavo
+    public static class Portavo
     {
-        byte handledev = 0;
-        byte handledevs = 0;
-        byte statusReading = 0;
-        byte[] address = new byte[16];
-        byte[] sernoList = new byte[170];
-        byte[] reading = new byte[8];
-        public string SN;
-        public double PH;                                       //Último PH leido
-        public double TemperaturaPhmetro;                       //Última Temperaturaleida 
-        string[] Fields = new string[] { "Fecha", "Serial Number", "Excepcion" };
-        Logger PHMetroLogger;
-
-        byte sizeout = 0;
-
+        private static byte handledevs = 0;
+        private static byte[] sernoList = new byte[170];
 
         [DllImport("portavo.dll", EntryPoint = "PortavoInitDll", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
         public static extern void PortavoInitDll();
         [DllImport("portavo.dll", EntryPoint = "PortavoGetNumDevices", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
         public static extern int PortavoGetNumDevices();
-        [DllImport("portavo.dll", EntryPoint = "PortavoConnect", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
-        public static unsafe extern byte PortavoConnect(string str);
         [DllImport("portavo.dll", EntryPoint = "PortavoSetTimingParam", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
         public static extern void PortavoSetTimingParam(ushort to, byte trial);
         [DllImport("portavo.dll", EntryPoint = "PortavoGetSernoList", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
         public static unsafe extern byte PortavoGetSernoList(byte* aux);
-        [DllImport("portavo.dll", EntryPoint = "PortavoDisconnect", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
-        public static unsafe extern byte PortavoDisconnect(byte handledev);
-        [DllImport("portavo.dll", EntryPoint = "PortavoReadWrite", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
-        public static unsafe extern byte PortavoReadWrite(byte handledev, byte slot, byte index, byte access, string dataIn, byte sizeIn, byte* dataOut, byte* sizeOut);
 
-        public Portavo(string SerialNumber)
+        public static unsafe void Init()
         {
-            SN = SerialNumber;
-            PHMetroLogger = new Logger(@"C:\AINIA\Logs", "PHMetro_" + SN, Fields);
             PortavoInitDll();
             PortavoSetTimingParam(100, 1);
         }
 
-
-        public int Conectar()
-        {
-             handledev = PortavoConnect(SN + "          ");
-        if (handledev < 101)
-            return 1;
-        else
-            return 0;
-        }
-
-        public unsafe void DetectSensors()
+        public static unsafe void DetectSensors()
         {
             string texto = "";
             fixed (byte* aux = &sernoList[0])
@@ -65,6 +35,48 @@ namespace Digestor_Suplente_y_Colon
             {
                 texto += Encoding.UTF8.GetString(sernoList, (i - 1) * 17, 7) + "\n";
             }
+        }
+
+        public static unsafe int GetNumDevices()
+        {
+            return PortavoGetNumDevices();
+        }
+    }
+
+    public class PortavoDevice
+    {
+        byte handledev = 0;
+        byte statusReading = 0;
+        byte[] reading = new byte[8];
+        public string SN;
+        public double PH;                                       //Último PH leido
+        public double TemperaturaPhmetro;                       //Última Temperaturaleida 
+        string[] Fields = new string[] { "Fecha", "Serial Number", "Excepcion" };
+        Logger PHMetroLogger;
+
+        byte sizeout = 0;
+        
+        [DllImport("portavo.dll", EntryPoint = "PortavoConnect", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+        public static unsafe extern byte PortavoConnect(string str);
+        [DllImport("portavo.dll", EntryPoint = "PortavoDisconnect", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+        public static unsafe extern byte PortavoDisconnect(byte handledev);
+        [DllImport("portavo.dll", EntryPoint = "PortavoReadWrite", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+        public static unsafe extern byte PortavoReadWrite(byte handledev, byte slot, byte index, byte access, string dataIn, byte sizeIn, byte* dataOut, byte* sizeOut);
+
+        public PortavoDevice(string SerialNumber)
+        {
+            SN = SerialNumber;
+            PHMetroLogger = new Logger(@"C:\AINIA\Logs", "PHMetro_" + SN, Fields);
+            Conectar();
+        }
+
+        public int Conectar()
+        {
+             handledev = PortavoConnect(SN + "          ");
+        if (handledev < 101)
+            return 1;
+        else
+            return 0;
         }
 
         public void Desconectar()
@@ -137,8 +149,6 @@ namespace Digestor_Suplente_y_Colon
                         }
                     }
                 }
-            
-
         }
         
         public void Restart()

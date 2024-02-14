@@ -16,7 +16,7 @@ namespace Digestor_Suplente_y_Colon
 
         Thread ControlPHEstomagoThread;         //Thread con bucle de control de PH
         NIDO SalidaDigital;                     //Salida digital de control
-        Portavo Phmetro;                   //Entrada analógica de sensor
+        PortavoDevice Phmetro;                   //Entrada analógica de sensor
         //Phmetro Phmetro;                   //Entrada analógica de sensor
         int Ts;                                 //Periodo de muestreo del control
         public double PHref;                           //Ph de referencia para el controle
@@ -25,7 +25,7 @@ namespace Digestor_Suplente_y_Colon
         public bool ControlAcido;               //Control ácido(true) o básico (false)
                                                 //public double PH;                       //úLtimo PH leido
 
-        public PHMeterController(NIDO SalidaDigital_, Portavo Phmetro_, int Ts_, double PHref_, bool TipoControl)
+        public PHMeterController(NIDO SalidaDigital_, PortavoDevice Phmetro_, int Ts_, double PHref_, bool TipoControl)
         {
             ControlAcido = TipoControl;
             SalidaDigital = SalidaDigital_;
