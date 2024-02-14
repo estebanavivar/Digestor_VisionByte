@@ -37,7 +37,7 @@ namespace Digestor_Suplente_y_Colon
         public DateTime timeStartCiclo;
         public DateTime timeNextAction;
         public DateTime timeFinCiclo;        
-        System.Timers.Timer TimerT2 = new System.Timers.Timer(500);      
+        public System.Timers.Timer TimerT2 = new System.Timers.Timer(500);      
 
         //Logger Digestor Suplente
         Logger LoggerDigestorSuplente;                     //Objeto logger digestor Suplente
@@ -348,33 +348,33 @@ namespace Digestor_Suplente_y_Colon
         public void RestartStomachPHMeter()
         {
             PHmetroEstomago.SN = Properties.Settings.Default.ControlPHE.ToString();
-            PHmetroEstomago.Restart();
+            PHmetroEstomago.Conectar();
             MiControlPHEstomago = new PHMeterController(BombaHClEstomago, PHmetroEstomago, 1000, PHE, Properties.Settings.Default.PHEType);
         }
 
         public void RestartIntestinePHMeter()
         {
             PHmetroIntestino.SN = Properties.Settings.Default.ControlPHI.ToString();
-            PHmetroIntestino.Restart();
+            PHmetroIntestino.Conectar();
             MiControlPHIntestino = new PHMeterController(BombaNaOHIntestino, PHmetroIntestino, 1000, PHI, Properties.Settings.Default.PHIType);
         }
 
         public void RestartPH0PHMeter()
         {
             PHmetro0.SN = Properties.Settings.Default.ControlPH0.ToString();
-            PHmetro0.Restart();
+            PHmetro0.Conectar();
             MiControlPH0 = new PHMeterController(BombaPH0, PHmetro0, 1000, PHC0, Properties.Settings.Default.PH0Type);
         }
         public void RestartPH1PHMeter()
         {
             PHmetro1.SN = Properties.Settings.Default.ControlPH1.ToString();
-            PHmetro1.Restart();
+            PHmetro1.Conectar();
             MiControlPH1 = new PHMeterController(BombaPH1, PHmetro1, 1000, PHC1, Properties.Settings.Default.PH1Type);
         }
         public void RestartPH2PHMeter()
         {
             PHmetro2.SN = Properties.Settings.Default.ControlPH2.ToString();
-            PHmetro2.Restart();
+            PHmetro2.Conectar();
             MiControlPH2 = new PHMeterController(BombaPH2, PHmetro2, 1000, PHC2, Properties.Settings.Default.PH2Type);
         }
 
