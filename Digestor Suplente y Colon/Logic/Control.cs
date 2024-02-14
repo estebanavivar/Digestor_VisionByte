@@ -54,8 +54,8 @@ namespace Digestor_Suplente_y_Colon
         string[] RegistroColonT = new string[120];              //Array con los 19 registros del periodo de muestreo T
 
         //Objetos Digestor Suplente
-        public Portavo PHmetroEstomago;                 //Phmetro USB Estómago
-        public Portavo PHmetroIntestino;                //Phmetro USB Intestino
+        public PortavoDevice PHmetroEstomago;                 //Phmetro USB Estómago
+        public PortavoDevice PHmetroIntestino;                //Phmetro USB Intestino
 
         public double PHE;                              //Phmetro USB Estómago
         public double PHI;                              //Phmetro USB Intestino
@@ -85,9 +85,9 @@ namespace Digestor_Suplente_y_Colon
         public NIDO Vaciado_Intestino_Sentido_Giro;     //Sentido giro Bomba fina vaciado intestino
 
         //Objetos Colon
-        public Portavo PHmetro0;                        //Phmetro USB Colon Ascendente
-        public Portavo PHmetro1;                        //Phmetro USB Colon transversal
-        public Portavo PHmetro2;                        //Phmetro USB Colon descendente
+        public PortavoDevice PHmetro0;                        //Phmetro USB Colon Ascendente
+        public PortavoDevice PHmetro1;                        //Phmetro USB Colon transversal
+        public PortavoDevice PHmetro2;                        //Phmetro USB Colon descendente
 
         public double PHC0;                             //Phmetro USB Colon Ascendente
         public double PHC1;                             //Phmetro USB Colon transversal
@@ -330,17 +330,13 @@ namespace Digestor_Suplente_y_Colon
 
         public void InitializePHMeters()
         {
-            PHmetroEstomago = new Portavo(Properties.Settings.Default.ControlPHE.ToString());
-            PHmetroIntestino = new Portavo(Properties.Settings.Default.ControlPHI.ToString());
-            PHmetro0 = new Portavo(Properties.Settings.Default.ControlPH0.ToString());
-            PHmetro1 = new Portavo(Properties.Settings.Default.ControlPH1.ToString());
-            PHmetro2 = new Portavo(Properties.Settings.Default.ControlPH2.ToString());
+            Portavo.Init();
 
-            PHmetroEstomago.Conectar();
-            PHmetroIntestino.Conectar();
-            PHmetro0.Conectar();
-            PHmetro1.Conectar();
-            PHmetro2.Conectar();
+            PHmetroEstomago = new PortavoDevice(Properties.Settings.Default.ControlPHE.ToString());
+            PHmetroIntestino = new PortavoDevice(Properties.Settings.Default.ControlPHI.ToString());
+            PHmetro0 = new PortavoDevice(Properties.Settings.Default.ControlPH0.ToString());
+            PHmetro1 = new PortavoDevice(Properties.Settings.Default.ControlPH1.ToString());
+            PHmetro2 = new PortavoDevice(Properties.Settings.Default.ControlPH2.ToString());
 
             MiControlPH0 = new PHMeterController(BombaPH0, PHmetro0, 1000, PHC0, Properties.Settings.Default.PH0Type);
             MiControlPH1 = new PHMeterController(BombaPH1, PHmetro1, 1000, PHC1, Properties.Settings.Default.PH1Type);
