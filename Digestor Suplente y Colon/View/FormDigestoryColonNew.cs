@@ -10,7 +10,6 @@ namespace Digestor_Suplente_y_Colon
 {
     public partial class frmDigestoryColonNew : Form
     {
-        Control control;
         // SE DECLARAN Y ACTUALIZAN EN EL FORM
 
         //Digestor
@@ -78,8 +77,7 @@ namespace Digestor_Suplente_y_Colon
 #endif
 
             Config.LoadConfig();
-
-            control = new Control(this);
+            Control.InitControl(this);
 
             GraficaPHE = new ZedGraphManager(zedGraphControlPHE, "PHE", Time, PH);
             GraficaPHI = new ZedGraphManager(zedGraphControlPHI, "PHI", Time, PH);
@@ -103,19 +101,19 @@ namespace Digestor_Suplente_y_Colon
         {
             BeginInvoke((MethodInvoker)(() =>
             {
-                if(control.Start_Colon)
-                    labelProgSelccionado.Text = "Ejecutando: " + control.recipeTitle;
+                if(Control.Start_Colon)
+                    labelProgSelccionado.Text = "Ejecutando: " + Control.recipeTitle;
                 else
-                    labelProgSelccionado.Text = "Programa: " + control.recipeTitle;
+                    labelProgSelccionado.Text = "Programa: " + Control.recipeTitle;
 
-                labelAcciones.Text = control.Acciones;
-                labelCiclo.Text = control.NumeroCiclo.ToString();
-                labelT.Text = control.NumeroPeriodo.ToString();
-                labelminutes.Text = (Convert.ToDouble(control.NumeroPeriodo) / 60).ToString("0.00");
+                labelAcciones.Text = Control.Acciones;
+                labelCiclo.Text = Control.NumeroCiclo.ToString();
+                labelT.Text = Control.NumeroPeriodo.ToString();
+                labelminutes.Text = (Convert.ToDouble(Control.NumeroPeriodo) / 60).ToString("0.00");
 
                 UTCToLocalTime();
 
-                if (control.Start_Colon)
+                if (Control.Start_Colon)
                 {
                     pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_pausa_80;
                 }
@@ -124,7 +122,7 @@ namespace Digestor_Suplente_y_Colon
                     pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_play_80;
                 }
 
-                if (control.FastMode)
+                if (Control.FastMode)
                 {
                     pictureBoxMODO.Image = Properties.Resources.icons8_running_rabbit_80;
                 }
@@ -140,17 +138,17 @@ namespace Digestor_Suplente_y_Colon
             BeginInvoke((MethodInvoker)(() =>
             {
 
-                labelPHE.Text = control.PHmetroEstomago.PH.ToString("0.00");
-                labelPHEref.Text = control.PHE.ToString();
+                labelPHE.Text = Control.PHmetroEstomago.PH.ToString("0.00");
+                labelPHEref.Text = Control.PHE.ToString();
 
-                labelVaciadoE_V.Text = control.Bomba_Vaciado_Estomago.GetVoltage().ToString("0.00");
-                labelVaciadoE_RPM.Text = control.Bomba_Vaciado_Estomago.GetRpm().ToString("0.00");
-                labelVaciadoE_Q.Text = control.Bomba_Vaciado_Estomago.GetCaudal().ToString("0.00");
+                labelVaciadoE_V.Text = Control.Bomba_Vaciado_Estomago.GetVoltage().ToString("0.00");
+                labelVaciadoE_RPM.Text = Control.Bomba_Vaciado_Estomago.GetRpm().ToString("0.00");
+                labelVaciadoE_Q.Text = Control.Bomba_Vaciado_Estomago.GetCaudal().ToString("0.00");
 
 
                 try
                 {
-                    labelControlActivoE.Text = control.MiControlPHEstomago.ControlActivo ? "Activado" : "Desactivado";
+                    labelControlActivoE.Text = Control.MiControlPHEstomago.ControlActivo ? "Activado" : "Desactivado";
                 }
                 catch
                 {
@@ -159,7 +157,7 @@ namespace Digestor_Suplente_y_Colon
 
                 try
                 {
-                    if (control.MiControlPHEstomago.ControlAcido)
+                    if (Control.MiControlPHEstomago.ControlAcido)
                         labelTipoControlE.Text = "ÁCIDO";
                     else
                         labelTipoControlE.Text = "BÁSICO";
@@ -169,40 +167,40 @@ namespace Digestor_Suplente_y_Colon
                     labelTipoControlE.Text = "false";
                 }
 
-                RefreshPump(cultivoPictureBox, control.BombaCultivo.Status);
-                RefreshPump(HclPictureBox, control.BombaHClEstomago.Status);
-                RefreshPump(pepsinaPictureBox, control.BombaPepsina.Status);
+                RefreshPump(cultivoPictureBox, Control.BombaCultivo.Status);
+                RefreshPump(HclPictureBox, Control.BombaHClEstomago.Status);
+                RefreshPump(pepsinaPictureBox, Control.BombaPepsina.Status);
 #if FULL_INST
-                if (control.Bomba_Lipasa != null && control.Bomba_Lipasa.Status)
+                if (Control.Bomba_Lipasa != null && Control.Bomba_Lipasa.Status)
                     RefreshPump(lipasaPictureBox, true);
                 else
                     RefreshPump(lipasaPictureBox, false);
 #endif
-                RefreshPump(trasvasePictureBox, control.BombaTrasvaseE_I.Status);
+                RefreshPump(trasvasePictureBox, Control.BombaTrasvaseE_I.Status);
 
 
-                labelPHI.Text = control.PHmetroIntestino.PH.ToString("0.00");
-                labelPHIref.Text = control.PHI.ToString();
+                labelPHI.Text = Control.PHmetroIntestino.PH.ToString("0.00");
+                labelPHIref.Text = Control.PHI.ToString();
 
-                labelVaciadoI_V.Text = control.Bomba_Vaciado_Intestino.GetVoltage().ToString("0.00");
-                labelVaciadoI_RPM.Text = control.Bomba_Vaciado_Intestino.GetRpm().ToString("0.00");
-                labelVaciadoI_Q.Text = control.Bomba_Vaciado_Intestino.GetCaudal().ToString("0.00");
+                labelVaciadoI_V.Text = Control.Bomba_Vaciado_Intestino.GetVoltage().ToString("0.00");
+                labelVaciadoI_RPM.Text = Control.Bomba_Vaciado_Intestino.GetRpm().ToString("0.00");
+                labelVaciadoI_Q.Text = Control.Bomba_Vaciado_Intestino.GetCaudal().ToString("0.00");
 
 
-                UpdateActiveControl(labelControlActivoI, control?.MiControlPHIntestino);
-                RefreshPHControl(labelTipoControlI, control?.MiControlPHIntestino);
+                UpdateActiveControl(labelControlActivoI, Control.MiControlPHIntestino);
+                RefreshPHControl(labelTipoControlI, Control.MiControlPHIntestino);
 
 #if FULL_INST
-                RefreshPump(biliar2PictureBox, control.Bomba_Extracto_Biliar2.Status);
-                RefreshPump(biliar4PictureBox, control.Bomba_Extracto_Biliar4.Status);
+                RefreshPump(biliar2PictureBox, Control.Bomba_Extracto_Biliar2.Status);
+                RefreshPump(biliar4PictureBox, Control.Bomba_Extracto_Biliar4.Status);
 #endif
-                RefreshPump(pancreatinaPictureBox, control.BombaPancreatinaIntestino.Status);
-                RefreshPump(NaOHPictureBox, control.BombaNaOHIntestino.Status);
-                RefreshPump(trasvaseIntestinoPictureBox, control.BombaEntrada.Status);
-                RefreshPump(entradaPictureBox, control.BombaEntrada.Status);
+                RefreshPump(pancreatinaPictureBox, Control.BombaPancreatinaIntestino.Status);
+                RefreshPump(NaOHPictureBox, Control.BombaNaOHIntestino.Status);
+                RefreshPump(trasvaseIntestinoPictureBox, Control.BombaEntrada.Status);
+                RefreshPump(entradaPictureBox, Control.BombaEntrada.Status);
 
-                GraficaPHE.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetroEstomago.PH);
-                GraficaPHI.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetroIntestino.PH);
+                GraficaPHE.AddPoint(Convert.ToDouble(Control.MuestrasRefresco), Control.PHmetroEstomago.PH);
+                GraficaPHI.AddPoint(Convert.ToDouble(Control.MuestrasRefresco), Control.PHmetroIntestino.PH);
             }));
         }
 
@@ -210,39 +208,39 @@ namespace Digestor_Suplente_y_Colon
         {
             BeginInvoke((MethodInvoker)(() =>
             {
-                RefreshPump(trasvaseIntestinoPictureBox, control.BombaEntrada.Status);
-                RefreshPump(entradaPictureBox, control.BombaEntrada.Status);
-                RefreshPump(ph0PictureBox, control.BombaPH0.Status);
-                RefreshPump(ph1PictureBox, control.BombaPH1.Status);
-                RefreshPump(ph2PictureBox, control.BombaPH2.Status);
-                RefreshPump(to1PictureBox, control.Bomba0_1.Status);
-                RefreshPump(to2PictureBox, control.Bomba1_2.Status);
-                RefreshPump(salidaPictureBox, control.BombaSalida.Status);
+                RefreshPump(trasvaseIntestinoPictureBox, Control.BombaEntrada.Status);
+                RefreshPump(entradaPictureBox, Control.BombaEntrada.Status);
+                RefreshPump(ph0PictureBox, Control.BombaPH0.Status);
+                RefreshPump(ph1PictureBox, Control.BombaPH1.Status);
+                RefreshPump(ph2PictureBox, Control.BombaPH2.Status);
+                RefreshPump(to1PictureBox, Control.Bomba0_1.Status);
+                RefreshPump(to2PictureBox, Control.Bomba1_2.Status);
+                RefreshPump(salidaPictureBox, Control.BombaSalida.Status);
 
-                RefreshButton(buttonNivel0, control.SensorNivel0.Status);
-                RefreshButton(buttonNivel1, control.SensorNivel1.Status);
-                RefreshButton(buttonNivel2, control.SensorNivel2.Status);
+                RefreshButton(buttonNivel0, Control.SensorNivel0.Status);
+                RefreshButton(buttonNivel1, Control.SensorNivel1.Status);
+                RefreshButton(buttonNivel2, Control.SensorNivel2.Status);
 
-                GraficaPH0.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetro0.PH);
-                GraficaPH1.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetro1.PH);
-                GraficaPH2.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetro2.PH);
+                GraficaPH0.AddPoint(Convert.ToDouble(Control.MuestrasRefresco), Control.PHmetro0.PH);
+                GraficaPH1.AddPoint(Convert.ToDouble(Control.MuestrasRefresco), Control.PHmetro1.PH);
+                GraficaPH2.AddPoint(Convert.ToDouble(Control.MuestrasRefresco), Control.PHmetro2.PH);
 
-                labelPH0.Text = control.PHmetro0.PH.ToString("0.00");
-                labelPH1.Text = control.PHmetro1.PH.ToString("0.00");
-                labelPH2.Text = control.PHmetro2.PH.ToString("0.00");
+                labelPH0.Text = Control.PHmetro0.PH.ToString("0.00");
+                labelPH1.Text = Control.PHmetro1.PH.ToString("0.00");
+                labelPH2.Text = Control.PHmetro2.PH.ToString("0.00");
 
-                labelPH0ref.Text = control.PHC0.ToString();
-                labelPH1ref.Text = control.PHC1.ToString();
-                labelPH2ref.Text = control.PHC2.ToString();
+                labelPH0ref.Text = Control.PHC0.ToString();
+                labelPH1ref.Text = Control.PHC1.ToString();
+                labelPH2ref.Text = Control.PHC2.ToString();
 
                 // TODO: Check if this causes malfunction, using and changing labels inside a func.
-                UpdateActiveControl(labelControlActivo0, control?.MiControlPH0);
-                UpdateActiveControl(labelControlActivo1, control?.MiControlPH1);
-                UpdateActiveControl(labelControlActivo2, control?.MiControlPH2);
+                UpdateActiveControl(labelControlActivo0, Control.MiControlPH0);
+                UpdateActiveControl(labelControlActivo1, Control.MiControlPH1);
+                UpdateActiveControl(labelControlActivo2, Control.MiControlPH2);
 
-                RefreshPHControl(labelTipoControl0, control?.MiControlPH0);
-                RefreshPHControl(labelTipoControl1, control?.MiControlPH1);
-                RefreshPHControl(labelTipoControl2, control?.MiControlPH2);
+                RefreshPHControl(labelTipoControl0, Control.MiControlPH0);
+                RefreshPHControl(labelTipoControl1, Control.MiControlPH1);
+                RefreshPHControl(labelTipoControl2, Control.MiControlPH2);
             }));
 
         }
@@ -260,29 +258,29 @@ namespace Digestor_Suplente_y_Colon
 
         private void UTCToLocalTime()
         {
-            labelhora.Text = control.TimeNow.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
-            labelHoraInicio.Text = control.timeStart.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
-            labelInicioCiclo.Text = control.timeStartCiclo.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
-            labelNextAccion.Text = control.timeNextAction.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
-            labelFinCiclo.Text = control.timeFinCiclo.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+            labelhora.Text = Control.TimeNow.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+            labelHoraInicio.Text = Control.timeStart.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+            labelInicioCiclo.Text = Control.timeStartCiclo.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+            labelNextAccion.Text = Control.timeNextAction.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+            labelFinCiclo.Text = Control.timeFinCiclo.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
         }
 
         private void frmDigestoryColonNew_FormClosing(object sender, FormClosingEventArgs e)
         {
-            control.CloseApp();
+            Control.CloseApp();
         }
         
         private void pictureBoxSTARTSTOP_Click(object sender, EventArgs e)
         {
-            if(control.Start_Colon)
+            if(Control.Start_Colon)
             {
-                control.buttonPAUSE_Click();
+                Control.buttonPAUSE_Click();
                 pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_pausa_80;
                 newTrial = false;
             }
             else
             {
-                control.buttonSTART_Click(newTrial);
+                Control.buttonSTART_Click(newTrial);
                 pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_play_80;
                 ClearGraphs();
             }
@@ -344,132 +342,132 @@ namespace Digestor_Suplente_y_Colon
         
         private void pictureBoxMODO_Click(object sender, EventArgs e)
         {
-            control.buttonMODO_Click();
+            Control.buttonMODO_Click();
         }
         
         private void pictureBoxConfigurar_Click(object sender, EventArgs e)
         {
-            control.buttonConfigurar_Click();
+            Control.buttonConfigurar_Click();
         }
 
         private void buttonBombaCultivo_Click(object sender, EventArgs e)
         {
-            control.buttonBombaCultivo_Click();
+            Control.buttonBombaCultivo_Click();
         }
 
         private void buttonBombaHCl_Click(object sender, EventArgs e)
         {
-            control.buttonBombaHCl_Click();
+            Control.buttonBombaHCl_Click();
         }
 
         private void buttonPepsina_Click(object sender, EventArgs e)
         {
-            control.buttonPepsina_Click();
+            Control.buttonPepsina_Click();
         }
 
         private void buttonLipasa_Click(object sender, EventArgs e)
         {
-            control.buttonLipasa_Click();
+            Control.buttonLipasa_Click();
         }
 
         private void buttonTrasvaseE_I_Click(object sender, EventArgs e)
         {
-            control.buttonTrasvaseE_I_Click();
+            Control.buttonTrasvaseE_I_Click();
         }
 
         private void buttonBiliar4_Click(object sender, EventArgs e)
         {
-            control.buttonBiliar4_Click();
+            Control.buttonBiliar4_Click();
         }
 
         private void buttonBiliar2_Click(object sender, EventArgs e)
         {
-            control.buttonBiliar2_Click();
+            Control.buttonBiliar2_Click();
         }
 
         private void buttonPancreatina_Click(object sender, EventArgs e)
         {
-            control.buttonPancreatina_Click();
+            Control.buttonPancreatina_Click();
         }
 
         private void buttonNaOH_Click(object sender, EventArgs e)
         {
-            control.buttonNaOH_Click();
+            Control.buttonNaOH_Click();
         }
 
 
         private void labelTipoControlE_Click(object sender, EventArgs e)
         {
-            control.labelTipoControlE_Click();
+            Control.labelTipoControlE_Click();
         }
 
         private void labelTipoControlI_Click(object sender, EventArgs e)
         {
-            control.labelTipoControlI_Click();
+            Control.labelTipoControlI_Click();
         }
 
         private void buttonBombaIntestino_Click(object sender, EventArgs e)
         {
-            control.buttonBombaEntrada_Click();
+            Control.buttonBombaEntrada_Click();
         }
 
         private void buttonBombaEntrada_Click(object sender, EventArgs e)
         {
-            control.buttonBombaEntrada_Click();
+            Control.buttonBombaEntrada_Click();
         }
 
         private void buttonBombaPH0_Click(object sender, EventArgs e)
         {
-            control.buttonBombaPH0_Click();
+            Control.buttonBombaPH0_Click();
         }
 
         private void buttonBomba0_1_Click(object sender, EventArgs e)
         {
-            control.buttonBomba0_1_Click();
+            Control.buttonBomba0_1_Click();
         }
 
         private void buttonBombaPH1_Click(object sender, EventArgs e)
         {
-            control.buttonBombaPH1_Click();
+            Control.buttonBombaPH1_Click();
         }
 
         private void buttonBomba1_2_Click(object sender, EventArgs e)
         {
-            control.buttonBomba1_2_Click();
+            Control.buttonBomba1_2_Click();
         }
 
         private void buttonBombaPH2_Click(object sender, EventArgs e)
         {
-            control.buttonBombaPH2_Click();
+            Control.buttonBombaPH2_Click();
         }
 
         private void buttonBombaSalida_Click(object sender, EventArgs e)
         {
-            control.buttonBombaSalida_Click();
+            Control.buttonBombaSalida_Click();
         }
 
         private void labelTipoControl0_Click(object sender, EventArgs e)
         {
-            control.labelTipoControl0_Click();
+            Control.labelTipoControl0_Click();
         }
 
         private void labelTipoControl1_Click(object sender, EventArgs e)
         {
-            control.labelTipoControl1_Click();
+            Control.labelTipoControl1_Click();
         }
 
         private void labelTipoControl2_Click(object sender, EventArgs e)
         {
-            control.labelTipoControl2_Click();
+            Control.labelTipoControl2_Click();
         }
 
         private void restartPictureBox_Click(object sender, EventArgs e)
         {
-            if (control.Start_Colon || control.Pause_Colon)
+            if (Control.Start_Colon || Control.Pause_Colon)
             {
                 if (MessageBox.Show("¿Está seguro de querer parar el proceso completamente?", "Advertencia", MessageBoxButtons.YesNo) == DialogResult.Yes)
                 {
-                    control.buttonSTOP_Click();
+                    Control.buttonSTOP_Click();
                     pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_play_80;
                 }
             }
@@ -478,66 +476,66 @@ namespace Digestor_Suplente_y_Colon
         private void label15_Click(object sender, EventArgs e)
         {
             FormPHMeterConfiguration formPHMeterConfiguration = new FormPHMeterConfiguration("PH Estómago", Properties.Settings.Default.ControlPHE);
-            control.TimerT2.Elapsed -= new ElapsedEventHandler(control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Elapsed -= new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
             if (formPHMeterConfiguration.ShowDialog() == DialogResult.OK)
             {
                 Properties.Settings.Default.ControlPHE = formPHMeterConfiguration.SN;
                 Properties.Settings.Default.Save();
-                control.RestartStomachPHMeter();
+                Control.RestartStomachPHMeter();
             }
-            control.TimerT2.Elapsed += new ElapsedEventHandler(control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Elapsed += new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
         }
 
         private void label23_Click(object sender, EventArgs e)
         {
             FormPHMeterConfiguration formPHMeterConfiguration = new FormPHMeterConfiguration("PH Intestino", Properties.Settings.Default.ControlPHI);
-            control.TimerT2.Elapsed -= new ElapsedEventHandler(control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Elapsed -= new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
             if (formPHMeterConfiguration.ShowDialog() == DialogResult.OK)
             {
                 Properties.Settings.Default.ControlPHI = formPHMeterConfiguration.SN;
                 Properties.Settings.Default.Save();
-                control.RestartIntestinePHMeter();
+                Control.RestartIntestinePHMeter();
             }
-            control.TimerT2.Elapsed += new ElapsedEventHandler(control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Elapsed += new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
         }
 
         private void label31_Click(object sender, EventArgs e)
         {
             FormPHMeterConfiguration formPHMeterConfiguration = new FormPHMeterConfiguration("PH Colon Ascendente", Properties.Settings.Default.ControlPH0);
-            control.TimerT2.Elapsed -= new ElapsedEventHandler(control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Elapsed -= new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
             if (formPHMeterConfiguration.ShowDialog() == DialogResult.OK)
             {
                 Properties.Settings.Default.ControlPH0 = formPHMeterConfiguration.SN;
                 Properties.Settings.Default.Save();
-                control.RestartPH0PHMeter();
+                Control.RestartPH0PHMeter();
             }
-            control.TimerT2.Elapsed += new ElapsedEventHandler(control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Elapsed += new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
         }
 
         private void label26_Click(object sender, EventArgs e)
         {
             FormPHMeterConfiguration formPHMeterConfiguration = new FormPHMeterConfiguration("PH Colon Transversal", Properties.Settings.Default.ControlPH1);
-            control.TimerT2.Elapsed -= new ElapsedEventHandler(control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Elapsed -= new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
             if (formPHMeterConfiguration.ShowDialog() == DialogResult.OK)
             {
                 Properties.Settings.Default.ControlPH1 = formPHMeterConfiguration.SN;
                 Properties.Settings.Default.Save();
-                control.RestartPH1PHMeter();
+                Control.RestartPH1PHMeter();
             }
-            control.TimerT2.Elapsed += new ElapsedEventHandler(control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Elapsed += new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
         }
 
         private void label19_Click(object sender, EventArgs e)
         {
             FormPHMeterConfiguration formPHMeterConfiguration = new FormPHMeterConfiguration("PH Colon Descendente", Properties.Settings.Default.ControlPH2);
-            control.TimerT2.Elapsed -= new ElapsedEventHandler(control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Elapsed -= new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
             if (formPHMeterConfiguration.ShowDialog() == DialogResult.OK)
             {
                 Properties.Settings.Default.ControlPH2 = formPHMeterConfiguration.SN;
                 Properties.Settings.Default.Save();
-                control.RestartPH2PHMeter();
+                Control.RestartPH2PHMeter();
             }
-            control.TimerT2.Elapsed += new ElapsedEventHandler(control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Elapsed += new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
         }
 
         private void pictureBox1_Click(object sender, EventArgs e)

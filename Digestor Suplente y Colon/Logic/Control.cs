@@ -7,114 +7,115 @@ using Newtonsoft.Json;
 
 namespace Digestor_Suplente_y_Colon
 {
-    public class Control
+    public static class Control
     {
-        private frmDigestoryColonNew frmDigestoryColonNew = null;
-        private frmRecipeConfig frmConfiguration = null;
-        private RecipeTracker recipeTracker = new RecipeTracker();
-        public bool Start_Colon = false;
-        public bool Pause_Colon = false;
-        public bool Resume_Colon = false;
-        bool Simulacion = true;
+        private static frmDigestoryColonNew frmDigestoryColonNew = null;
+        private static frmRecipeConfig frmConfiguration = null;
+        private static RecipeTracker recipeTracker = new RecipeTracker();
+        public static bool Start_Colon = false;
+        public static bool Pause_Colon = false;
+        public static bool Resume_Colon = false;
+        static bool Simulacion = true;
         
-        public bool AdultoNiño = true;                          //Modo adulto=true. Modo niño=false;
-        public bool FastMode = false;                                //Modo rápido true. Modo normal false
-        int executionAction = 0;                                     //Al iniciar o acbar ciclo set a 0 (empieza por la uno)
-        public string Acciones = "0";                           //string para almacenar el segundo/minuto de las acciones realizadas
-        public int MuestrasRefresco = 0;                             //Variable contador para visualización de gráficas en refresco
-        public double NumeroPeriodo = 0;                           //Numero de periodos de muestreo
-        public int NumeroCiclo = 0;                             //Número de ciclo del proceso (1 ciclo cada 8 horas)
-        List<Action> listActions = new List<Action>();
-        public string recipeTitle = "No seleccionado";
-        RecipesManager manageXML = new RecipesManager();
-        Connections conexions;
+        public static bool AdultoNiño = true;                          //Modo adulto=true. Modo niño=false;
+        public static bool FastMode = false;                                //Modo rápido true. Modo normal false
+        static int executionAction = 0;                                     //Al iniciar o acbar ciclo set a 0 (empieza por la uno)
+        public static string Acciones = "0";                           //string para almacenar el segundo/minuto de las acciones realizadas
+        public static int MuestrasRefresco = 0;                             //Variable contador para visualización de gráficas en refresco
+        public static double NumeroPeriodo = 0;                           //Numero de periodos de muestreo
+        public static int NumeroCiclo = 0;                             //Número de ciclo del proceso (1 ciclo cada 8 horas)
+        static List<Action> listActions = new List<Action>();
+        public static string recipeTitle = "No seleccionado";
+        static RecipesManager manageXML = new RecipesManager();
+        static Connections conexions;
 
-        CodeTimeChecker CTCTimerT;      //Checker del TimerT de periodo de proceso
-        CodeTimeChecker CTCTimerRefresh;//Checker del Timerrefresh 
-        public DateTime TimeNow;
-        public Stopwatch timePaused = new Stopwatch();
-        public DateTime timeStart;
-        public DateTime timeStartCiclo;
-        public DateTime timeNextAction;
-        public DateTime timeFinCiclo;        
-        public System.Timers.Timer TimerT2 = new System.Timers.Timer(500);      
+        static CodeTimeChecker CTCTimerT;      //Checker del TimerT de periodo de proceso
+        static CodeTimeChecker CTCTimerRefresh;//Checker del Timerrefresh 
+        static public DateTime TimeNow;
+        static public Stopwatch timePaused = new Stopwatch();
+        static public DateTime timeStart;
+        static public DateTime timeStartCiclo;
+        static public DateTime timeNextAction;
+        static public DateTime timeFinCiclo;        
+        static public System.Timers.Timer TimerT2 = new System.Timers.Timer(1000);
+        static public System.Timers.Timer TimerCheck = new System.Timers.Timer(15000);
 
         //Logger Digestor Suplente
-        Logger LoggerDigestorSuplente;                     //Objeto logger digestor Suplente
+        static Logger LoggerDigestorSuplente;                     //Objeto logger digestor Suplente
 
-        string[] FieldsDigestorSuplente = new string[14];       //Array string con los 12 campos del digestor suplente a registrar
+        static string[] FieldsDigestorSuplente = new string[14];       //Array string con los 12 campos del digestor suplente a registrar
 
-        string[] RegistroDigestorSuplenteT = new string[14];    //Array con los 12 registros del periodo de muestreo T
+        static string[] RegistroDigestorSuplenteT = new string[14];    //Array con los 12 registros del periodo de muestreo T
 
         //Logger Colon
-        Logger LoggerColon;                                //Objeto logger Colon
+        static Logger LoggerColon;                                //Objeto logger Colon
 
-        string[] FieldsColon = new string[20];                  //Array string con los 19 campos del colon a registrar
+        static string[] FieldsColon = new string[20];                  //Array string con los 19 campos del colon a registrar
 
-        string[] RegistroColonT = new string[120];              //Array con los 19 registros del periodo de muestreo T
+        static string[] RegistroColonT = new string[120];              //Array con los 19 registros del periodo de muestreo T
 
         //Objetos Digestor Suplente
-        public PortavoDevice PHmetroEstomago;                 //Phmetro USB Estómago
-        public PortavoDevice PHmetroIntestino;                //Phmetro USB Intestino
+        static public PortavoDevice PHmetroEstomago;                 //Phmetro USB Estómago
+        static public PortavoDevice PHmetroIntestino;                //Phmetro USB Intestino
 
-        public double PHE;                              //Phmetro USB Estómago
-        public double PHI;                              //Phmetro USB Intestino
+        static public double PHE;                              //Phmetro USB Estómago
+        static public double PHI;                              //Phmetro USB Intestino
 
-        public PHMeterController MiControlPHEstomago;      //Thread de control PHE
-        public PHMeterController MiControlPHIntestino;     //Thread de control PHI
+        static public PHMeterController MiControlPHEstomago;      //Thread de control PHE
+        static public PHMeterController MiControlPHIntestino;     //Thread de control PHI
 
-        public NIDO BombaCultivo;                       //Bomba de Entrada de medio al digestor suplente
-        public NIDO BombaHClEstomago;                   //Bomba control PH estómago
-        public NIDO BombaPepsina;                       //Bomba adición Pepsina
-        public NIDO BombaTrasvaseE_I;                   //Bomba trasvase Estómago ==> Intestino
-        public NIDO BombaNaOHIntestino;                 //Bomba control PH intestino
-        public NIDO BombaPancreatinaIntestino;          //Bomba adición pancreatina intestino
+        static public NIDO BombaCultivo;                       //Bomba de Entrada de medio al digestor suplente
+        static public NIDO BombaHClEstomago;                   //Bomba control PH estómago
+        static public NIDO BombaPepsina;                       //Bomba adición Pepsina
+        static public NIDO BombaTrasvaseE_I;                   //Bomba trasvase Estómago ==> Intestino
+        static public NIDO BombaNaOHIntestino;                 //Bomba control PH intestino
+        static public NIDO BombaPancreatinaIntestino;          //Bomba adición pancreatina intestino
         // Nuevas bombas del DT2 y DT3
-        public NIDO Bomba_Lipasa;                       //Bomba Lipasa DT2
-        public NIDO Bomba_Extracto_Biliar4;             //Bomba Extracto biliar 4%
-        public NIDO Bomba_Extracto_Biliar2;             //Bomba Extracto biliar 2%
+        static public NIDO Bomba_Lipasa;                       //Bomba Lipasa DT2
+        static public NIDO Bomba_Extracto_Biliar4;             //Bomba Extracto biliar 4%
+        static public NIDO Bomba_Extracto_Biliar2;             //Bomba Extracto biliar 2%
 
-        public BombaVaciado Bomba_Vaciado_Estomago;     //Bomba control fino vaciado estómago
-        public BombaVaciado Bomba_Vaciado_Intestino;    //Bomba control fino vaciado intestino
+        static public BombaVaciado Bomba_Vaciado_Estomago;     //Bomba control fino vaciado estómago
+        static public BombaVaciado Bomba_Vaciado_Intestino;    //Bomba control fino vaciado intestino
 
-        public NIDO Vaciado_Estomago_Auto_Manual;       //Modo Auto/Manual Bomba fina vaciado estómago
-        public NIDO Vaciado_Estomago_Stop_Start;        //Modo Stop/Start Bomba fina vaciado estómago
-        public NIDO Vaciado_Estomago_Sentido_Giro;      //Sentido giro Bomba fina vaciado estómago
-        public NIDO Vaciado_Intestino_Auto_Manual;      //Modo Auto/Manual Bomba fina vaciado intestino
-        public NIDO Vaciado_Intestino_Stop_Start;       //Modo Stop/Start Bomba fina vaciado intestino
-        public NIDO Vaciado_Intestino_Sentido_Giro;     //Sentido giro Bomba fina vaciado intestino
+        static public NIDO Vaciado_Estomago_Auto_Manual;       //Modo Auto/Manual Bomba fina vaciado estómago
+        static public NIDO Vaciado_Estomago_Stop_Start;        //Modo Stop/Start Bomba fina vaciado estómago
+        static public NIDO Vaciado_Estomago_Sentido_Giro;      //Sentido giro Bomba fina vaciado estómago
+        static public NIDO Vaciado_Intestino_Auto_Manual;      //Modo Auto/Manual Bomba fina vaciado intestino
+        static public NIDO Vaciado_Intestino_Stop_Start;       //Modo Stop/Start Bomba fina vaciado intestino
+        static public NIDO Vaciado_Intestino_Sentido_Giro;     //Sentido giro Bomba fina vaciado intestino
 
         //Objetos Colon
-        public PortavoDevice PHmetro0;                        //Phmetro USB Colon Ascendente
-        public PortavoDevice PHmetro1;                        //Phmetro USB Colon transversal
-        public PortavoDevice PHmetro2;                        //Phmetro USB Colon descendente
+        static public PortavoDevice PHmetro0;                        //Phmetro USB Colon Ascendente
+        static public PortavoDevice PHmetro1;                        //Phmetro USB Colon transversal
+        static public PortavoDevice PHmetro2;                        //Phmetro USB Colon descendente
 
-        public double PHC0;                             //Phmetro USB Colon Ascendente
-        public double PHC1;                             //Phmetro USB Colon transversal
-        public double PHC2;                             //Phmetro USB Colon descendente
+        public static double PHC0;                             //Phmetro USB Colon Ascendente
+        public static double PHC1;                             //Phmetro USB Colon transversal
+        public static double PHC2;                             //Phmetro USB Colon descendente
 
-        public PHMeterController MiControlPH0;             //Thread de control PH del tanque0 Colon Ascendente
-        public PHMeterController MiControlPH1;             //Thread de control PH del tanque1 Colon transversal
-        public PHMeterController MiControlPH2;             //Thread de control PH del tanque2 colon descendente
+        public static PHMeterController MiControlPH0;             //Thread de control PH del tanque0 Colon Ascendente
+        public static PHMeterController MiControlPH1;             //Thread de control PH del tanque1 Colon transversal
+        public static PHMeterController MiControlPH2;             //Thread de control PH del tanque2 colon descendente
 
-        public NIDI SensorNivel0;                       //Sensor nivel 0 Colon Ascendente
-        public NIDI SensorNivel1;                       //Sensor nivel 1 Colon tranversal
-        public NIDI SensorNivel2;                       //Sensor nivel 2 Colon descendente
+        public static NIDI SensorNivel0;                       //Sensor nivel 0 Colon Ascendente
+        public static NIDI SensorNivel1;                       //Sensor nivel 1 Colon tranversal
+        public static NIDI SensorNivel2;                       //Sensor nivel 2 Colon descendente
 
-        public LevelController MiControlNivel0;            //Thread de control Nivel del tanque0 Colon Ascendente
-        public LevelController MiControlNivel1;            //Thread de control Nivel del tanque1 Colon transversal
-        public LevelController MiControlNivel2;            //Thread de control Nivel del tanque2 Colon descendente
+        public static LevelController MiControlNivel0;            //Thread de control Nivel del tanque0 Colon Ascendente
+        public static LevelController MiControlNivel1;            //Thread de control Nivel del tanque1 Colon transversal
+        public static LevelController MiControlNivel2;            //Thread de control Nivel del tanque2 Colon descendente
 
-        public NIDO BombaEntrada;                       //Bomba de entrada al colon BombaVaciado intestino tension
-        public NIDO Bomba0_1;                           //Bomba trasvase 0==>1
-        public NIDO Bomba1_2;                           //Bomba trasvase 1==>2
-        public NIDO BombaSalida;                        //Bomba salida colon
-        public NIDO BombaPH0;                           //Bomba control PH0 Colon ascendente
-        public NIDO BombaPH1;                           //Bomba control PH1 Colon transversal
-        public NIDO BombaPH2;                           //Bomba control PH2 Colon descendente
+        public static NIDO BombaEntrada;                       //Bomba de entrada al colon BombaVaciado intestino tension
+        public static NIDO Bomba0_1;                           //Bomba trasvase 0==>1
+        public static NIDO Bomba1_2;                           //Bomba trasvase 1==>2
+        public static NIDO BombaSalida;                        //Bomba salida colon
+        public static NIDO BombaPH0;                           //Bomba control PH0 Colon ascendente
+        public static NIDO BombaPH1;                           //Bomba control PH1 Colon transversal
+        public static NIDO BombaPH2;                           //Bomba control PH2 Colon descendente
                
         // Instanciamos las bombas y phmetros segun el archivo de deficion del equipo (pines Bombas, caracteristicas Bombas, id pHmetro...)        
-        public void defineIO()
+        public static void defineIO()
         {           
             Console.WriteLine("1 Instanciamos Actuadores NI");
 
@@ -276,7 +277,7 @@ namespace Digestor_Suplente_y_Colon
             FieldsColon[19] = "Fecha";
         }
 
-        public Control(frmDigestoryColonNew main)
+        public static void InitControl(frmDigestoryColonNew main)
         {
             frmDigestoryColonNew = main;
 
@@ -287,11 +288,12 @@ namespace Digestor_Suplente_y_Colon
             defineIO();
 
             TimerT2.Elapsed += new ElapsedEventHandler(OnTimedEvent);// Hook up the Elapsed event for the timer.
-            TimerT2.Interval = 700; // Check the action each 700 ms (dont lose any second)
+            TimerT2.Interval = 1000; // Check the action each 700 ms (dont lose any second)
             TimerT2.Start();
+            TimerCheck.Elapsed += new ElapsedEventHandler(CheckPHStatus);
         }
 
-        public void controlBombaONOFF(NIDO bombaONOFF, Instruction instruction)
+        public static void controlBombaONOFF(NIDO bombaONOFF, Instruction instruction)
         {
             // Accion de la bombaEstomago y traduccion del resto de instrucciones ON/OFF Caudal Sentido...
             if (instruction.action == Config.Actions.Timer)
@@ -306,7 +308,7 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        public void controlBombaCaudal(BombaVaciado bombaCaudal, NIDO bombaTension, Instruction instruction)
+        public static void controlBombaCaudal(BombaVaciado bombaCaudal, NIDO bombaTension, Instruction instruction)
         {
             // Accion de la bombaEstomago y traduccion del resto de instrucciones ON/OFF Caudal Sentido...
             if (instruction.action == Config.Actions.SetCaudal)
@@ -328,7 +330,7 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        public void InitializePHMeters()
+        public static void InitializePHMeters()
         {
             Portavo.Init();
 
@@ -345,40 +347,40 @@ namespace Digestor_Suplente_y_Colon
             MiControlPHIntestino = new PHMeterController(BombaNaOHIntestino, PHmetroIntestino, 1000, PHI, Properties.Settings.Default.PHIType);
         }
 
-        public void RestartStomachPHMeter()
+        public static void RestartStomachPHMeter()
         {
             PHmetroEstomago.SN = Properties.Settings.Default.ControlPHE.ToString();
             PHmetroEstomago.Conectar();
             MiControlPHEstomago = new PHMeterController(BombaHClEstomago, PHmetroEstomago, 1000, PHE, Properties.Settings.Default.PHEType);
         }
 
-        public void RestartIntestinePHMeter()
+        public static void RestartIntestinePHMeter()
         {
             PHmetroIntestino.SN = Properties.Settings.Default.ControlPHI.ToString();
             PHmetroIntestino.Conectar();
             MiControlPHIntestino = new PHMeterController(BombaNaOHIntestino, PHmetroIntestino, 1000, PHI, Properties.Settings.Default.PHIType);
         }
 
-        public void RestartPH0PHMeter()
+        public static void RestartPH0PHMeter()
         {
             PHmetro0.SN = Properties.Settings.Default.ControlPH0.ToString();
             PHmetro0.Conectar();
             MiControlPH0 = new PHMeterController(BombaPH0, PHmetro0, 1000, PHC0, Properties.Settings.Default.PH0Type);
         }
-        public void RestartPH1PHMeter()
+        public static void RestartPH1PHMeter()
         {
             PHmetro1.SN = Properties.Settings.Default.ControlPH1.ToString();
             PHmetro1.Conectar();
             MiControlPH1 = new PHMeterController(BombaPH1, PHmetro1, 1000, PHC1, Properties.Settings.Default.PH1Type);
         }
-        public void RestartPH2PHMeter()
+        public static void RestartPH2PHMeter()
         {
             PHmetro2.SN = Properties.Settings.Default.ControlPH2.ToString();
             PHmetro2.Conectar();
             MiControlPH2 = new PHMeterController(BombaPH2, PHmetro2, 1000, PHC2, Properties.Settings.Default.PH2Type);
         }
 
-        public void controlPH(PHMeterController controlPH, Instruction instruction, out double PHRef)
+        public static void controlPH(PHMeterController controlPH, Instruction instruction, out double PHRef)
         {
             PHRef = controlPH.PHref;
             // Accion del pHmetro
@@ -394,7 +396,7 @@ namespace Digestor_Suplente_y_Colon
         }
 
         // Funcion que convierte cada instruccion STRING[] en accion real
-        public void convertAction(Action actionNow)
+        public static void convertAction(Action actionNow)
         {
             for (int i = 0; i < actionNow.instructions.Count; i++)
             {
@@ -521,7 +523,7 @@ namespace Digestor_Suplente_y_Colon
             }
         }
         
-        public void checkTimeChange()
+        public static void checkTimeChange()
         {
             if (executionAction >= listActions.Count)
             {
@@ -555,8 +557,28 @@ namespace Digestor_Suplente_y_Colon
             }
 
         }
-        
-        public void OnTimedEvent(object source, ElapsedEventArgs e)
+
+        private static void CheckPHStatus(object source, ElapsedEventArgs e)
+        {
+            _CheckPHStatus(PHmetroEstomago);
+            _CheckPHStatus(PHmetroIntestino);
+            _CheckPHStatus(PHmetro0);
+            _CheckPHStatus(PHmetro1);
+            _CheckPHStatus(PHmetro2);
+        }
+
+        private static void _CheckPHStatus(PortavoDevice pDevice)
+        {
+            if (pDevice.FailingPortavo)
+            {
+                TimerT2.Elapsed -= new ElapsedEventHandler(OnTimedEvent);
+                System.Threading.Thread.Sleep(2000);
+                pDevice.Conectar();
+                TimerT2.Elapsed += new ElapsedEventHandler(OnTimedEvent);
+            }
+        }
+
+        public static void OnTimedEvent(object source, ElapsedEventArgs e)
         {
             TimeNow = DateTime.UtcNow;           //Leemos la hora en este momento
 
@@ -661,27 +683,27 @@ namespace Digestor_Suplente_y_Colon
             RefreshGuiDigestorSuplente();            
         }
 
-        public void ClearGraphs()
+        public static void ClearGraphs()
         {
             frmDigestoryColonNew.ClearGraphs();
         }
 
-        public void RefreshGuiGeneral()
+        public static void RefreshGuiGeneral()
         {
             frmDigestoryColonNew.RefreshGuiGeneral();
         }
 
-        public void RefreshGuiDigestorSuplente()     //Refresca indicadores Digestor Suplente
+        public static void RefreshGuiDigestorSuplente()     //Refresca indicadores Digestor Suplente
         {
             frmDigestoryColonNew.RefreshDigestorSuplenteGui();
         }
 
-        public void RefreshGuiColon()                 //Refresca indicadores del Colon
+        public static void RefreshGuiColon()                 //Refresca indicadores del Colon
         {
             frmDigestoryColonNew.RefreshColonGui();
         }
         
-        public void Restart()                           //Restart de ciclo
+        public static void Restart()                           //Restart de ciclo
         {
             Console.WriteLine("RESTART: NUEVO CICLO");
 
@@ -698,7 +720,7 @@ namespace Digestor_Suplente_y_Colon
                 timeFinCiclo = timeStartCiclo.Add(new TimeSpan(0, 0, (int)(listActions[listActions.Count - 1].time * 60)));
         }
 
-        public void StopEstomago()                     //Para los objetos del estómago
+        public static void StopEstomago()                     //Para los objetos del estómago
         {
             try
             {
@@ -723,7 +745,7 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        public void StopIntestino()                    //Para los objetos del intestino
+        public static void StopIntestino()                    //Para los objetos del intestino
         {
             try
             {
@@ -747,7 +769,7 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        public void StopColon()                        //Para los objetos del colon
+        public static void StopColon()                        //Para los objetos del colon
         {
             try
             {
@@ -781,7 +803,7 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        public void StopPhmeters()                     //Cierra conexións serie con Phmetros
+        public static void StopPhmeters()                     //Cierra conexións serie con Phmetros
         {
             PHmetroEstomago.Desconectar();
             PHmetroIntestino.Desconectar();
@@ -790,7 +812,7 @@ namespace Digestor_Suplente_y_Colon
             PHmetro2.Desconectar();
         }
 
-        public void StopSystem()
+        public static void StopSystem()
         {
             Start_Colon = false;                            //Paramos el proceso                      
 
@@ -817,7 +839,7 @@ namespace Digestor_Suplente_y_Colon
             StopColon();
         }
 
-        public void DisposeEstomago()                  //Dispose de los objetos del estómago
+        public static void DisposeEstomago()                  //Dispose de los objetos del estómago
         {
             MiControlPHEstomago.Dispose();
 
@@ -829,7 +851,7 @@ namespace Digestor_Suplente_y_Colon
 #endif
         }
 
-        public void DisposeIntestino()                 //Dispose de los objetos del intestino
+        public static void DisposeIntestino()                 //Dispose de los objetos del intestino
         {
             MiControlPHIntestino.Dispose();
 
@@ -842,7 +864,7 @@ namespace Digestor_Suplente_y_Colon
             BombaNaOHIntestino.Dispose();
         }
 
-        public void DisposeColon()                     //Dispose de los objetos del colon
+        public static void DisposeColon()                     //Dispose de los objetos del colon
         {
             MiControlPH0.Dispose();
             MiControlPH1.Dispose();
@@ -861,7 +883,7 @@ namespace Digestor_Suplente_y_Colon
             BombaPH2.Dispose();
         }
 
-        public void DisposePhmeters()                  //Dispose de los phmetros
+        public static void DisposePhmeters()                  //Dispose de los phmetros
         {
             PHmetroEstomago.Dispose();
             PHmetroIntestino.Dispose();
@@ -870,7 +892,7 @@ namespace Digestor_Suplente_y_Colon
             PHmetro2.Dispose();
         }
 
-        public void CloseApp()
+        public static void CloseApp()
         {
             Start_Colon = false;
 
@@ -894,8 +916,9 @@ namespace Digestor_Suplente_y_Colon
             MessageBox.Show("PROCESO PARADO");
         }
         
-        public void buttonSTART_Click(bool newTrial)
+        public static void buttonSTART_Click(bool newTrial)
         {
+            TimerCheck.Start();
             if (newTrial)
             {
                 if (listActions.Count > 0)
@@ -943,7 +966,7 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        private void ResumeAbortedColon()
+        private static void ResumeAbortedColon()
         {
             TimeNow = DateTime.UtcNow;
             timeStart = TimeNow.Subtract(new TimeSpan(0, 0, (int)recipeTracker.TimeInSeconds));
@@ -968,7 +991,7 @@ namespace Digestor_Suplente_y_Colon
             Start_Colon = true;                                 // Empieza el proceso
         }
 
-        private void StartColon(bool resume = false)
+        private static void StartColon(bool resume = false)
         {
             if (resume) //TODO: Revisar esto, no sé si son minutos o segundos
             {
@@ -1007,8 +1030,9 @@ namespace Digestor_Suplente_y_Colon
             Start_Colon = true;                                 // Empieza el proceso
         }
 
-        public void buttonSTOP_Click()
+        public static void buttonSTOP_Click()
         {
+            TimerCheck.Stop();
             Start_Colon = false;                            //Paramos el proceso
             Pause_Colon = false;
             frmDigestoryColonNew.newTrial = true;
@@ -1038,15 +1062,16 @@ namespace Digestor_Suplente_y_Colon
             MessageBox.Show("PROCESO PARADO");
         }
 
-        public void buttonPAUSE_Click()
+        public static void buttonPAUSE_Click()
         {
+            TimerCheck.Stop();
             timePaused.Start();
             Start_Colon = false;
             Pause_Colon = true;
             MessageBox.Show("Proceso pausado", "Alerta");
         }
 
-        public void buttonMODO_Click()
+        public static void buttonMODO_Click()
         {
             if(Start_Colon == false && Pause_Colon == false)
                 FastMode = !FastMode;
@@ -1054,11 +1079,11 @@ namespace Digestor_Suplente_y_Colon
                 MessageBox.Show("Proceso en ejecución");
         }
 
-        public void buttonConfigurar_Click()
+        public static void buttonConfigurar_Click()
         {
             if (Start_Colon == false)
             {
-                frmConfiguration = new frmRecipeConfig(this);
+                frmConfiguration = new frmRecipeConfig();
                 if (frmConfiguration.ShowDialog() == DialogResult.OK)
                 {
                     listActions = frmConfiguration.Recipe.Actions;
@@ -1070,31 +1095,31 @@ namespace Digestor_Suplente_y_Colon
                 MessageBox.Show("PROCESO EN EJECUCION");    
         }
 
-        public void buttonBombaCultivo_Click()
+        public static void buttonBombaCultivo_Click()
         {
             BombaCultivo.SetDO(!BombaCultivo.Status);
             RefreshGuiDigestorSuplente();
         }
 
-        public void buttonBombaHCl_Click()
+        public static void buttonBombaHCl_Click()
         {
             BombaHClEstomago.SetDO(!BombaHClEstomago.Status);
             RefreshGuiDigestorSuplente();
         }
 
-        public void buttonPepsina_Click()
+        public static void buttonPepsina_Click()
         {
             BombaPepsina.SetDO(!BombaPepsina.Status);
             RefreshGuiDigestorSuplente();
         }
         
-        public void buttonLipasa_Click()
+        public static void buttonLipasa_Click()
         {
             Bomba_Lipasa.SetDO(!Bomba_Lipasa.Status);
             RefreshGuiDigestorSuplente();
         }
 
-        public void buttonTrasvaseE_I_Click()
+        public static void buttonTrasvaseE_I_Click()
         {
             if (Bomba_Vaciado_Estomago.Simulation == false)
             {
@@ -1108,31 +1133,31 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        public void buttonBiliar4_Click()
+        public static void buttonBiliar4_Click()
         {
             Bomba_Extracto_Biliar4.SetDO(!Bomba_Extracto_Biliar4.Status);
             RefreshGuiDigestorSuplente();
         }
 
-        public void buttonBiliar2_Click()
+        public static void buttonBiliar2_Click()
         {
             Bomba_Extracto_Biliar2.SetDO(!Bomba_Extracto_Biliar2.Status);
             RefreshGuiDigestorSuplente();
         }
 
-        public void buttonPancreatina_Click()
+        public static void buttonPancreatina_Click()
         {
             BombaPancreatinaIntestino.SetDO(!BombaPancreatinaIntestino.Status);
             RefreshGuiDigestorSuplente();
         }
 
-        public void buttonNaOH_Click()
+        public static void buttonNaOH_Click()
         {
             BombaNaOHIntestino.SetDO(!BombaNaOHIntestino.Status);
             RefreshGuiDigestorSuplente();
         }
 
-        public void labelTipoControlE_Click()
+        public static void labelTipoControlE_Click()
         {
             try
             {
@@ -1147,7 +1172,7 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        public void labelTipoControlI_Click()
+        public static void labelTipoControlI_Click()
         {
             try
             {
@@ -1162,7 +1187,7 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        public void buttonBombaEntrada_Click()
+        public static void buttonBombaEntrada_Click()
         {
             if (Bomba_Vaciado_Intestino.Simulation == false)
             {
@@ -1177,43 +1202,43 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        public void buttonBombaPH0_Click()
+        public static void buttonBombaPH0_Click()
         {
             BombaPH0.SetDO(!BombaPH0.Status);
             RefreshGuiColon();
         }
 
-        public void buttonBomba0_1_Click()
+        public static void buttonBomba0_1_Click()
         {
             Bomba0_1.SetDO(!Bomba0_1.Status);
             RefreshGuiColon();
         }
 
-        public void buttonBombaPH1_Click()
+        public static void buttonBombaPH1_Click()
         {
             BombaPH1.SetDO(!BombaPH1.Status);
             RefreshGuiColon();
         }
 
-        public void buttonBomba1_2_Click()
+        public static void buttonBomba1_2_Click()
         {
             Bomba1_2.SetDO(!Bomba1_2.Status);
             RefreshGuiColon();
         }
 
-        public void buttonBombaPH2_Click()
+        public static void buttonBombaPH2_Click()
         {
             BombaPH2.SetDO(!BombaPH2.Status);
             RefreshGuiColon();
         }
 
-        public void buttonBombaSalida_Click()
+        public static void buttonBombaSalida_Click()
         {
             BombaSalida.SetDO(!BombaSalida.Status);
             RefreshGuiColon();
         }
 
-        public void labelTipoControl0_Click()
+        public static void labelTipoControl0_Click()
         {
             try
             {
@@ -1228,7 +1253,7 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        public void labelTipoControl1_Click()
+        public static void labelTipoControl1_Click()
         {
             try
             {
@@ -1243,7 +1268,7 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        public void labelTipoControl2_Click()
+        public static void labelTipoControl2_Click()
         {
             try
             {

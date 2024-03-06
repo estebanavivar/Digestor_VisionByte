@@ -61,6 +61,8 @@ namespace Digestor_Suplente_y_Colon
 
         private byte sizeout = 0;
         private bool reconnect = false;
+        private int failedTimes = 0;
+        public bool FailingPortavo = false;
 
 
         [DllImport("portavo.dll", EntryPoint = "PortavoConnect", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
@@ -111,6 +113,8 @@ namespace Digestor_Suplente_y_Colon
                         lectura[2] = reading[2];
                         lectura[3] = reading[3];
                         PH = BitConverter.ToSingle(lectura, 0);
+                        failedTimes = 0;
+                        FailingPortavo = false;
                         return PH;
                     }
                     else
@@ -133,6 +137,9 @@ namespace Digestor_Suplente_y_Colon
                         string errorMessage = "No se puede leer el PHmetro " + SN.ToString();
                         PHMetroLogger.AppendLineaRegistro(new string[] { DateTime.Now.ToString(), SN, errorMessage });
                         Console.WriteLine(errorMessage);
+                        failedTimes++;
+                        if (failedTimes > 15)
+                            FailingPortavo = true;
                         PH = -1;
                         return PH;
                     }
