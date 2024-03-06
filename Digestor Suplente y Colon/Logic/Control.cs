@@ -18,7 +18,7 @@ namespace Digestor_Suplente_y_Colon
         bool Simulacion = true;
         
         public bool AdultoNiño = true;                          //Modo adulto=true. Modo niño=false;
-        public bool FastMode = true;                                //Modo rápido true. Modo normal false
+        public bool FastMode = false;                                //Modo rápido true. Modo normal false
         int executionAction = 0;                                     //Al iniciar o acbar ciclo set a 0 (empieza por la uno)
         public string Acciones = "0";                           //string para almacenar el segundo/minuto de las acciones realizadas
         public int MuestrasRefresco = 0;                             //Variable contador para visualización de gráficas en refresco
@@ -909,7 +909,7 @@ namespace Digestor_Suplente_y_Colon
                 {
                     if (Properties.Settings.Default.tracker.Length > 0)
                     {
-                        DialogResult dialogResult = MessageBox.Show("No se ha seleccionado programa, sin embargo existe un programa abortado, ¿Desea reanudar el programa desde donde lo dejó? NOTA: Si lanza uno nuevo, perderá el progreso.", "Precaución", MessageBoxButtons.OKCancel);
+                        DialogResult dialogResult = MessageBox.Show("No se ha seleccionado programa, sin embargo existe un programa interrumpido, ¿Desea reanudar el programa desde donde lo dejó? NOTA: Si lanza uno nuevo, perderá el progreso.", "Precaución", MessageBoxButtons.OKCancel);
                         if (dialogResult == DialogResult.OK)
                         {
                             recipeTracker = JsonConvert.DeserializeObject<RecipeTracker>(Properties.Settings.Default.tracker);
