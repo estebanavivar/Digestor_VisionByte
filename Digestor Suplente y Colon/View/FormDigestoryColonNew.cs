@@ -84,19 +84,14 @@ namespace Digestor_Suplente_y_Colon
             GraficaPHE = new ZedGraphManager(zedGraphControlPHE, "PHE", Time, PH);
             GraficaPHI = new ZedGraphManager(zedGraphControlPHI, "PHI", Time, PH);
             
-            GraficaPH0 = new ZedGraphManager(zedGraphControlPH0, "PH0", Time, PH);
-            GraficaPH1 = new ZedGraphManager(zedGraphControlPH1, "PH1", Time, PH);
-            GraficaPH2 = new ZedGraphManager(zedGraphControlPH2, "PH2", Time, PH);
+            GraficaPH0 = new ZedGraphManager(zedGraphControlPH0, "PHA", Time, PH);
+            GraficaPH1 = new ZedGraphManager(zedGraphControlPH1, "PHT", Time, PH);
+            GraficaPH2 = new ZedGraphManager(zedGraphControlPH2, "PHD", Time, PH);
         }
 
         public void RefreshButton(Button button, bool active)
         {
             button.BackColor = active ? Color.Orange : Color.WhiteSmoke;
-        }
-
-        public void RefreshSensor(PictureBox pictureBox, bool active)
-        {
-            pictureBox.Image = active ? Properties.Resources.icono_water_level_ON : Properties.Resources.icono_water_level_OFF;
         }
 
         public void RefreshPump(PictureBox pictureBox, bool active)
@@ -155,11 +150,11 @@ namespace Digestor_Suplente_y_Colon
 
                 try
                 {
-                    labelControlActivoE.Text = control.MiControlPHEstomago.ControlActivo.ToString();
+                    labelControlActivoE.Text = control.MiControlPHEstomago.ControlActivo ? "Activado" : "Desactivado";
                 }
                 catch
                 {
-                    labelControlActivoE.Text = "false";
+                    labelControlActivoE.Text = "Error";
                 }
 
                 try
@@ -224,9 +219,9 @@ namespace Digestor_Suplente_y_Colon
                 RefreshPump(to2PictureBox, control.Bomba1_2.Status);
                 RefreshPump(salidaPictureBox, control.BombaSalida.Status);
 
-                RefreshSensor(sensor0PictureBox, control.SensorNivel0.Status);
-                RefreshSensor(sensor1PictureBox, control.SensorNivel1.Status);
-                RefreshSensor(sensor2PictureBox, control.SensorNivel2.Status);
+                RefreshButton(buttonNivel0, control.SensorNivel0.Status);
+                RefreshButton(buttonNivel1, control.SensorNivel1.Status);
+                RefreshButton(buttonNivel2, control.SensorNivel2.Status);
 
                 GraficaPH0.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetro0.PH);
                 GraficaPH1.AddPoint(Convert.ToDouble(control.MuestrasRefresco), control.PHmetro1.PH);
@@ -324,11 +319,11 @@ namespace Digestor_Suplente_y_Colon
         {
             try
             {
-                label.Text = controlPH.ControlActivo.ToString();
+                label.Text = controlPH.ControlActivo ? "Activado" : "Desactivado";
             }
             catch
             {
-                label.Text = "false";
+                label.Text = "Error";
             }
         }
 

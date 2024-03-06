@@ -125,18 +125,13 @@
             this.labelControlActivo2 = new System.Windows.Forms.Label();
             this.labelTipoControl2 = new System.Windows.Forms.Label();
             this.tableLayoutPanel36 = new System.Windows.Forms.TableLayoutPanel();
-            this.tableLayoutPanel52 = new System.Windows.Forms.TableLayoutPanel();
-            this.to2Label = new System.Windows.Forms.Label();
-            this.to2PictureBox = new System.Windows.Forms.PictureBox();
             this.tableLayoutPanel53 = new System.Windows.Forms.TableLayoutPanel();
             this.ph2Label = new System.Windows.Forms.Label();
-            this.ph2PictureBox = new System.Windows.Forms.PictureBox();
             this.tableLayoutPanel54 = new System.Windows.Forms.TableLayoutPanel();
             this.salidaLabel = new System.Windows.Forms.Label();
             this.salidaPictureBox = new System.Windows.Forms.PictureBox();
             this.zedGraphControlPH2 = new ZedGraph.ZedGraphControl();
             this.tableLayoutPanel57 = new System.Windows.Forms.TableLayoutPanel();
-            this.sensor2PictureBox = new System.Windows.Forms.PictureBox();
             this.groupBox0 = new System.Windows.Forms.GroupBox();
             this.tableLayoutPanel22 = new System.Windows.Forms.TableLayoutPanel();
             this.zedGraphControlPH0 = new ZedGraph.ZedGraphControl();
@@ -159,7 +154,6 @@
             this.ph0Label = new System.Windows.Forms.Label();
             this.ph0PictureBox = new System.Windows.Forms.PictureBox();
             this.tableLayoutPanel55 = new System.Windows.Forms.TableLayoutPanel();
-            this.sensor0PictureBox = new System.Windows.Forms.PictureBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.tableLayoutPanel26 = new System.Windows.Forms.TableLayoutPanel();
             this.tableLayoutPanel27 = new System.Windows.Forms.TableLayoutPanel();
@@ -176,13 +170,8 @@
             this.zedGraphControlPH1 = new ZedGraph.ZedGraphControl();
             this.tableLayoutPanel34 = new System.Windows.Forms.TableLayoutPanel();
             this.tableLayoutPanel50 = new System.Windows.Forms.TableLayoutPanel();
-            this.to1Label = new System.Windows.Forms.Label();
-            this.to1PictureBox = new System.Windows.Forms.PictureBox();
             this.tableLayoutPanel51 = new System.Windows.Forms.TableLayoutPanel();
-            this.ph1Label = new System.Windows.Forms.Label();
-            this.ph1PictureBox = new System.Windows.Forms.PictureBox();
             this.tableLayoutPanel56 = new System.Windows.Forms.TableLayoutPanel();
-            this.sensor1PictureBox = new System.Windows.Forms.PictureBox();
             this.groupboxSTARTSTOP = new System.Windows.Forms.GroupBox();
             this.tableLayoutPanel4 = new System.Windows.Forms.TableLayoutPanel();
             this.pictureBoxSTARTSTOP = new System.Windows.Forms.PictureBox();
@@ -224,6 +213,17 @@
             this.pictureBoxBloqueo = new System.Windows.Forms.PictureBox();
             this.tableLayoutPanel6 = new System.Windows.Forms.TableLayoutPanel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.tableLayoutPanel58 = new System.Windows.Forms.TableLayoutPanel();
+            this.to1PictureBox = new System.Windows.Forms.PictureBox();
+            this.to1Label = new System.Windows.Forms.Label();
+            this.ph1PictureBox = new System.Windows.Forms.PictureBox();
+            this.ph1Label = new System.Windows.Forms.Label();
+            this.to2PictureBox = new System.Windows.Forms.PictureBox();
+            this.to2Label = new System.Windows.Forms.Label();
+            this.ph2PictureBox = new System.Windows.Forms.PictureBox();
+            this.buttonNivel0 = new System.Windows.Forms.Button();
+            this.buttonNivel1 = new System.Windows.Forms.Button();
+            this.buttonNivel2 = new System.Windows.Forms.Button();
             this.tabControl.SuspendLayout();
             this.tabPageDigestor.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
@@ -269,14 +269,10 @@
             this.tableLayoutPanel31.SuspendLayout();
             this.tableLayoutPanel35.SuspendLayout();
             this.tableLayoutPanel36.SuspendLayout();
-            this.tableLayoutPanel52.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.to2PictureBox)).BeginInit();
             this.tableLayoutPanel53.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.ph2PictureBox)).BeginInit();
             this.tableLayoutPanel54.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.salidaPictureBox)).BeginInit();
             this.tableLayoutPanel57.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.sensor2PictureBox)).BeginInit();
             this.groupBox0.SuspendLayout();
             this.tableLayoutPanel22.SuspendLayout();
             this.tableLayoutPanel23.SuspendLayout();
@@ -288,7 +284,6 @@
             this.tableLayoutPanel49.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.ph0PictureBox)).BeginInit();
             this.tableLayoutPanel55.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.sensor0PictureBox)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.tableLayoutPanel26.SuspendLayout();
             this.tableLayoutPanel27.SuspendLayout();
@@ -296,11 +291,8 @@
             this.tableLayoutPanel33.SuspendLayout();
             this.tableLayoutPanel34.SuspendLayout();
             this.tableLayoutPanel50.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.to1PictureBox)).BeginInit();
             this.tableLayoutPanel51.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.ph1PictureBox)).BeginInit();
             this.tableLayoutPanel56.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.sensor1PictureBox)).BeginInit();
             this.groupboxSTARTSTOP.SuspendLayout();
             this.tableLayoutPanel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxSTARTSTOP)).BeginInit();
@@ -324,6 +316,11 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxBloqueo)).BeginInit();
             this.tableLayoutPanel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.tableLayoutPanel58.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.to1PictureBox)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ph1PictureBox)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.to2PictureBox)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ph2PictureBox)).BeginInit();
             this.SuspendLayout();
             // 
             // tabControl
@@ -344,10 +341,10 @@
             this.tabPageDigestor.Controls.Add(this.tableLayoutPanel1);
             this.tabPageDigestor.Location = new System.Drawing.Point(4, 22);
             this.tabPageDigestor.Name = "tabPageDigestor";
-            this.tabPageDigestor.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPageDigestor.Padding = new System.Windows.Forms.Padding(3, 3, 3, 3);
             this.tabPageDigestor.Size = new System.Drawing.Size(1023, 489);
             this.tabPageDigestor.TabIndex = 0;
-            this.tabPageDigestor.Text = "Digestor Suplente";
+            this.tabPageDigestor.Text = "Digestión Gastrointestinal";
             this.tabPageDigestor.UseVisualStyleBackColor = true;
             // 
             // tableLayoutPanel1
@@ -450,7 +447,7 @@
             this.label18.Name = "label18";
             this.label18.Size = new System.Drawing.Size(228, 40);
             this.label18.TabIndex = 22;
-            this.label18.Text = "Control Activo";
+            this.label18.Text = "Control PH";
             this.label18.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label21
@@ -476,7 +473,7 @@
             this.labelControlActivoI.Name = "labelControlActivoI";
             this.labelControlActivoI.Size = new System.Drawing.Size(228, 40);
             this.labelControlActivoI.TabIndex = 21;
-            this.labelControlActivoI.Text = "false";
+            this.labelControlActivoI.Text = "Desactivado";
             this.labelControlActivoI.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // tableLayoutPanel16
@@ -1333,7 +1330,7 @@
             this.labelControlActivoE.Name = "labelControlActivoE";
             this.labelControlActivoE.Size = new System.Drawing.Size(230, 40);
             this.labelControlActivoE.TabIndex = 12;
-            this.labelControlActivoE.Text = "false";
+            this.labelControlActivoE.Text = "Desactivado";
             this.labelControlActivoE.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // labelTipoControlE
@@ -1361,7 +1358,7 @@
             this.label17.Name = "label17";
             this.label17.Size = new System.Drawing.Size(230, 40);
             this.label17.TabIndex = 11;
-            this.label17.Text = "Control Activo";
+            this.label17.Text = "Control PH";
             this.label17.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // tableLayoutPanel2
@@ -1471,10 +1468,10 @@
             this.tabPageColon.Controls.Add(this.tableLayoutPanel18);
             this.tabPageColon.Location = new System.Drawing.Point(4, 22);
             this.tabPageColon.Name = "tabPageColon";
-            this.tabPageColon.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPageColon.Padding = new System.Windows.Forms.Padding(3, 3, 3, 3);
             this.tabPageColon.Size = new System.Drawing.Size(1023, 489);
             this.tabPageColon.TabIndex = 1;
-            this.tabPageColon.Text = "Colon Artificial";
+            this.tabPageColon.Text = "Colon";
             this.tabPageColon.UseVisualStyleBackColor = true;
             // 
             // tableLayoutPanel18
@@ -1492,7 +1489,7 @@
             this.tableLayoutPanel18.Name = "tableLayoutPanel18";
             this.tableLayoutPanel18.RowCount = 1;
             this.tableLayoutPanel18.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel18.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 483F));
+            this.tableLayoutPanel18.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 486F));
             this.tableLayoutPanel18.Size = new System.Drawing.Size(1017, 483);
             this.tableLayoutPanel18.TabIndex = 48;
             // 
@@ -1505,7 +1502,7 @@
             this.groupBox2.Size = new System.Drawing.Size(334, 477);
             this.groupBox2.TabIndex = 41;
             this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "COLON DESCENDENTE (2)";
+            this.groupBox2.Text = "COLON DESCENDENTE";
             // 
             // tableLayoutPanel29
             // 
@@ -1538,7 +1535,7 @@
             this.tableLayoutPanel30.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 10F));
             this.tableLayoutPanel30.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel30.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel30.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 16F));
+            this.tableLayoutPanel30.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 17F));
             this.tableLayoutPanel30.Controls.Add(this.tableLayoutPanel31, 1, 0);
             this.tableLayoutPanel30.Controls.Add(this.tableLayoutPanel35, 2, 0);
             this.tableLayoutPanel30.Controls.Add(this.label22, 1, 2);
@@ -1570,7 +1567,7 @@
             this.tableLayoutPanel31.Name = "tableLayoutPanel31";
             this.tableLayoutPanel31.RowCount = 1;
             this.tableLayoutPanel31.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel31.Size = new System.Drawing.Size(141, 40);
+            this.tableLayoutPanel31.Size = new System.Drawing.Size(140, 40);
             this.tableLayoutPanel31.TabIndex = 2;
             // 
             // PHDLabel
@@ -1596,7 +1593,7 @@
             this.labelPH2.ForeColor = System.Drawing.Color.Black;
             this.labelPH2.Location = new System.Drawing.Point(73, 0);
             this.labelPH2.Name = "labelPH2";
-            this.labelPH2.Size = new System.Drawing.Size(65, 40);
+            this.labelPH2.Size = new System.Drawing.Size(64, 40);
             this.labelPH2.TabIndex = 38;
             this.labelPH2.Text = "PHE";
             this.labelPH2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1609,12 +1606,12 @@
             this.tableLayoutPanel35.Controls.Add(this.label20, 0, 0);
             this.tableLayoutPanel35.Controls.Add(this.labelPH2ref, 1, 0);
             this.tableLayoutPanel35.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel35.Location = new System.Drawing.Point(151, 0);
+            this.tableLayoutPanel35.Location = new System.Drawing.Point(150, 0);
             this.tableLayoutPanel35.Margin = new System.Windows.Forms.Padding(0);
             this.tableLayoutPanel35.Name = "tableLayoutPanel35";
             this.tableLayoutPanel35.RowCount = 1;
             this.tableLayoutPanel35.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel35.Size = new System.Drawing.Size(141, 40);
+            this.tableLayoutPanel35.Size = new System.Drawing.Size(140, 40);
             this.tableLayoutPanel35.TabIndex = 1;
             // 
             // label20
@@ -1638,7 +1635,7 @@
             this.labelPH2ref.ForeColor = System.Drawing.Color.Black;
             this.labelPH2ref.Location = new System.Drawing.Point(73, 0);
             this.labelPH2ref.Name = "labelPH2ref";
-            this.labelPH2ref.Size = new System.Drawing.Size(65, 40);
+            this.labelPH2ref.Size = new System.Drawing.Size(64, 40);
             this.labelPH2ref.TabIndex = 35;
             this.labelPH2ref.Text = "PHEref";
             this.labelPH2ref.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1651,7 +1648,7 @@
             this.label22.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
             this.label22.Location = new System.Drawing.Point(13, 80);
             this.label22.Name = "label22";
-            this.label22.Size = new System.Drawing.Size(135, 40);
+            this.label22.Size = new System.Drawing.Size(134, 40);
             this.label22.TabIndex = 39;
             this.label22.Text = "Tipo Control";
             this.label22.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1664,9 +1661,9 @@
             this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
             this.label7.Location = new System.Drawing.Point(13, 40);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(135, 40);
+            this.label7.Size = new System.Drawing.Size(134, 40);
             this.label7.TabIndex = 41;
-            this.label7.Text = "Control Activo";
+            this.label7.Text = "Control PH";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // labelControlActivo2
@@ -1675,11 +1672,11 @@
             this.labelControlActivo2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelControlActivo2.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelControlActivo2.ForeColor = System.Drawing.Color.Black;
-            this.labelControlActivo2.Location = new System.Drawing.Point(154, 40);
+            this.labelControlActivo2.Location = new System.Drawing.Point(153, 40);
             this.labelControlActivo2.Name = "labelControlActivo2";
-            this.labelControlActivo2.Size = new System.Drawing.Size(135, 40);
+            this.labelControlActivo2.Size = new System.Drawing.Size(134, 40);
             this.labelControlActivo2.TabIndex = 42;
-            this.labelControlActivo2.Text = "false";
+            this.labelControlActivo2.Text = "Desactivado";
             this.labelControlActivo2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // labelTipoControl2
@@ -1689,9 +1686,9 @@
             this.labelTipoControl2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelTipoControl2.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelTipoControl2.ForeColor = System.Drawing.Color.Black;
-            this.labelTipoControl2.Location = new System.Drawing.Point(154, 80);
+            this.labelTipoControl2.Location = new System.Drawing.Point(153, 80);
             this.labelTipoControl2.Name = "labelTipoControl2";
-            this.labelTipoControl2.Size = new System.Drawing.Size(135, 40);
+            this.labelTipoControl2.Size = new System.Drawing.Size(134, 40);
             this.labelTipoControl2.TabIndex = 40;
             this.labelTipoControl2.Text = "false";
             this.labelTipoControl2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1699,17 +1696,16 @@
             // 
             // tableLayoutPanel36
             // 
-            this.tableLayoutPanel36.ColumnCount = 7;
-            this.tableLayoutPanel36.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
+            this.tableLayoutPanel36.ColumnCount = 5;
+            this.tableLayoutPanel36.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 45F));
             this.tableLayoutPanel36.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 100F));
             this.tableLayoutPanel36.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 10F));
             this.tableLayoutPanel36.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 100F));
-            this.tableLayoutPanel36.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel36.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 100F));
-            this.tableLayoutPanel36.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
-            this.tableLayoutPanel36.Controls.Add(this.tableLayoutPanel52, 1, 0);
-            this.tableLayoutPanel36.Controls.Add(this.tableLayoutPanel53, 3, 0);
-            this.tableLayoutPanel36.Controls.Add(this.tableLayoutPanel54, 5, 0);
+            this.tableLayoutPanel36.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 45F));
+            this.tableLayoutPanel36.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel36.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel36.Controls.Add(this.tableLayoutPanel53, 1, 0);
+            this.tableLayoutPanel36.Controls.Add(this.tableLayoutPanel54, 3, 0);
             this.tableLayoutPanel36.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel36.Location = new System.Drawing.Point(13, 351);
             this.tableLayoutPanel36.Name = "tableLayoutPanel36";
@@ -1717,47 +1713,6 @@
             this.tableLayoutPanel36.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel36.Size = new System.Drawing.Size(302, 94);
             this.tableLayoutPanel36.TabIndex = 27;
-            // 
-            // tableLayoutPanel52
-            // 
-            this.tableLayoutPanel52.ColumnCount = 1;
-            this.tableLayoutPanel52.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel52.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tableLayoutPanel52.Controls.Add(this.to2Label, 0, 1);
-            this.tableLayoutPanel52.Controls.Add(this.to2PictureBox, 0, 0);
-            this.tableLayoutPanel52.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel52.Location = new System.Drawing.Point(3, 3);
-            this.tableLayoutPanel52.Name = "tableLayoutPanel52";
-            this.tableLayoutPanel52.RowCount = 2;
-            this.tableLayoutPanel52.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
-            this.tableLayoutPanel52.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tableLayoutPanel52.Size = new System.Drawing.Size(94, 88);
-            this.tableLayoutPanel52.TabIndex = 21;
-            // 
-            // to2Label
-            // 
-            this.to2Label.AutoSize = true;
-            this.to2Label.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.to2Label.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.to2Label.Location = new System.Drawing.Point(3, 66);
-            this.to2Label.Name = "to2Label";
-            this.to2Label.Size = new System.Drawing.Size(88, 22);
-            this.to2Label.TabIndex = 0;
-            this.to2Label.Text = "R4 -> R5";
-            this.to2Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // to2PictureBox
-            // 
-            this.to2PictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.to2PictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.to2PictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
-            this.to2PictureBox.Location = new System.Drawing.Point(3, 3);
-            this.to2PictureBox.Name = "to2PictureBox";
-            this.to2PictureBox.Size = new System.Drawing.Size(88, 60);
-            this.to2PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.to2PictureBox.TabIndex = 1;
-            this.to2PictureBox.TabStop = false;
-            this.to2PictureBox.Click += new System.EventHandler(this.buttonBomba1_2_Click);
             // 
             // tableLayoutPanel53
             // 
@@ -1767,7 +1722,7 @@
             this.tableLayoutPanel53.Controls.Add(this.ph2Label, 0, 1);
             this.tableLayoutPanel53.Controls.Add(this.ph2PictureBox, 0, 0);
             this.tableLayoutPanel53.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel53.Location = new System.Drawing.Point(103, 3);
+            this.tableLayoutPanel53.Location = new System.Drawing.Point(48, 3);
             this.tableLayoutPanel53.Name = "tableLayoutPanel53";
             this.tableLayoutPanel53.RowCount = 2;
             this.tableLayoutPanel53.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
@@ -1787,19 +1742,6 @@
             this.ph2Label.Text = "pH R5";
             this.ph2Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
-            // ph2PictureBox
-            // 
-            this.ph2PictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.ph2PictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.ph2PictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
-            this.ph2PictureBox.Location = new System.Drawing.Point(3, 3);
-            this.ph2PictureBox.Name = "ph2PictureBox";
-            this.ph2PictureBox.Size = new System.Drawing.Size(88, 60);
-            this.ph2PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.ph2PictureBox.TabIndex = 1;
-            this.ph2PictureBox.TabStop = false;
-            this.ph2PictureBox.Click += new System.EventHandler(this.buttonBombaPH2_Click);
-            // 
             // tableLayoutPanel54
             // 
             this.tableLayoutPanel54.ColumnCount = 1;
@@ -1808,7 +1750,7 @@
             this.tableLayoutPanel54.Controls.Add(this.salidaLabel, 0, 1);
             this.tableLayoutPanel54.Controls.Add(this.salidaPictureBox, 0, 0);
             this.tableLayoutPanel54.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel54.Location = new System.Drawing.Point(203, 3);
+            this.tableLayoutPanel54.Location = new System.Drawing.Point(158, 3);
             this.tableLayoutPanel54.Name = "tableLayoutPanel54";
             this.tableLayoutPanel54.RowCount = 2;
             this.tableLayoutPanel54.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
@@ -1861,31 +1803,18 @@
             // tableLayoutPanel57
             // 
             this.tableLayoutPanel57.ColumnCount = 3;
-            this.tableLayoutPanel57.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 35F));
-            this.tableLayoutPanel57.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
-            this.tableLayoutPanel57.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 35F));
-            this.tableLayoutPanel57.Controls.Add(this.sensor2PictureBox, 1, 0);
+            this.tableLayoutPanel57.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 10F));
+            this.tableLayoutPanel57.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 80F));
+            this.tableLayoutPanel57.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 10F));
+            this.tableLayoutPanel57.Controls.Add(this.buttonNivel2, 1, 0);
             this.tableLayoutPanel57.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel57.Location = new System.Drawing.Point(10, 178);
             this.tableLayoutPanel57.Margin = new System.Windows.Forms.Padding(0);
             this.tableLayoutPanel57.Name = "tableLayoutPanel57";
             this.tableLayoutPanel57.RowCount = 1;
             this.tableLayoutPanel57.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel57.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.tableLayoutPanel57.Size = new System.Drawing.Size(308, 30);
             this.tableLayoutPanel57.TabIndex = 28;
-            // 
-            // sensor2PictureBox
-            // 
-            this.sensor2PictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.sensor2PictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icono_water_level_OFF;
-            this.sensor2PictureBox.Location = new System.Drawing.Point(107, 0);
-            this.sensor2PictureBox.Margin = new System.Windows.Forms.Padding(0);
-            this.sensor2PictureBox.Name = "sensor2PictureBox";
-            this.sensor2PictureBox.Size = new System.Drawing.Size(92, 30);
-            this.sensor2PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.sensor2PictureBox.TabIndex = 0;
-            this.sensor2PictureBox.TabStop = false;
             // 
             // groupBox0
             // 
@@ -1896,7 +1825,7 @@
             this.groupBox0.Size = new System.Drawing.Size(332, 477);
             this.groupBox0.TabIndex = 39;
             this.groupBox0.TabStop = false;
-            this.groupBox0.Text = "COLON ASCENDENTE (0)";
+            this.groupBox0.Text = "COLON ASCENDENTE";
             // 
             // tableLayoutPanel22
             // 
@@ -1946,7 +1875,7 @@
             this.tableLayoutPanel23.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 10F));
             this.tableLayoutPanel23.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel23.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel23.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel23.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 21F));
             this.tableLayoutPanel23.Controls.Add(this.tableLayoutPanel24, 1, 0);
             this.tableLayoutPanel23.Controls.Add(this.labelTipoControl0, 2, 2);
             this.tableLayoutPanel23.Controls.Add(this.labelControlActivo0, 2, 1);
@@ -1978,7 +1907,7 @@
             this.tableLayoutPanel24.Name = "tableLayoutPanel24";
             this.tableLayoutPanel24.RowCount = 1;
             this.tableLayoutPanel24.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel24.Size = new System.Drawing.Size(138, 40);
+            this.tableLayoutPanel24.Size = new System.Drawing.Size(137, 40);
             this.tableLayoutPanel24.TabIndex = 2;
             // 
             // PHALabel
@@ -1990,7 +1919,7 @@
             this.PHALabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
             this.PHALabel.Location = new System.Drawing.Point(3, 0);
             this.PHALabel.Name = "PHALabel";
-            this.PHALabel.Size = new System.Drawing.Size(63, 40);
+            this.PHALabel.Size = new System.Drawing.Size(62, 40);
             this.PHALabel.TabIndex = 21;
             this.PHALabel.Text = "PHA";
             this.PHALabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -2002,7 +1931,7 @@
             this.labelPH0.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelPH0.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelPH0.ForeColor = System.Drawing.Color.Black;
-            this.labelPH0.Location = new System.Drawing.Point(72, 0);
+            this.labelPH0.Location = new System.Drawing.Point(71, 0);
             this.labelPH0.Name = "labelPH0";
             this.labelPH0.Size = new System.Drawing.Size(63, 40);
             this.labelPH0.TabIndex = 22;
@@ -2016,9 +1945,9 @@
             this.labelTipoControl0.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelTipoControl0.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelTipoControl0.ForeColor = System.Drawing.Color.Black;
-            this.labelTipoControl0.Location = new System.Drawing.Point(151, 80);
+            this.labelTipoControl0.Location = new System.Drawing.Point(150, 80);
             this.labelTipoControl0.Name = "labelTipoControl0";
-            this.labelTipoControl0.Size = new System.Drawing.Size(132, 40);
+            this.labelTipoControl0.Size = new System.Drawing.Size(131, 40);
             this.labelTipoControl0.TabIndex = 24;
             this.labelTipoControl0.Text = "false";
             this.labelTipoControl0.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -2030,11 +1959,11 @@
             this.labelControlActivo0.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelControlActivo0.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelControlActivo0.ForeColor = System.Drawing.Color.Black;
-            this.labelControlActivo0.Location = new System.Drawing.Point(151, 40);
+            this.labelControlActivo0.Location = new System.Drawing.Point(150, 40);
             this.labelControlActivo0.Name = "labelControlActivo0";
-            this.labelControlActivo0.Size = new System.Drawing.Size(132, 40);
+            this.labelControlActivo0.Size = new System.Drawing.Size(131, 40);
             this.labelControlActivo0.TabIndex = 26;
-            this.labelControlActivo0.Text = "false";
+            this.labelControlActivo0.Text = "Desactivado";
             this.labelControlActivo0.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label30
@@ -2045,7 +1974,7 @@
             this.label30.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
             this.label30.Location = new System.Drawing.Point(13, 80);
             this.label30.Name = "label30";
-            this.label30.Size = new System.Drawing.Size(132, 40);
+            this.label30.Size = new System.Drawing.Size(131, 40);
             this.label30.TabIndex = 23;
             this.label30.Text = "Tipo Control";
             this.label30.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -2058,12 +1987,12 @@
             this.tableLayoutPanel25.Controls.Add(this.label32, 0, 0);
             this.tableLayoutPanel25.Controls.Add(this.labelPH0ref, 1, 0);
             this.tableLayoutPanel25.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel25.Location = new System.Drawing.Point(148, 0);
+            this.tableLayoutPanel25.Location = new System.Drawing.Point(147, 0);
             this.tableLayoutPanel25.Margin = new System.Windows.Forms.Padding(0);
             this.tableLayoutPanel25.Name = "tableLayoutPanel25";
             this.tableLayoutPanel25.RowCount = 1;
             this.tableLayoutPanel25.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel25.Size = new System.Drawing.Size(138, 40);
+            this.tableLayoutPanel25.Size = new System.Drawing.Size(137, 40);
             this.tableLayoutPanel25.TabIndex = 1;
             // 
             // label32
@@ -2074,7 +2003,7 @@
             this.label32.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
             this.label32.Location = new System.Drawing.Point(3, 0);
             this.label32.Name = "label32";
-            this.label32.Size = new System.Drawing.Size(63, 40);
+            this.label32.Size = new System.Drawing.Size(62, 40);
             this.label32.TabIndex = 20;
             this.label32.Text = "PHAref";
             this.label32.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -2085,7 +2014,7 @@
             this.labelPH0ref.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelPH0ref.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelPH0ref.ForeColor = System.Drawing.Color.Black;
-            this.labelPH0ref.Location = new System.Drawing.Point(72, 0);
+            this.labelPH0ref.Location = new System.Drawing.Point(71, 0);
             this.labelPH0ref.Name = "labelPH0ref";
             this.labelPH0ref.Size = new System.Drawing.Size(63, 40);
             this.labelPH0ref.TabIndex = 19;
@@ -2100,21 +2029,24 @@
             this.label29.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
             this.label29.Location = new System.Drawing.Point(13, 40);
             this.label29.Name = "label29";
-            this.label29.Size = new System.Drawing.Size(132, 40);
+            this.label29.Size = new System.Drawing.Size(131, 40);
             this.label29.TabIndex = 25;
-            this.label29.Text = "Control Activo";
+            this.label29.Text = "Control PH";
             this.label29.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // tableLayoutPanel32
             // 
-            this.tableLayoutPanel32.ColumnCount = 5;
+            this.tableLayoutPanel32.ColumnCount = 7;
             this.tableLayoutPanel32.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 45F));
             this.tableLayoutPanel32.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 100F));
-            this.tableLayoutPanel32.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 10F));
+            this.tableLayoutPanel32.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 5F));
+            this.tableLayoutPanel32.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 100F));
+            this.tableLayoutPanel32.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 5F));
             this.tableLayoutPanel32.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 100F));
             this.tableLayoutPanel32.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 45F));
             this.tableLayoutPanel32.Controls.Add(this.tableLayoutPanel48, 1, 0);
             this.tableLayoutPanel32.Controls.Add(this.tableLayoutPanel49, 3, 0);
+            this.tableLayoutPanel32.Controls.Add(this.tableLayoutPanel58, 5, 0);
             this.tableLayoutPanel32.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel32.Location = new System.Drawing.Point(13, 351);
             this.tableLayoutPanel32.Name = "tableLayoutPanel32";
@@ -2131,7 +2063,7 @@
             this.tableLayoutPanel48.Controls.Add(this.entradaLabel, 0, 1);
             this.tableLayoutPanel48.Controls.Add(this.entradaPictureBox, 0, 0);
             this.tableLayoutPanel48.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel48.Location = new System.Drawing.Point(48, 3);
+            this.tableLayoutPanel48.Location = new System.Drawing.Point(3, 3);
             this.tableLayoutPanel48.Name = "tableLayoutPanel48";
             this.tableLayoutPanel48.RowCount = 2;
             this.tableLayoutPanel48.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
@@ -2172,7 +2104,7 @@
             this.tableLayoutPanel49.Controls.Add(this.ph0Label, 0, 1);
             this.tableLayoutPanel49.Controls.Add(this.ph0PictureBox, 0, 0);
             this.tableLayoutPanel49.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel49.Location = new System.Drawing.Point(158, 3);
+            this.tableLayoutPanel49.Location = new System.Drawing.Point(103, 3);
             this.tableLayoutPanel49.Name = "tableLayoutPanel49";
             this.tableLayoutPanel49.RowCount = 2;
             this.tableLayoutPanel49.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
@@ -2208,10 +2140,10 @@
             // tableLayoutPanel55
             // 
             this.tableLayoutPanel55.ColumnCount = 3;
-            this.tableLayoutPanel55.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 35F));
-            this.tableLayoutPanel55.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
-            this.tableLayoutPanel55.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 35F));
-            this.tableLayoutPanel55.Controls.Add(this.sensor0PictureBox, 1, 0);
+            this.tableLayoutPanel55.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 10F));
+            this.tableLayoutPanel55.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 80F));
+            this.tableLayoutPanel55.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 10F));
+            this.tableLayoutPanel55.Controls.Add(this.buttonNivel0, 1, 0);
             this.tableLayoutPanel55.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel55.Location = new System.Drawing.Point(10, 178);
             this.tableLayoutPanel55.Margin = new System.Windows.Forms.Padding(0);
@@ -2220,18 +2152,6 @@
             this.tableLayoutPanel55.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel55.Size = new System.Drawing.Size(306, 30);
             this.tableLayoutPanel55.TabIndex = 28;
-            // 
-            // sensor0PictureBox
-            // 
-            this.sensor0PictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.sensor0PictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icono_water_level_OFF;
-            this.sensor0PictureBox.Location = new System.Drawing.Point(107, 0);
-            this.sensor0PictureBox.Margin = new System.Windows.Forms.Padding(0);
-            this.sensor0PictureBox.Name = "sensor0PictureBox";
-            this.sensor0PictureBox.Size = new System.Drawing.Size(91, 30);
-            this.sensor0PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.sensor0PictureBox.TabIndex = 0;
-            this.sensor0PictureBox.TabStop = false;
             // 
             // groupBox1
             // 
@@ -2242,7 +2162,7 @@
             this.groupBox1.Size = new System.Drawing.Size(333, 477);
             this.groupBox1.TabIndex = 40;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "COLON TRANSVERSAL (1)";
+            this.groupBox1.Text = "COLON TRANSVERSAL";
             // 
             // tableLayoutPanel26
             // 
@@ -2363,7 +2283,7 @@
             this.labelControlActivo1.Name = "labelControlActivo1";
             this.labelControlActivo1.Size = new System.Drawing.Size(135, 40);
             this.labelControlActivo1.TabIndex = 34;
-            this.labelControlActivo1.Text = "false";
+            this.labelControlActivo1.Text = "Desactivado";
             this.labelControlActivo1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // tableLayoutPanel33
@@ -2418,7 +2338,7 @@
             this.label25.Name = "label25";
             this.label25.Size = new System.Drawing.Size(135, 40);
             this.label25.TabIndex = 33;
-            this.label25.Text = "Control Activo";
+            this.label25.Text = "Control PH";
             this.label25.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label27
@@ -2474,8 +2394,8 @@
             this.tableLayoutPanel50.ColumnCount = 1;
             this.tableLayoutPanel50.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel50.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tableLayoutPanel50.Controls.Add(this.to1Label, 0, 1);
-            this.tableLayoutPanel50.Controls.Add(this.to1PictureBox, 0, 0);
+            this.tableLayoutPanel50.Controls.Add(this.ph1Label, 0, 1);
+            this.tableLayoutPanel50.Controls.Add(this.ph1PictureBox, 0, 0);
             this.tableLayoutPanel50.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel50.Location = new System.Drawing.Point(48, 3);
             this.tableLayoutPanel50.Name = "tableLayoutPanel50";
@@ -2485,38 +2405,13 @@
             this.tableLayoutPanel50.Size = new System.Drawing.Size(94, 88);
             this.tableLayoutPanel50.TabIndex = 20;
             // 
-            // to1Label
-            // 
-            this.to1Label.AutoSize = true;
-            this.to1Label.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.to1Label.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.to1Label.Location = new System.Drawing.Point(3, 66);
-            this.to1Label.Name = "to1Label";
-            this.to1Label.Size = new System.Drawing.Size(88, 22);
-            this.to1Label.TabIndex = 0;
-            this.to1Label.Text = "R3 -> R4";
-            this.to1Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // to1PictureBox
-            // 
-            this.to1PictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.to1PictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.to1PictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
-            this.to1PictureBox.Location = new System.Drawing.Point(3, 3);
-            this.to1PictureBox.Name = "to1PictureBox";
-            this.to1PictureBox.Size = new System.Drawing.Size(88, 60);
-            this.to1PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.to1PictureBox.TabIndex = 1;
-            this.to1PictureBox.TabStop = false;
-            this.to1PictureBox.Click += new System.EventHandler(this.buttonBomba0_1_Click);
-            // 
             // tableLayoutPanel51
             // 
             this.tableLayoutPanel51.ColumnCount = 1;
             this.tableLayoutPanel51.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel51.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tableLayoutPanel51.Controls.Add(this.ph1Label, 0, 1);
-            this.tableLayoutPanel51.Controls.Add(this.ph1PictureBox, 0, 0);
+            this.tableLayoutPanel51.Controls.Add(this.to2Label, 0, 1);
+            this.tableLayoutPanel51.Controls.Add(this.to2PictureBox, 0, 0);
             this.tableLayoutPanel51.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel51.Location = new System.Drawing.Point(158, 3);
             this.tableLayoutPanel51.Name = "tableLayoutPanel51";
@@ -2526,59 +2421,21 @@
             this.tableLayoutPanel51.Size = new System.Drawing.Size(94, 88);
             this.tableLayoutPanel51.TabIndex = 21;
             // 
-            // ph1Label
-            // 
-            this.ph1Label.AutoSize = true;
-            this.ph1Label.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.ph1Label.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ph1Label.Location = new System.Drawing.Point(3, 66);
-            this.ph1Label.Name = "ph1Label";
-            this.ph1Label.Size = new System.Drawing.Size(88, 22);
-            this.ph1Label.TabIndex = 0;
-            this.ph1Label.Text = "pH R4";
-            this.ph1Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // ph1PictureBox
-            // 
-            this.ph1PictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.ph1PictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.ph1PictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
-            this.ph1PictureBox.Location = new System.Drawing.Point(3, 3);
-            this.ph1PictureBox.Name = "ph1PictureBox";
-            this.ph1PictureBox.Size = new System.Drawing.Size(88, 60);
-            this.ph1PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.ph1PictureBox.TabIndex = 1;
-            this.ph1PictureBox.TabStop = false;
-            this.ph1PictureBox.Click += new System.EventHandler(this.buttonBombaPH1_Click);
-            // 
             // tableLayoutPanel56
             // 
             this.tableLayoutPanel56.ColumnCount = 3;
-            this.tableLayoutPanel56.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 35F));
-            this.tableLayoutPanel56.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
-            this.tableLayoutPanel56.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 35F));
-            this.tableLayoutPanel56.Controls.Add(this.sensor1PictureBox, 1, 0);
+            this.tableLayoutPanel56.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 10F));
+            this.tableLayoutPanel56.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 80F));
+            this.tableLayoutPanel56.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 10F));
+            this.tableLayoutPanel56.Controls.Add(this.buttonNivel1, 1, 0);
             this.tableLayoutPanel56.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel56.Location = new System.Drawing.Point(10, 178);
             this.tableLayoutPanel56.Margin = new System.Windows.Forms.Padding(0);
             this.tableLayoutPanel56.Name = "tableLayoutPanel56";
             this.tableLayoutPanel56.RowCount = 1;
             this.tableLayoutPanel56.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel56.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.tableLayoutPanel56.Size = new System.Drawing.Size(307, 30);
             this.tableLayoutPanel56.TabIndex = 28;
-            // 
-            // sensor1PictureBox
-            // 
-            this.sensor1PictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.sensor1PictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icono_water_level_OFF;
-            this.sensor1PictureBox.Location = new System.Drawing.Point(107, 0);
-            this.sensor1PictureBox.Margin = new System.Windows.Forms.Padding(0);
-            this.sensor1PictureBox.Name = "sensor1PictureBox";
-            this.sensor1PictureBox.Size = new System.Drawing.Size(92, 30);
-            this.sensor1PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.sensor1PictureBox.TabIndex = 0;
-            this.sensor1PictureBox.TabStop = false;
             // 
             // groupboxSTARTSTOP
             // 
@@ -2638,9 +2495,9 @@
             // 
             this.groupBoxPC.Controls.Add(this.tableLayoutPanel7);
             this.groupBoxPC.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.groupBoxPC.Location = new System.Drawing.Point(78, 3);
+            this.groupBoxPC.Location = new System.Drawing.Point(74, 3);
             this.groupBoxPC.Name = "groupBoxPC";
-            this.groupBoxPC.Size = new System.Drawing.Size(171, 105);
+            this.groupBoxPC.Size = new System.Drawing.Size(278, 105);
             this.groupBoxPC.TabIndex = 42;
             this.groupBoxPC.TabStop = false;
             this.groupBoxPC.Text = "Periodos y Ciclos";
@@ -2648,11 +2505,11 @@
             // tableLayoutPanel7
             // 
             this.tableLayoutPanel7.ColumnCount = 5;
-            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 45F));
-            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 80F));
             this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 10F));
             this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 80F));
-            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 45F));
+            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 8.571428F));
+            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 71.42857F));
+            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 10F));
             this.tableLayoutPanel7.Controls.Add(this.labelminutes, 3, 2);
             this.tableLayoutPanel7.Controls.Add(this.label1, 1, 2);
             this.tableLayoutPanel7.Controls.Add(this.label11, 1, 0);
@@ -2666,7 +2523,7 @@
             this.tableLayoutPanel7.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this.tableLayoutPanel7.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this.tableLayoutPanel7.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel7.Size = new System.Drawing.Size(165, 86);
+            this.tableLayoutPanel7.Size = new System.Drawing.Size(272, 86);
             this.tableLayoutPanel7.TabIndex = 39;
             // 
             // labelminutes
@@ -2675,9 +2532,9 @@
             this.labelminutes.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelminutes.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelminutes.ForeColor = System.Drawing.Color.Black;
-            this.labelminutes.Location = new System.Drawing.Point(85, 56);
+            this.labelminutes.Location = new System.Drawing.Point(118, 56);
             this.labelminutes.Name = "labelminutes";
-            this.labelminutes.Size = new System.Drawing.Size(74, 30);
+            this.labelminutes.Size = new System.Drawing.Size(131, 30);
             this.labelminutes.TabIndex = 18;
             this.labelminutes.Text = "min";
             this.labelminutes.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -2688,7 +2545,7 @@
             this.label1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label1.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.label1.Location = new System.Drawing.Point(5, 56);
+            this.label1.Location = new System.Drawing.Point(22, 56);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(74, 30);
             this.label1.TabIndex = 19;
@@ -2701,7 +2558,7 @@
             this.label11.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label11.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.label11.Location = new System.Drawing.Point(5, 0);
+            this.label11.Location = new System.Drawing.Point(22, 0);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(74, 28);
             this.label11.TabIndex = 16;
@@ -2713,9 +2570,9 @@
             this.labelT.AutoSize = true;
             this.labelT.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelT.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelT.Location = new System.Drawing.Point(85, 28);
+            this.labelT.Location = new System.Drawing.Point(118, 28);
             this.labelT.Name = "labelT";
-            this.labelT.Size = new System.Drawing.Size(74, 28);
+            this.labelT.Size = new System.Drawing.Size(131, 28);
             this.labelT.TabIndex = 11;
             this.labelT.Text = "T";
             this.labelT.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -2726,7 +2583,7 @@
             this.label8.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label8.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.label8.Location = new System.Drawing.Point(5, 28);
+            this.label8.Location = new System.Drawing.Point(22, 28);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(74, 28);
             this.label8.TabIndex = 10;
@@ -2738,9 +2595,9 @@
             this.labelCiclo.AutoSize = true;
             this.labelCiclo.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelCiclo.Font = new System.Drawing.Font("Verdana", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelCiclo.Location = new System.Drawing.Point(85, 0);
+            this.labelCiclo.Location = new System.Drawing.Point(118, 0);
             this.labelCiclo.Name = "labelCiclo";
-            this.labelCiclo.Size = new System.Drawing.Size(74, 28);
+            this.labelCiclo.Size = new System.Drawing.Size(131, 28);
             this.labelCiclo.TabIndex = 17;
             this.labelCiclo.Text = "Ciclo";
             this.labelCiclo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -2751,7 +2608,7 @@
             this.groupBoxAcciones.Dock = System.Windows.Forms.DockStyle.Fill;
             this.groupBoxAcciones.Location = new System.Drawing.Point(3, 3);
             this.groupBoxAcciones.Name = "groupBoxAcciones";
-            this.groupBoxAcciones.Size = new System.Drawing.Size(69, 105);
+            this.groupBoxAcciones.Size = new System.Drawing.Size(65, 105);
             this.groupBoxAcciones.TabIndex = 39;
             this.groupBoxAcciones.TabStop = false;
             this.groupBoxAcciones.Text = "Acciones";
@@ -2766,7 +2623,7 @@
             this.tableLayoutPanel19.Name = "tableLayoutPanel19";
             this.tableLayoutPanel19.RowCount = 1;
             this.tableLayoutPanel19.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel19.Size = new System.Drawing.Size(63, 86);
+            this.tableLayoutPanel19.Size = new System.Drawing.Size(59, 86);
             this.tableLayoutPanel19.TabIndex = 0;
             // 
             // labelAcciones
@@ -2777,7 +2634,7 @@
             this.labelAcciones.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
             this.labelAcciones.Location = new System.Drawing.Point(3, 0);
             this.labelAcciones.Name = "labelAcciones";
-            this.labelAcciones.Size = new System.Drawing.Size(57, 86);
+            this.labelAcciones.Size = new System.Drawing.Size(53, 86);
             this.labelAcciones.TabIndex = 14;
             this.labelAcciones.Text = "Acc";
             this.labelAcciones.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -2818,8 +2675,8 @@
             // tableLayoutPanel5
             // 
             this.tableLayoutPanel5.ColumnCount = 2;
-            this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 75F));
-            this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 65F));
+            this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 35F));
             this.tableLayoutPanel5.Controls.Add(this.tableLayoutPanel8, 0, 0);
             this.tableLayoutPanel5.Controls.Add(this.tableLayoutPanel20, 1, 0);
             this.tableLayoutPanel5.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -2842,7 +2699,7 @@
             this.tableLayoutPanel8.Name = "tableLayoutPanel8";
             this.tableLayoutPanel8.RowCount = 1;
             this.tableLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel8.Size = new System.Drawing.Size(767, 111);
+            this.tableLayoutPanel8.Size = new System.Drawing.Size(664, 111);
             this.tableLayoutPanel8.TabIndex = 42;
             // 
             // labelProgSelccionado
@@ -2853,7 +2710,7 @@
             this.labelProgSelccionado.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
             this.labelProgSelccionado.Location = new System.Drawing.Point(178, 0);
             this.labelProgSelccionado.Name = "labelProgSelccionado";
-            this.labelProgSelccionado.Size = new System.Drawing.Size(586, 111);
+            this.labelProgSelccionado.Size = new System.Drawing.Size(483, 111);
             this.labelProgSelccionado.TabIndex = 33;
             this.labelProgSelccionado.Text = "Ejecutando: No seleccionado";
             this.labelProgSelccionado.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -2861,16 +2718,16 @@
             // tableLayoutPanel20
             // 
             this.tableLayoutPanel20.ColumnCount = 2;
-            this.tableLayoutPanel20.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
-            this.tableLayoutPanel20.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 70F));
+            this.tableLayoutPanel20.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tableLayoutPanel20.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 80F));
             this.tableLayoutPanel20.Controls.Add(this.groupBoxPC, 1, 0);
             this.tableLayoutPanel20.Controls.Add(this.groupBoxAcciones, 0, 0);
             this.tableLayoutPanel20.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel20.Location = new System.Drawing.Point(776, 3);
+            this.tableLayoutPanel20.Location = new System.Drawing.Point(673, 3);
             this.tableLayoutPanel20.Name = "tableLayoutPanel20";
             this.tableLayoutPanel20.RowCount = 1;
             this.tableLayoutPanel20.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel20.Size = new System.Drawing.Size(252, 111);
+            this.tableLayoutPanel20.Size = new System.Drawing.Size(355, 111);
             this.tableLayoutPanel20.TabIndex = 43;
             // 
             // tableConfigyHora
@@ -2925,9 +2782,9 @@
             // 
             this.pictureBoxMODO.Cursor = System.Windows.Forms.Cursors.Hand;
             this.pictureBoxMODO.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBoxMODO.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_running_rabbit_80;
+            this.pictureBoxMODO.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_snail_80;
             this.pictureBoxMODO.Location = new System.Drawing.Point(1, 11);
-            this.pictureBoxMODO.Margin = new System.Windows.Forms.Padding(1);
+            this.pictureBoxMODO.Margin = new System.Windows.Forms.Padding(1, 1, 1, 1);
             this.pictureBoxMODO.Name = "pictureBoxMODO";
             this.pictureBoxMODO.Size = new System.Drawing.Size(226, 78);
             this.pictureBoxMODO.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -2941,7 +2798,7 @@
             this.pictureBoxConfigurar.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pictureBoxConfigurar.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_programa_80;
             this.pictureBoxConfigurar.Location = new System.Drawing.Point(1, 101);
-            this.pictureBoxConfigurar.Margin = new System.Windows.Forms.Padding(1);
+            this.pictureBoxConfigurar.Margin = new System.Windows.Forms.Padding(1, 1, 1, 1);
             this.pictureBoxConfigurar.Name = "pictureBoxConfigurar";
             this.pictureBoxConfigurar.Size = new System.Drawing.Size(226, 78);
             this.pictureBoxConfigurar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -3045,7 +2902,7 @@
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(222, 30);
             this.label13.TabIndex = 22;
-            this.label13.Text = "Hora Inicio Ciclo";
+            this.label13.Text = "Inicio Ciclo";
             this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label36
@@ -3058,7 +2915,7 @@
             this.label36.Name = "label36";
             this.label36.Size = new System.Drawing.Size(222, 30);
             this.label36.TabIndex = 38;
-            this.label36.Text = "Hora Next Accion";
+            this.label36.Text = "Siguiente Acción";
             this.label36.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label14
@@ -3071,7 +2928,7 @@
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(222, 30);
             this.label14.TabIndex = 23;
-            this.label14.Text = "Hora Fin Ciclo";
+            this.label14.Text = "Fin Ciclo";
             this.label14.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label12
@@ -3129,7 +2986,7 @@
             this.pictureBoxBloqueo.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pictureBoxBloqueo.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_padlock_240;
             this.pictureBoxBloqueo.Location = new System.Drawing.Point(1050, 13);
-            this.pictureBoxBloqueo.Margin = new System.Windows.Forms.Padding(13);
+            this.pictureBoxBloqueo.Margin = new System.Windows.Forms.Padding(13, 13, 13, 13);
             this.pictureBoxBloqueo.Name = "pictureBoxBloqueo";
             this.pictureBoxBloqueo.Size = new System.Drawing.Size(214, 97);
             this.pictureBoxBloqueo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -3163,6 +3020,142 @@
             this.pictureBox1.TabStop = false;
             this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
+            // tableLayoutPanel58
+            // 
+            this.tableLayoutPanel58.ColumnCount = 1;
+            this.tableLayoutPanel58.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel58.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel58.Controls.Add(this.to1Label, 0, 1);
+            this.tableLayoutPanel58.Controls.Add(this.to1PictureBox, 0, 0);
+            this.tableLayoutPanel58.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel58.Location = new System.Drawing.Point(203, 3);
+            this.tableLayoutPanel58.Name = "tableLayoutPanel58";
+            this.tableLayoutPanel58.RowCount = 2;
+            this.tableLayoutPanel58.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
+            this.tableLayoutPanel58.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel58.Size = new System.Drawing.Size(94, 88);
+            this.tableLayoutPanel58.TabIndex = 21;
+            // 
+            // to1PictureBox
+            // 
+            this.to1PictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.to1PictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.to1PictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.to1PictureBox.Location = new System.Drawing.Point(3, 3);
+            this.to1PictureBox.Name = "to1PictureBox";
+            this.to1PictureBox.Size = new System.Drawing.Size(88, 60);
+            this.to1PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.to1PictureBox.TabIndex = 2;
+            this.to1PictureBox.TabStop = false;
+            // 
+            // to1Label
+            // 
+            this.to1Label.AutoSize = true;
+            this.to1Label.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.to1Label.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.to1Label.Location = new System.Drawing.Point(3, 66);
+            this.to1Label.Name = "to1Label";
+            this.to1Label.Size = new System.Drawing.Size(88, 22);
+            this.to1Label.TabIndex = 3;
+            this.to1Label.Text = "R3 -> R4";
+            this.to1Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // ph1PictureBox
+            // 
+            this.ph1PictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.ph1PictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.ph1PictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.ph1PictureBox.Location = new System.Drawing.Point(3, 3);
+            this.ph1PictureBox.Name = "ph1PictureBox";
+            this.ph1PictureBox.Size = new System.Drawing.Size(88, 60);
+            this.ph1PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.ph1PictureBox.TabIndex = 2;
+            this.ph1PictureBox.TabStop = false;
+            // 
+            // ph1Label
+            // 
+            this.ph1Label.AutoSize = true;
+            this.ph1Label.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.ph1Label.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ph1Label.Location = new System.Drawing.Point(3, 66);
+            this.ph1Label.Name = "ph1Label";
+            this.ph1Label.Size = new System.Drawing.Size(88, 22);
+            this.ph1Label.TabIndex = 3;
+            this.ph1Label.Text = "pH R4";
+            this.ph1Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // to2PictureBox
+            // 
+            this.to2PictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.to2PictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.to2PictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.to2PictureBox.Location = new System.Drawing.Point(3, 3);
+            this.to2PictureBox.Name = "to2PictureBox";
+            this.to2PictureBox.Size = new System.Drawing.Size(88, 60);
+            this.to2PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.to2PictureBox.TabIndex = 2;
+            this.to2PictureBox.TabStop = false;
+            // 
+            // to2Label
+            // 
+            this.to2Label.AutoSize = true;
+            this.to2Label.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.to2Label.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.to2Label.Location = new System.Drawing.Point(3, 66);
+            this.to2Label.Name = "to2Label";
+            this.to2Label.Size = new System.Drawing.Size(88, 22);
+            this.to2Label.TabIndex = 3;
+            this.to2Label.Text = "R4 -> R5";
+            this.to2Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // ph2PictureBox
+            // 
+            this.ph2PictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.ph2PictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.ph2PictureBox.Image = global::Digestor_Suplente_y_Colon.Properties.Resources.icons8_bomba_100_OFF;
+            this.ph2PictureBox.Location = new System.Drawing.Point(3, 3);
+            this.ph2PictureBox.Name = "ph2PictureBox";
+            this.ph2PictureBox.Size = new System.Drawing.Size(88, 60);
+            this.ph2PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.ph2PictureBox.TabIndex = 1;
+            this.ph2PictureBox.TabStop = false;
+            this.ph2PictureBox.Click += new System.EventHandler(this.buttonBombaPH2_Click);
+            // 
+            // buttonNivel0
+            // 
+            this.buttonNivel0.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.buttonNivel0.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.buttonNivel0.Enabled = false;
+            this.buttonNivel0.Location = new System.Drawing.Point(33, 3);
+            this.buttonNivel0.Name = "buttonNivel0";
+            this.buttonNivel0.Size = new System.Drawing.Size(238, 24);
+            this.buttonNivel0.TabIndex = 0;
+            this.buttonNivel0.Text = "Sensor de nivel";
+            this.buttonNivel0.UseVisualStyleBackColor = false;
+            // 
+            // buttonNivel1
+            // 
+            this.buttonNivel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.buttonNivel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.buttonNivel1.Enabled = false;
+            this.buttonNivel1.Location = new System.Drawing.Point(33, 3);
+            this.buttonNivel1.Name = "buttonNivel1";
+            this.buttonNivel1.Size = new System.Drawing.Size(239, 24);
+            this.buttonNivel1.TabIndex = 0;
+            this.buttonNivel1.Text = "Sensor de nivel";
+            this.buttonNivel1.UseVisualStyleBackColor = true;
+            // 
+            // buttonNivel2
+            // 
+            this.buttonNivel2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.buttonNivel2.Enabled = false;
+            this.buttonNivel2.Location = new System.Drawing.Point(33, 3);
+            this.buttonNivel2.Name = "buttonNivel2";
+            this.buttonNivel2.Size = new System.Drawing.Size(240, 24);
+            this.buttonNivel2.TabIndex = 0;
+            this.buttonNivel2.Text = "Sensor de nivel";
+            this.buttonNivel2.UseVisualStyleBackColor = true;
+            // 
             // frmDigestoryColonNew
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -3171,7 +3164,7 @@
             this.ClientSize = new System.Drawing.Size(1283, 760);
             this.Controls.Add(this.tableLayoutPanel37);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.MinimumSize = new System.Drawing.Size(1022, 683);
+            this.MinimumSize = new System.Drawing.Size(1020, 677);
             this.Name = "frmDigestoryColonNew";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Simulador gastrointestinal y colon";
@@ -3243,17 +3236,12 @@
             this.tableLayoutPanel35.ResumeLayout(false);
             this.tableLayoutPanel35.PerformLayout();
             this.tableLayoutPanel36.ResumeLayout(false);
-            this.tableLayoutPanel52.ResumeLayout(false);
-            this.tableLayoutPanel52.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.to2PictureBox)).EndInit();
             this.tableLayoutPanel53.ResumeLayout(false);
             this.tableLayoutPanel53.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.ph2PictureBox)).EndInit();
             this.tableLayoutPanel54.ResumeLayout(false);
             this.tableLayoutPanel54.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.salidaPictureBox)).EndInit();
             this.tableLayoutPanel57.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.sensor2PictureBox)).EndInit();
             this.groupBox0.ResumeLayout(false);
             this.tableLayoutPanel22.ResumeLayout(false);
             this.tableLayoutPanel23.ResumeLayout(false);
@@ -3270,7 +3258,6 @@
             this.tableLayoutPanel49.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.ph0PictureBox)).EndInit();
             this.tableLayoutPanel55.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.sensor0PictureBox)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.tableLayoutPanel26.ResumeLayout(false);
             this.tableLayoutPanel27.ResumeLayout(false);
@@ -3282,12 +3269,9 @@
             this.tableLayoutPanel34.ResumeLayout(false);
             this.tableLayoutPanel50.ResumeLayout(false);
             this.tableLayoutPanel50.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.to1PictureBox)).EndInit();
             this.tableLayoutPanel51.ResumeLayout(false);
             this.tableLayoutPanel51.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.ph1PictureBox)).EndInit();
             this.tableLayoutPanel56.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.sensor1PictureBox)).EndInit();
             this.groupboxSTARTSTOP.ResumeLayout(false);
             this.tableLayoutPanel4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxSTARTSTOP)).EndInit();
@@ -3316,6 +3300,12 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxBloqueo)).EndInit();
             this.tableLayoutPanel6.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.tableLayoutPanel58.ResumeLayout(false);
+            this.tableLayoutPanel58.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.to1PictureBox)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ph1PictureBox)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.to2PictureBox)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ph2PictureBox)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -3495,25 +3485,25 @@
         private System.Windows.Forms.Label ph0Label;
         private System.Windows.Forms.PictureBox ph0PictureBox;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel50;
-        private System.Windows.Forms.Label to1Label;
-        private System.Windows.Forms.PictureBox to1PictureBox;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel51;
-        private System.Windows.Forms.Label ph1Label;
-        private System.Windows.Forms.PictureBox ph1PictureBox;
-        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel52;
-        private System.Windows.Forms.Label to2Label;
-        private System.Windows.Forms.PictureBox to2PictureBox;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel53;
         private System.Windows.Forms.Label ph2Label;
-        private System.Windows.Forms.PictureBox ph2PictureBox;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel54;
         private System.Windows.Forms.Label salidaLabel;
         private System.Windows.Forms.PictureBox salidaPictureBox;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel55;
-        private System.Windows.Forms.PictureBox sensor0PictureBox;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel56;
-        private System.Windows.Forms.PictureBox sensor1PictureBox;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel57;
-        private System.Windows.Forms.PictureBox sensor2PictureBox;
+        private System.Windows.Forms.PictureBox ph2PictureBox;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel58;
+        private System.Windows.Forms.Label to1Label;
+        private System.Windows.Forms.PictureBox to1PictureBox;
+        private System.Windows.Forms.Label ph1Label;
+        private System.Windows.Forms.PictureBox ph1PictureBox;
+        private System.Windows.Forms.Label to2Label;
+        private System.Windows.Forms.PictureBox to2PictureBox;
+        private System.Windows.Forms.Button buttonNivel2;
+        private System.Windows.Forms.Button buttonNivel0;
+        private System.Windows.Forms.Button buttonNivel1;
     }
 }
