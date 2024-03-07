@@ -109,7 +109,7 @@ namespace Digestor_Suplente_y_Colon
                 return;
             }
 
-            
+
             IntPtr winHandle = System.Diagnostics.Process.GetCurrentProcess().MainWindowHandle;
 
             Thread.Sleep(1000);

@@ -52,6 +52,8 @@ namespace Digestor_Suplente_y_Colon
         public string SN { get; set; }
         public double PH { get; set; }                                       //Último PH leido
         public double TemperaturaPhmetro { get; set; }                       //Última Temperaturaleida
+        public bool FailingPortavo { get; set; } = false;
+
 
         private byte handledev = 0;
         private byte statusReading = 0;
@@ -61,6 +63,7 @@ namespace Digestor_Suplente_y_Colon
 
         private byte sizeout = 0;
         private bool reconnect = false;
+        private int failedTimes = 0;
 
 
         [DllImport("portavo.dll", EntryPoint = "PortavoConnect", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
@@ -96,6 +99,11 @@ namespace Digestor_Suplente_y_Colon
             PortavoDisconnect(handledev);
         }
 
+        public void LogToDevice(string msg)
+        {
+            PHMetroLogger.AppendLineaRegistro(new string[] { DateTime.Now.ToString(), SN, msg });
+        }
+
         public unsafe double ReadSensorPH()
         {
             fixed (byte* aux = &reading[0])
@@ -111,6 +119,8 @@ namespace Digestor_Suplente_y_Colon
                         lectura[2] = reading[2];
                         lectura[3] = reading[3];
                         PH = BitConverter.ToSingle(lectura, 0);
+                        failedTimes = 0;
+                        FailingPortavo = false;
                         return PH;
                     }
                     else
@@ -133,6 +143,9 @@ namespace Digestor_Suplente_y_Colon
                         string errorMessage = "No se puede leer el PHmetro " + SN.ToString();
                         PHMetroLogger.AppendLineaRegistro(new string[] { DateTime.Now.ToString(), SN, errorMessage });
                         Console.WriteLine(errorMessage);
+                        if (failedTimes > 15)
+                            FailingPortavo = true;
+                        failedTimes++;
                         PH = -1;
                         return PH;
                     }

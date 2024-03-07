@@ -13,7 +13,6 @@ namespace Digestor_Suplente_y_Colon
 
 
         RecipesManager recipeManager = new RecipesManager();
-        public Control control;
         string fileName;
 
         private ComboBox DCB;
@@ -21,7 +20,7 @@ namespace Digestor_Suplente_y_Colon
 
         private string CELL_TEXT_ERROR = "Celda incompleta";
 
-        public frmRecipeConfig(Control control_)
+        public frmRecipeConfig()
         {
             InitializeComponent();
 
@@ -42,7 +41,6 @@ namespace Digestor_Suplente_y_Colon
             // Make button2's dialog result Cancel.
             buttonNOK.DialogResult = DialogResult.Cancel;
             StartPosition = FormStartPosition.CenterScreen;
-            control = control_;
         }
 
         private void UpdateListActionsIDs()
