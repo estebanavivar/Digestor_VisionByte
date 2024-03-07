@@ -75,6 +75,9 @@ namespace Digestor_Suplente_y_Colon
             tableLayoutPanel9.Controls.Add(NaOHLabel, 2, 1);
             tableLayoutPanel9.Controls.Add(trasvaseIntestinoPictureBox, 4, 0);
             tableLayoutPanel9.Controls.Add(trasvaseIntestinoLabel, 4, 1);
+
+            tableLayoutPanel2.Hide();
+            tableLayoutPanel3.Hide();
 #endif
 
             Config.LoadConfig();
