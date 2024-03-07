@@ -571,10 +571,11 @@ namespace Digestor_Suplente_y_Colon
         {
             if (pDevice.FailingPortavo)
             {
-                TimerT2.Elapsed -= new ElapsedEventHandler(OnTimedEvent);
+                TimerT2.Stop();
                 System.Threading.Thread.Sleep(2000);
+                pDevice.LogToDevice("Error: device failing for more than 15 times, reconnecting...");
                 pDevice.Conectar();
-                TimerT2.Elapsed += new ElapsedEventHandler(OnTimedEvent);
+                TimerT2.Start();
             }
         }
 
@@ -726,22 +727,22 @@ namespace Digestor_Suplente_y_Colon
             {
                 MiControlPHEstomago.Stop();                 //Stop thread de control PHE
 
-                if(BombaCultivo.Status)                     // Condicion porque se usa la misma bomba
+                if((bool)(BombaCultivo?.Status))                     // Condicion porque se usa la misma bomba
                     BombaCultivo.SetDO(false);                  //Stop Bomba entrada cultivo 
-                BombaPepsina.SetDO(false);                  //Stop Bomba Pepsina
-                BombaHClEstomago.SetDO(false);              //Stop Bomba HCl Estómago
-                if (Bomba_Lipasa.Status)                     // Condicion porque se usa la misma bomba
+                BombaPepsina?.SetDO(false);                  //Stop Bomba Pepsina
+                BombaHClEstomago?.SetDO(false);              //Stop Bomba HCl Estómago
+                if ((bool)(Bomba_Lipasa?.Status))                     // Condicion porque se usa la misma bomba
                     Bomba_Lipasa.SetDO(false);
 
-                BombaCultivo.StopTimer();
-                BombaPepsina.StopTimer();
+                BombaCultivo?.StopTimer();
+                BombaPepsina?.StopTimer();
             }
 
             catch
             {
-                BombaCultivo.SetDO(false);                  //Stop Bomba entrada cultivo 
-                BombaPepsina.SetDO(false);                  //Stop Bomba Pepsina
-                BombaHClEstomago.SetDO(false);              //Stop Bomba HCl Estómago
+                BombaCultivo?.SetDO(false);                  //Stop Bomba entrada cultivo 
+                BombaPepsina?.SetDO(false);                  //Stop Bomba Pepsina
+                BombaHClEstomago?.SetDO(false);              //Stop Bomba HCl Estómago
             }
         }
 
@@ -749,23 +750,23 @@ namespace Digestor_Suplente_y_Colon
         {
             try
             {
-                MiControlPHIntestino.Stop();                //Stop thread de control PHI
+                MiControlPHIntestino?.Stop();                //Stop thread de control PHI
 
-                BombaTrasvaseE_I.SetDO(false);              //Stop Bomba trasvase Estómago==> Intestino
-                BombaPancreatinaIntestino.SetDO(false);     //Stop Bomba adición pancreatina intestino
-                BombaNaOHIntestino.SetDO(false);            //Stop Bomba control PH intestino
-                Bomba_Extracto_Biliar2.SetDO(false);
-                Bomba_Extracto_Biliar4.SetDO(false);
+                BombaTrasvaseE_I?.SetDO(false);              //Stop Bomba trasvase Estómago==> Intestino
+                BombaPancreatinaIntestino?.SetDO(false);     //Stop Bomba adición pancreatina intestino
+                BombaNaOHIntestino?.SetDO(false);            //Stop Bomba control PH intestino
+                Bomba_Extracto_Biliar2?.SetDO(false);
+                Bomba_Extracto_Biliar4?.SetDO(false);
 
-                BombaTrasvaseE_I.StopTimer();
-                BombaPancreatinaIntestino.StopTimer();
+                BombaTrasvaseE_I?.StopTimer();
+                BombaPancreatinaIntestino?.StopTimer();
 
             }
             catch
             {
-                BombaTrasvaseE_I.SetDO(false);              //Stop Bomba trasvase Estómago==> Intestino
-                BombaPancreatinaIntestino.SetDO(false);     //Stop Bomba adición pancreatina intestino
-                BombaNaOHIntestino.SetDO(false);            //Stop Bomba control PH intestino
+                BombaTrasvaseE_I?.SetDO(false);              //Stop Bomba trasvase Estómago==> Intestino
+                BombaPancreatinaIntestino?.SetDO(false);     //Stop Bomba adición pancreatina intestino
+                BombaNaOHIntestino?.SetDO(false);            //Stop Bomba control PH intestino
             }
         }
 
@@ -773,33 +774,33 @@ namespace Digestor_Suplente_y_Colon
         {
             try
             {
-                MiControlPH0.Stop();
-                MiControlPH1.Stop();
-                MiControlPH2.Stop();
+                MiControlPH0?.Stop();
+                MiControlPH1?.Stop();
+                MiControlPH2?.Stop();
 
-                MiControlNivel0.Stop();
-                MiControlNivel1.Stop();
-                MiControlNivel2.Stop();
+                MiControlNivel0?.Stop();
+                MiControlNivel1?.Stop();
+                MiControlNivel2?.Stop();
 
-                BombaEntrada.SetDO(false);
-                Bomba0_1.SetDO(false);
-                Bomba1_2.SetDO(false);
-                BombaSalida.SetDO(false);
-                BombaPH0.SetDO(false);
-                BombaPH1.SetDO(false);
-                BombaPH2.SetDO(false);
+                BombaEntrada?.SetDO(false);
+                Bomba0_1?.SetDO(false);
+                Bomba1_2?.SetDO(false);
+                BombaSalida?.SetDO(false);
+                BombaPH0?.SetDO(false);
+                BombaPH1?.SetDO(false);
+                BombaPH2?.SetDO(false);
 
-                BombaEntrada.StopTimer();
+                BombaEntrada?.StopTimer();
             }
             catch
             {
-                BombaEntrada.SetDO(false);
-                Bomba0_1.SetDO(false);
-                Bomba1_2.SetDO(false);
-                BombaSalida.SetDO(false);
-                BombaPH0.SetDO(false);
-                BombaPH1.SetDO(false);
-                BombaPH2.SetDO(false);
+                BombaEntrada?.SetDO(false);
+                Bomba0_1?.SetDO(false);
+                Bomba1_2?.SetDO(false);
+                BombaSalida?.SetDO(false);
+                BombaPH0?.SetDO(false);
+                BombaPH1?.SetDO(false);
+                BombaPH2?.SetDO(false);
             }
         }
 
@@ -841,55 +842,55 @@ namespace Digestor_Suplente_y_Colon
 
         public static void DisposeEstomago()                  //Dispose de los objetos del estómago
         {
-            MiControlPHEstomago.Dispose();
+            MiControlPHEstomago?.Dispose();
 
-            BombaCultivo.Dispose();
-            BombaPepsina.Dispose();
-            BombaHClEstomago.Dispose();
+            BombaCultivo?.Dispose();
+            BombaPepsina?.Dispose();
+            BombaHClEstomago?.Dispose();
 #if FULL_INST
-            Bomba_Lipasa.Dispose();
+            Bomba_Lipasa?.Dispose();
 #endif
         }
 
         public static void DisposeIntestino()                 //Dispose de los objetos del intestino
         {
-            MiControlPHIntestino.Dispose();
+            MiControlPHIntestino?.Dispose();
 
-            BombaTrasvaseE_I.Dispose();
+            BombaTrasvaseE_I?.Dispose();
 #if FULL_INST
-            Bomba_Extracto_Biliar2.Dispose();
-            Bomba_Extracto_Biliar4.Dispose();
+            Bomba_Extracto_Biliar2?.Dispose();
+            Bomba_Extracto_Biliar4?.Dispose();
 #endif
-            BombaPancreatinaIntestino.Dispose();
-            BombaNaOHIntestino.Dispose();
+            BombaPancreatinaIntestino?.Dispose();
+            BombaNaOHIntestino?.Dispose();
         }
 
         public static void DisposeColon()                     //Dispose de los objetos del colon
         {
-            MiControlPH0.Dispose();
-            MiControlPH1.Dispose();
-            MiControlPH2.Dispose();
+            MiControlPH0?.Dispose();
+            MiControlPH1?.Dispose();
+            MiControlPH2?.Dispose();
 
-            MiControlNivel0.Dispose();
-            MiControlNivel1.Dispose();
-            MiControlNivel2.Dispose();
+            MiControlNivel0?.Dispose();
+            MiControlNivel1?.Dispose();
+            MiControlNivel2?.Dispose();
 
-            BombaEntrada.Dispose();
-            Bomba0_1.Dispose();
-            Bomba1_2.Dispose();
-            BombaSalida.Dispose();
-            BombaPH0.Dispose();
-            BombaPH1.Dispose();
-            BombaPH2.Dispose();
+            BombaEntrada?.Dispose();
+            Bomba0_1?.Dispose();
+            Bomba1_2?.Dispose();
+            BombaSalida?.Dispose();
+            BombaPH0?.Dispose();
+            BombaPH1?.Dispose();
+            BombaPH2?.Dispose();
         }
 
         public static void DisposePhmeters()                  //Dispose de los phmetros
         {
-            PHmetroEstomago.Dispose();
-            PHmetroIntestino.Dispose();
-            PHmetro0.Dispose();
-            PHmetro1.Dispose();
-            PHmetro2.Dispose();
+            PHmetroEstomago?.Dispose();
+            PHmetroIntestino?.Dispose();
+            PHmetro0?.Dispose();
+            PHmetro1?.Dispose();
+            PHmetro2?.Dispose();
         }
 
         public static void CloseApp()

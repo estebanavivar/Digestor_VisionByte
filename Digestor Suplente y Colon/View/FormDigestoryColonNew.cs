@@ -479,66 +479,66 @@ namespace Digestor_Suplente_y_Colon
         private void label15_Click(object sender, EventArgs e)
         {
             FormPHMeterConfiguration formPHMeterConfiguration = new FormPHMeterConfiguration("PH Estómago", Properties.Settings.Default.ControlPHE);
-            Control.TimerT2.Elapsed -= new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Stop();
             if (formPHMeterConfiguration.ShowDialog() == DialogResult.OK)
             {
                 Properties.Settings.Default.ControlPHE = formPHMeterConfiguration.SN;
                 Properties.Settings.Default.Save();
                 Control.RestartStomachPHMeter();
             }
-            Control.TimerT2.Elapsed += new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Start();
         }
 
         private void label23_Click(object sender, EventArgs e)
         {
             FormPHMeterConfiguration formPHMeterConfiguration = new FormPHMeterConfiguration("PH Intestino", Properties.Settings.Default.ControlPHI);
-            Control.TimerT2.Elapsed -= new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Stop();
             if (formPHMeterConfiguration.ShowDialog() == DialogResult.OK)
             {
                 Properties.Settings.Default.ControlPHI = formPHMeterConfiguration.SN;
                 Properties.Settings.Default.Save();
                 Control.RestartIntestinePHMeter();
             }
-            Control.TimerT2.Elapsed += new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Start();
         }
 
         private void label31_Click(object sender, EventArgs e)
         {
             FormPHMeterConfiguration formPHMeterConfiguration = new FormPHMeterConfiguration("PH Colon Ascendente", Properties.Settings.Default.ControlPH0);
-            Control.TimerT2.Elapsed -= new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Stop();
             if (formPHMeterConfiguration.ShowDialog() == DialogResult.OK)
             {
                 Properties.Settings.Default.ControlPH0 = formPHMeterConfiguration.SN;
                 Properties.Settings.Default.Save();
                 Control.RestartPH0PHMeter();
             }
-            Control.TimerT2.Elapsed += new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Start();
         }
 
         private void label26_Click(object sender, EventArgs e)
         {
             FormPHMeterConfiguration formPHMeterConfiguration = new FormPHMeterConfiguration("PH Colon Transversal", Properties.Settings.Default.ControlPH1);
-            Control.TimerT2.Elapsed -= new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Stop();
             if (formPHMeterConfiguration.ShowDialog() == DialogResult.OK)
             {
                 Properties.Settings.Default.ControlPH1 = formPHMeterConfiguration.SN;
                 Properties.Settings.Default.Save();
                 Control.RestartPH1PHMeter();
             }
-            Control.TimerT2.Elapsed += new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Start();
         }
 
         private void label19_Click(object sender, EventArgs e)
         {
             FormPHMeterConfiguration formPHMeterConfiguration = new FormPHMeterConfiguration("PH Colon Descendente", Properties.Settings.Default.ControlPH2);
-            Control.TimerT2.Elapsed -= new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Stop();
             if (formPHMeterConfiguration.ShowDialog() == DialogResult.OK)
             {
                 Properties.Settings.Default.ControlPH2 = formPHMeterConfiguration.SN;
                 Properties.Settings.Default.Save();
                 Control.RestartPH2PHMeter();
             }
-            Control.TimerT2.Elapsed += new ElapsedEventHandler(Control.OnTimedEvent);// Hook up the Elapsed event for the timer.
+            Control.TimerT2.Start();
         }
 
         private void pictureBox1_Click(object sender, EventArgs e)
