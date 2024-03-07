@@ -1,0 +1,311 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.21022</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{FCB972A5-7AFC-4389-BF03-4B63AF5E0A30}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Digestor_Suplente_y_Colon</RootNamespace>
+    <AssemblyName>Digestor Suplente y Colon</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <TargetFrameworkProfile />
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>2.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;FULL_INST</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>true</Prefer32Bit>
+    <PlatformTarget>x86</PlatformTarget>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="NationalInstruments.Common, Version=19.1.40.49152, Culture=neutral, PublicKeyToken=dc6ad606294fc298, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Program Files (x86)\National Instruments\Measurement Studio\DotNET\v4.0\AnyCPU\NationalInstruments.Common 19.1.40\NationalInstruments.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.DAQmx, Version=21.3.45.49317, Culture=neutral, PublicKeyToken=4febd62461bf11a4, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Program Files (x86)\National Instruments\MeasurementStudioVS2012\DotNET\Assemblies (64-bit)\21.3.45.49317\NationalInstruments.DAQmx.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="ZedGraph, Version=5.1.7.430, Culture=neutral, PublicKeyToken=02a83cbd123fcd60, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZedGraph.5.1.7\lib\net35-Client\ZedGraph.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Config\Config.cs" />
+    <Compile Include="Config\Logger.cs" />
+    <Compile Include="Hardware\BombaVaciado.cs" />
+    <Compile Include="Hardware\Connection\ConnectionsXML.cs" />
+    <Compile Include="Logic\Recipes\Recipes.cs" />
+    <Compile Include="Logic\Control.cs" />
+    <Compile Include="Hardware\Connection\Connections.cs" />
+    <Compile Include="Hardware\Controllers\LevelController.cs" />
+    <Compile Include="Hardware\Controllers\PHMeterController.cs" />
+    <Compile Include="Hardware\NationalInstruments\NIAI.cs" />
+    <Compile Include="Hardware\NationalInstruments\NIAO.cs" />
+    <Compile Include="Hardware\NationalInstruments\NIDI.cs" />
+    <Compile Include="Hardware\NationalInstruments\NIDO.cs" />
+    <Compile Include="Hardware\Pumps\PumpsConfiguration.cs" />
+    <Compile Include="Logic\CodeTimeChecker.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="View\FormChangePassword.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\FormChangePassword.Designer.cs">
+      <DependentUpon>FormChangePassword.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\FormPassword.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\FormPassword.Designer.cs">
+      <DependentUpon>FormPassword.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\FormPHMeterConfiguration.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\FormPHMeterConfiguration.Designer.cs">
+      <DependentUpon>FormPHMeterConfiguration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\FormPumpCalibration.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\FormPumpCalibration.Designer.cs">
+      <DependentUpon>FormPumpCalibration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\FormRecipeConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\FormRecipeConfig.Designer.cs">
+      <DependentUpon>FormRecipeConfig.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\FormDigestoryColonNew.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\FormDigestoryColonNew.Designer.cs">
+      <DependentUpon>FormDigestoryColonNew.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\FormTestBombaVaciado.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\FormTestBombaVaciado.designer.cs">
+      <DependentUpon>FormTestBombaVaciado.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\ZedGraphManager.cs" />
+    <Compile Include="Logic\Recipes\RecipesManager.cs" />
+    <Compile Include="Hardware\Pumps\Portavo.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\FormChangePassword.resx">
+      <DependentUpon>FormChangePassword.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\FormPHMeterConfiguration.resx">
+      <DependentUpon>FormPHMeterConfiguration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\FormRecipeConfig.resx">
+      <DependentUpon>FormRecipeConfig.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\FormDigestoryColonNew.resx">
+      <DependentUpon>FormDigestoryColonNew.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\FormPassword.resx">
+      <DependentUpon>FormPassword.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\FormPumpCalibration.resx">
+      <DependentUpon>FormPumpCalibration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\FormTestBombaVaciado.resx">
+      <DependentUpon>FormTestBombaVaciado.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="License-LGPL.txt" />
+    <None Include="Resources\icono-water-level-OFF.png" />
+    <None Include="Resources\icono-water-level-ON.png" />
+    <None Include="Resources\icons8-bomba-100.png" />
+    <None Include="Resources\icons8-bomba-100-ON.png" />
+    <None Include="Resources\icons8-abrir-carpeta-240.png" />
+    <None Include="Resources\NextPM-User-Guide_v3.6.pdf" />
+    <None Include="Resources\icons8-programa-80.png" />
+    <None Include="Resources\A.ico" />
+    <None Include="Resources\icons8-play-80.png" />
+    <None Include="Resources\icons8-pausa-80.png" />
+    <None Include="Resources\icons8-detener-80.png" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Resources\icons8-walking-80.png" />
+    <None Include="Resources\icons8-snail-80.png" />
+    <None Include="Resources\icons8-settings-2401.png" />
+    <None Include="Resources\icons8-running-rabbit-80.png" />
+    <None Include="Resources\icons8-padlock-240.png" />
+    <None Include="Resources\icons8-lock-240.png" />
+    <None Include="Resources\icons8-lock-80.png" />
+    <None Include="Resources\icons8-exercise-80.png" />
+    <None Include="Resources\Separador vertical ico.png" />
+    <None Include="Resources\Separador horizontal.png" />
+    <None Include="Resources\ON.png" />
+    <None Include="Resources\OFF.png" />
+    <None Include="Resources\icons8-user-male-240.png" />
+    <None Include="Resources\icons8-trash-can-240.png" />
+    <None Include="Resources\icons8-trash-240.png" />
+    <None Include="Resources\icons8-toggle-on-240.png" />
+    <None Include="Resources\icons8-toggle-off-240.png" />
+    <None Include="Resources\icons8-settings-240.png" />
+    <None Include="Resources\icons8-save-240.png" />
+    <None Include="Resources\icons8-save-80.png" />
+    <None Include="Resources\icons8-restart-240.png" />
+    <None Include="Resources\icons8-restart-240 %281%29.png" />
+    <None Include="Resources\icons8-resize-2401.png" />
+    <None Include="Resources\icons8-resize-240.png" />
+    <None Include="Resources\icons8-eye-240.png" />
+    <None Include="Resources\icons8-edit-240.png" />
+    <None Include="Resources\icons8-download-from-the-cloud-240.png" />
+    <None Include="Resources\icons8-delete-240.png" />
+    <None Include="Resources\icons8-customer-inactive-240.png" />
+    <None Include="Resources\icons8-customer-240.png" />
+    <None Include="Resources\icons8-customer-240 - copia.png" />
+    <None Include="Resources\icons8-closed-eye-240.png" />
+    <None Include="Resources\icons8-checkmark-2401.png" />
+    <None Include="Resources\icons8-checkmark-240.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.6.1">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.6.1 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

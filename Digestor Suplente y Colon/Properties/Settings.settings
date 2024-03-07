@@ -1,0 +1,45 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="Digestor_Suplente_y_Colon.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="password" Type="System.String" Scope="User">
+      <Value Profile="(Default)">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAuA3m3698IU2CUHPb/MixAgAAAAACAAAAAAADZgAAwAAAABAAAADJxs3iP/4yuThKK3Hgiq1oAAAAAASAAACgAAAAEAAAAHJHHkq+o501gRnesvJOlugIAAAAV5Nx3l6LDSgUAAAAx9JWhiLWsb+/zbqMLn68WJnhEuI=</Value>
+    </Setting>
+    <Setting Name="entropy" Type="System.String" Scope="User">
+      <Value Profile="(Default)">X0iuXhRTfr5Nw/13fhGV1BNwl9k=</Value>
+    </Setting>
+    <Setting Name="tracker" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="ControlPHE" Type="System.String" Scope="User">
+      <Value Profile="(Default)">2322395</Value>
+    </Setting>
+    <Setting Name="ControlPHI" Type="System.String" Scope="User">
+      <Value Profile="(Default)">2322394</Value>
+    </Setting>
+    <Setting Name="ControlPH0" Type="System.String" Scope="User">
+      <Value Profile="(Default)">2322397</Value>
+    </Setting>
+    <Setting Name="ControlPH1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">2322396</Value>
+    </Setting>
+    <Setting Name="ControlPH2" Type="System.String" Scope="User">
+      <Value Profile="(Default)">2322393</Value>
+    </Setting>
+    <Setting Name="PHEType" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="PHIType" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="PH0Type" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="PH1Type" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="PH2Type" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>
