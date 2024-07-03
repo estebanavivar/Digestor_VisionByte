@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Text;
 using System.Runtime.InteropServices;
+using System.Threading.Tasks;
 
 namespace Digestor_Suplente_y_Colon
 {
@@ -9,41 +10,29 @@ namespace Digestor_Suplente_y_Colon
         private static byte handledevs = 0;
         private static byte[] sernoList = new byte[85];
 
-        [DllImport("portavo.dll", EntryPoint = "PortavoInitDll", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
-        private static extern void PortavoInitDll();
-        [DllImport("portavo.dll", EntryPoint = "PortavoGetNumDevices", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
-        private static extern int PortavoGetNumDevices();
-        [DllImport("portavo.dll", EntryPoint = "PortavoSetTimingParam", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
-        private static extern void PortavoSetTimingParam(ushort to, byte trial);
-        [DllImport("portavo.dll", EntryPoint = "PortavoGetSernoList", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
-        private static unsafe extern byte PortavoGetSernoList(byte* aux);
-
-        public static unsafe void Init()
+        public static async Task<bool> Init()
         {
-            PortavoInitDll();
-            PortavoSetTimingParam(100, 1);
+            var res = await RestHelper.GetAsync<bool>("init?to=100&trial=1");
+            return res;
         }
 
-        public static unsafe string[] DetectSensors()
+        public static async Task<string[]> DetectSensors()
         {
             string texto = "";
-            fixed (byte* aux = &sernoList[0])
-            {
-                handledevs = PortavoGetSernoList(aux);
-            }
+            handledevs = await RestHelper.GetAsync<byte>("detectSensors");
             for (int i = 1; i <= handledevs / 17; i++)
             {
                 texto += Encoding.UTF8.GetString(sernoList, (i - 1) * 17, 7);
                 if (i <= handledevs / 17 - 1)
                     texto += "\n";
             }
-
             return texto.Split('\n');
         }
 
-        public static unsafe int GetNumDevices()
+        public static async Task<int> GetNumDevices()
         {
-            return PortavoGetNumDevices();
+            var res = await RestHelper.GetAsync<int>("getNumDevices");
+            return res;
         }
     }
 
@@ -65,24 +54,15 @@ namespace Digestor_Suplente_y_Colon
         private bool reconnect = false;
         private int failedTimes = 0;
 
-
-        [DllImport("portavo.dll", EntryPoint = "PortavoConnect", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
-        public static unsafe extern byte PortavoConnect(string str);
-        [DllImport("portavo.dll", EntryPoint = "PortavoDisconnect", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
-        public static unsafe extern byte PortavoDisconnect(byte handledev);
-        [DllImport("portavo.dll", EntryPoint = "PortavoReadWrite", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
-        public static unsafe extern byte PortavoReadWrite(byte handledev, byte slot, byte index, byte access, string dataIn, byte sizeIn, byte* dataOut, byte* sizeOut);
-
         public PortavoDevice(string SerialNumber)
         {
             SN = SerialNumber;
             PHMetroLogger = new Logger(@"C:\AINIA\Logs", "PHMetro_" + SN, Fields);
-            Conectar();
         }
 
-        public unsafe int Conectar()
+        public async Task<int> Conectar()
         {
-            handledev = PortavoConnect(SN + "          ");
+            handledev = await RestHelper.GetAsync<byte>("connect?serialNumber=" + SN);
             if (handledev < 101)
             {
                 reconnect = false;
@@ -94,9 +74,9 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        public void Desconectar()
+        public async void Desconectar()
         {
-            PortavoDisconnect(handledev);
+            await RestHelper.GetAsync<bool>("disconnect?handledev=" + handledev);
         }
 
         public void LogToDevice(string msg)
@@ -104,80 +84,72 @@ namespace Digestor_Suplente_y_Colon
             PHMetroLogger.AppendLineaRegistro(new string[] { DateTime.Now.ToString(), SN, msg });
         }
 
-        public unsafe double ReadSensorPH()
+        public async Task<double> ReadSensorPH()
         {
-            fixed (byte* aux = &reading[0])
+            try
             {
-                fixed (byte* aux2 = &sizeout)
+                var response = await RestHelper.GetAsync<SensorResponse>("readSensorPH?handledev=" + handledev);
+                if (response.StatusReading == 0)
                 {
-                    byte[] lectura = new byte[4];
-                    statusReading = PortavoReadWrite(handledev, 4, 84, 0, "", 0, aux, aux2);
-                    if (statusReading == 0)
-                    {
-                        lectura[0] = reading[0];
-                        lectura[1] = reading[1];
-                        lectura[2] = reading[2];
-                        lectura[3] = reading[3];
-                        PH = BitConverter.ToSingle(lectura, 0);
-                        failedTimes = 0;
-                        FailingPortavo = false;
-                        return PH;
-                    }
-                    else
-                    {
-                        if (Portavo.GetNumDevices() < 5)
-                        {
-                            reconnect = true;
-                        }
-                        if (reconnect)
-                        {
-                            try
-                            {
-                                Conectar();
-                            }
-                            catch (Exception ex)
-                            {
-                                PHMetroLogger.AppendLineaRegistro(new string[] { DateTime.Now.ToString(), SN, "Fallo al reconectar: " + ex.Message });
-                            }
-                        }
-                        string errorMessage = "No se puede leer el PHmetro " + SN.ToString();
-                        PHMetroLogger.AppendLineaRegistro(new string[] { DateTime.Now.ToString(), SN, errorMessage });
-                        Console.WriteLine(errorMessage);
-                        if (failedTimes > 15)
-                            FailingPortavo = true;
-                        failedTimes++;
-                        PH = -1;
-                        return PH;
-                    }
+                    PH = response.Value;
+                    failedTimes = 0;
+                    FailingPortavo = false;
+                    return PH;
                 }
+                else
+                {
+                    //if (await Portavo.GetNumDevices() < 5)
+                    //{
+                    //    reconnect = true;
+                    //}
+                    //if (reconnect)
+                    //{
+                    //    try
+                    //    {
+                    //        await Conectar();
+                    //    }
+                    //    catch (Exception ex)
+                    //    {
+                    //        PHMetroLogger.AppendLineaRegistro(new string[] { DateTime.Now.ToString(), SN, "Fallo al reconectar: " + ex.Message });
+                    //    }
+                    //}
+                    string errorMessage = "No se puede leer el PHmetro " + SN.ToString();
+                    PHMetroLogger.AppendLineaRegistro(new string[] { DateTime.Now.ToString(), SN, errorMessage });
+                    Console.WriteLine(errorMessage);
+                    if (failedTimes > 15)
+                        FailingPortavo = true;
+                    failedTimes++;
+                    PH = -1;
+                    return PH;
+                }
+            }
+            catch 
+            {
+                return -1;
             }
         }
 
-        public unsafe double ReadSensorTemperature()
+        public async Task<double> ReadSensorTemperature()
         {
-            fixed (byte* aux = &reading[0])
+            try
             {
-                fixed (byte* aux2 = &sizeout)
+                var response = await RestHelper.GetAsync<SensorResponse>("readSensorTemperature?handledev=" + handledev);
+                if (response.StatusReading == 0)
                 {
-                    byte[] lectura = new byte[4];
-                    if (statusReading == 0)
-                    {
-                        statusReading = PortavoReadWrite(handledev, 5, 60, 0, "", 0, aux, aux2);
-                        lectura[0] = reading[0];
-                        lectura[1] = reading[1];
-                        lectura[2] = reading[2];
-                        lectura[3] = reading[3];
-                        TemperaturaPhmetro = BitConverter.ToSingle(lectura, 0);
-                        return TemperaturaPhmetro;
-                    }
-                    else
-                    {
-                        //Si no se puede leer el método nos devolverá -1
-                        Console.WriteLine("No se pueder leer el Phmetro {0}", SN);
-                        TemperaturaPhmetro = -1;
-                        return TemperaturaPhmetro;
-                    }
+                    TemperaturaPhmetro = response.Value;
+                    return TemperaturaPhmetro;
                 }
+                else
+                {
+                    //Si no se puede leer el método nos devolverá -1
+                    Console.WriteLine("No se pueder leer el Phmetro {0}", SN);
+                    TemperaturaPhmetro = -1;
+                    return TemperaturaPhmetro;
+                }
+            }
+            catch
+            {
+                return -1;
             }
         }
 
@@ -185,5 +157,11 @@ namespace Digestor_Suplente_y_Colon
         {
             Desconectar();
         }
+    }
+
+    public class SensorResponse
+    {
+        public byte StatusReading { get; set; }
+        public double Value { get; set; }
     }
 }
