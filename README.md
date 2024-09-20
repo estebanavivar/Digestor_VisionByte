@@ -43,6 +43,12 @@ Para ejecutar la aplicación, principal, es necesario ejecutarla en __modo admin
 
 Habrá que ejecutar el *monitor.bat* primero en modo administrador, y en segundo lugar, ejecutar el programa principal *Digestor Suplente y Colon*.
 
+Es necesario contar con la aplicación de National Instruments NI MAX, dado que de otra manera el programa no arrancará.
+
+El programa cuenta con modo simulación para desarrollo en local, sin las bombas y todo el hardware físico. Para ello, iremos al archivo `Control.cs` y modificar la línea `static bool Simulacion = false;` por `true`.
+
+De esta manera, el programa iniciará en modo local y se podrá programar sin la necesidad del hardware.
+
 Si el servicio web se ha levantado correctamente, y se han seguido todos los pasos, debería levantarse el programa.
 
 __NOTA__: Si es la primera vez que se ejecuta la aplicación, es probable que los números de serie de los dispositivos portavos no estén bien configurados. Hará falta configurarlos mediante click en el dispositivo e introduciendo el número de serie que corresponda.
