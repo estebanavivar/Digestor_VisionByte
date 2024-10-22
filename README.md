@@ -33,9 +33,11 @@ II. Servicios World Wide Web
 10. En la ventana de “Agregar aplicación” dejar las opciones por defecto y hacer clic en Aceptar
 11.	Para probar funcionamiento de la Api, abrir un navegador y colocar la siguiente ruta: http://localhost/portavows/api/valorDispositivo?denominador=2
 
-En caso de error lo mas probable es que la PC no tenga instalado el .Net Framework 7.0
+En caso de error lo mas probable es que el PC no tenga instalado el .Net Framework 7.0
 Descargar desde la siguiente ruta y luego instalar
 https://dotnet.microsoft.com/es-es/download/dotnet/thank-you/sdk-7.0.408-windows-x64-installer
+
+__NOTA__: En caso de obtener el error "No se puede cargar ninguna de las dependecias. Error de formato...", habrá que ir al Pool de aplicaciones en IIS configuración avanzada y habilitar la opción de permitir ejecución de aplicaciones de 32 bits.
 
 ### Ejecución de la aplicación
 
