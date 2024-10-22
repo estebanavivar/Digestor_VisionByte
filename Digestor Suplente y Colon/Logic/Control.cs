@@ -588,7 +588,18 @@ namespace Digestor_Suplente_y_Colon
 
         private static async void _CheckPHStatus(PortavoDevice pDevice)
         {
-            if (pDevice.FailingPortavo)
+
+            if (pDevice.ResetAllPortavo)
+            {
+                TimerT2.Stop();
+                System.Threading.Thread.Sleep(2000);
+                pDevice.LogToDevice("Critical error found: restarting the whole system...");
+                await StopPhmeters();
+                System.Threading.Thread.Sleep(2000);
+                await InitializePHMeters();
+                TimerT2.Start();
+            }
+            else if (pDevice.FailingPortavo)
             {
                 TimerT2.Stop();
                 System.Threading.Thread.Sleep(2000);
@@ -823,13 +834,15 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        public static void StopPhmeters()                     //Cierra conexións serie con Phmetros
+        public async static Task<bool> StopPhmeters()                     //Cierra conexións serie con Phmetros
         {
-            PHmetroEstomago.Desconectar();
-            PHmetroIntestino.Desconectar();
-            PHmetro0.Desconectar();
-            PHmetro1.Desconectar();
-            PHmetro2.Desconectar();
+            bool a = await PHmetroEstomago.Desconectar();
+            bool b = await PHmetroIntestino.Desconectar();
+            bool c = await PHmetro0.Desconectar();
+            bool d = await PHmetro1.Desconectar();
+            bool e = await PHmetro2.Desconectar();
+
+            return a && b && c && d && e;
         }
 
         public static void StopSystem()

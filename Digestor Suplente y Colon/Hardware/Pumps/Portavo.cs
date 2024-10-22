@@ -42,6 +42,7 @@ namespace Digestor_Suplente_y_Colon
         public double PH { get; set; }                                       //Último PH leido
         public double TemperaturaPhmetro { get; set; }                       //Última Temperaturaleida
         public bool FailingPortavo { get; set; } = false;
+        public bool ResetAllPortavo { get; set; } = false;
 
 
         private byte handledev = 0;
@@ -74,9 +75,9 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        public async void Desconectar()
+        public async Task<bool> Desconectar()
         {
-            await RestHelper.GetAsync<bool>("disconnect?handledev=" + handledev);
+            return await RestHelper.GetAsync<bool>("disconnect?handledev=" + handledev);
         }
 
         public void LogToDevice(string msg)
@@ -94,37 +95,26 @@ namespace Digestor_Suplente_y_Colon
                     PH = response.Value;
                     failedTimes = 0;
                     FailingPortavo = false;
+                    ResetAllPortavo = false;
                     return PH;
                 }
                 else
                 {
-                    //if (await Portavo.GetNumDevices() < 5)
-                    //{
-                    //    reconnect = true;
-                    //}
-                    //if (reconnect)
-                    //{
-                    //    try
-                    //    {
-                    //        await Conectar();
-                    //    }
-                    //    catch (Exception ex)
-                    //    {
-                    //        PHMetroLogger.AppendLineaRegistro(new string[] { DateTime.Now.ToString(), SN, "Fallo al reconectar: " + ex.Message });
-                    //    }
-                    //}
                     string errorMessage = "No se puede leer el PHmetro " + SN.ToString();
                     PHMetroLogger.AppendLineaRegistro(new string[] { DateTime.Now.ToString(), SN, errorMessage });
                     Console.WriteLine(errorMessage);
                     if (failedTimes > 15)
                         FailingPortavo = true;
+                    if (failedTimes > 30)
+                        ResetAllPortavo = true;
                     failedTimes++;
                     PH = -1;
                     return PH;
                 }
             }
-            catch 
+            catch(Exception ex)
             {
+                LogToDevice("Exception while reading pHmeter: " + ex.Message);
                 return -1;
             }
         }
