@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Windows.Forms;
 using System.Management;
@@ -51,7 +51,7 @@ namespace Digestor_Suplente_y_Colon
                     File.Delete(filePath);
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
             }
         }

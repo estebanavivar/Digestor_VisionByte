@@ -2,6 +2,7 @@
 using System.Text;
 using System.Windows.Forms;
 using System.Security.Cryptography;
+using BCrypt;
 
 namespace Digestor_Suplente_y_Colon
 {
@@ -38,12 +39,9 @@ namespace Digestor_Suplente_y_Colon
 
         private void storePassword(string oldPassword, string newPassword, string repeatPassword)
         {
-            byte[] oldciphertext = Convert.FromBase64String(Properties.Settings.Default.password);
-            byte[] oldentropy = Convert.FromBase64String(Properties.Settings.Default.entropy);
+            string oldCrypted = Properties.Settings.Default.password;
 
-            string oldPasswordStored = Encoding.UTF8.GetString(ProtectedData.Unprotect(oldciphertext, oldentropy, DataProtectionScope.CurrentUser));
-
-            if (!oldPasswordStored.Equals(oldPassword))
+            if (!BCrypt.Net.BCrypt.Verify(oldPassword, oldCrypted))
             {
                 MessageBox.Show("Contraseña anterior incorrecta", "Error");
                 return;
@@ -55,17 +53,9 @@ namespace Digestor_Suplente_y_Colon
                 return;
             }
 
-            byte[] plaintext = Encoding.UTF8.GetBytes(newPassword);
+            string ciphertext = BCrypt.Net.BCrypt.HashPassword(newPassword);
 
-            byte[] entropy = new byte[20];
-            using (RNGCryptoServiceProvider rng = new RNGCryptoServiceProvider())
-            {
-                rng.GetBytes(entropy);
-            }
-            byte[] ciphertext = ProtectedData.Protect(plaintext, entropy, DataProtectionScope.CurrentUser);
-            Properties.Settings.Default.password = Convert.ToBase64String(ciphertext);
-            Properties.Settings.Default.entropy = Convert.ToBase64String(entropy);
-
+            Properties.Settings.Default.password = ciphertext;
             Properties.Settings.Default.Save();
 
             DialogResult = DialogResult.OK;

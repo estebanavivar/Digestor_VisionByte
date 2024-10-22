@@ -2,6 +2,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Windows.Forms;
+using BCrypt.Net;
 
 namespace Digestor_Suplente_y_Colon
 {
@@ -35,17 +36,12 @@ namespace Digestor_Suplente_y_Colon
 
         private bool passwordCheck(string inputPassword)
         {
-            byte[] ciphertext = Convert.FromBase64String(Properties.Settings.Default.password);
-            byte[] entropy = Convert.FromBase64String(Properties.Settings.Default.entropy);
+            string hashedPassword = BCrypt.Net.BCrypt.HashPassword(inputPassword);
 
-            byte[] plaintext = ProtectedData.Unprotect(ciphertext, entropy, DataProtectionScope.CurrentUser);
+            string pass = Properties.Settings.Default.password;
 
-            string pass = Encoding.UTF8.GetString(plaintext);
-
-            if (pass.Equals(inputPassword))
-            {
+            if (BCrypt.Net.BCrypt.Verify(inputPassword, pass))
                 return true;
-            }
 
             return false;
         }

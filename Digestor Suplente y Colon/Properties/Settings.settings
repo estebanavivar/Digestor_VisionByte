@@ -3,10 +3,7 @@
   <Profiles />
   <Settings>
     <Setting Name="password" Type="System.String" Scope="User">
-      <Value Profile="(Default)">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAuA3m3698IU2CUHPb/MixAgAAAAACAAAAAAADZgAAwAAAABAAAADJxs3iP/4yuThKK3Hgiq1oAAAAAASAAACgAAAAEAAAAHJHHkq+o501gRnesvJOlugIAAAAV5Nx3l6LDSgUAAAAx9JWhiLWsb+/zbqMLn68WJnhEuI=</Value>
-    </Setting>
-    <Setting Name="entropy" Type="System.String" Scope="User">
-      <Value Profile="(Default)">X0iuXhRTfr5Nw/13fhGV1BNwl9k=</Value>
+      <Value Profile="(Default)">$2a$11$AfnvPlkX3j5V8qZUcZVfj.Zd5Ic7zHGcZ.wIZ7ARuz61bVpAgFYH2</Value>
     </Setting>
     <Setting Name="tracker" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
