@@ -1109,7 +1109,7 @@ namespace Digestor_Suplente_y_Colon
 
         public static void buttonMODO_Click()
         {
-            if(Start_Colon == false && Pause_Colon == false)
+            if(Start_Colon == false)
                 FastMode = !FastMode;
             else
                 MessageBox.Show("Proceso en ejecución");
