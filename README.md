@@ -23,6 +23,8 @@ I. Herramientas de administración web
 II. Servicios World Wide Web
 4. Clic en Aceptar y esperar a que se complete la instalación.
 
+__NOTA__: Habrá que asegurarse, que esté habilitado las carácteristicas de desarrollo de aplicaciones ASP.NET 4.8 dentro de Servicios World Wide Web - > Carácteristicas de aplicaciones.
+
 ### Crear la aplicación
 
 5. Abrir el explorador de archivos e Ir a la ruta “C:\inetpub\wwwroot\” 
