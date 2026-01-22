@@ -71,32 +71,44 @@ namespace Digestor_Suplente_y_Colon
 
             while (ControlActivo)
             {
-                PHinput = Phmetro.PH;
-
-                if (ControlAcido)
+                try
                 {
-                    if (PHref < PHinput)
+                    double PHinput = Phmetro.PH;
+                    if (0 <= PHinput && PHinput <= 14)
                     {
-                        SalidaDigital.SetDO(true);      //Abrimos válvula de HCl para bajar PH
+                        if (ControlAcido)
+                        {
+                            if (PHref < PHinput)
+                            {
+                                SalidaDigital.SetDO(true);      //Abrimos válvula de HCl para bajar PH
+                            }
+                            else
+                            {
+                                SalidaDigital.SetDO(false);     //Cerramos válvula de HCl para que suba el PH
+                            }
+                            //Console.WriteLine("Control PH Estomago Ts={0} Estado={1} PHref={2} Phinput={3}", Ts, SalidaDigital.GetDO(),PHref,PHinput);
+                        }
+                        else
+                        {
+                            if (PHref > PHinput)
+                            {
+                                SalidaDigital.SetDO(true);      //Abrimos válvula de NaOH para subir PH
+                            }
+                            else
+                            {
+                                SalidaDigital.SetDO(false);     //Cerramos válvula de NaOH para que bajar el PH
+                            }
+                        }
                     }
-                    else
-                    {
-                        SalidaDigital.SetDO(false);     //Cerramos válvula de HCl para que suba el PH
-                    }
-                    //Console.WriteLine("Control PH Estomago Ts={0} Estado={1} PHref={2} Phinput={3}", Ts, SalidaDigital.GetDO(),PHref,PHinput);
                 }
-                else
+                catch (Exception e)
                 {
-                    if (PHref > PHinput)
-                    {
-                        SalidaDigital.SetDO(true);      //Abrimos válvula de NaOH para subir PH
-                    }
-                    else
-                    {
-                        SalidaDigital.SetDO(false);     //Cerramos válvula de NaOH para que bajar el PH
-                    }
+                    Phmetro.LogToDevice(e.Message);
                 }
-                Thread.Sleep(Ts);
+                finally
+                {
+                    Thread.Sleep(Ts);
+                }   
             }
         }
 

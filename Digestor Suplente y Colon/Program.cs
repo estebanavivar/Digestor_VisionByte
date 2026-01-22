@@ -83,31 +83,31 @@ namespace Digestor_Suplente_y_Colon
         static void Main()
         {
             //Control de licencia
-            try
-            {
-                DecryptFile(encryptedFilePath, decryptedFilePath, key);
-                var loadedData = DeserializeFromFile<MyData>(decryptedFilePath);
-                deleteFile(decryptedFilePath);
+            //try
+            //{
+            //    DecryptFile(encryptedFilePath, decryptedFilePath, key);
+            //    var loadedData = DeserializeFromFile<MyData>(decryptedFilePath);
+            //    deleteFile(decryptedFilePath);
 
-                ManagementObjectSearcher searcher = new ManagementObjectSearcher("SELECT * FROM Win32_DiskDrive");
-                foreach (ManagementObject disk in searcher.Get())
-                {
-                    string serialNumber = disk["SerialNumber"].ToString();
-                    if (!string.IsNullOrEmpty(serialNumber))
-                    {
-                        if (loadedData.SerialNumber != serialNumber)//if ("0025_38E8_21B1_33B2." == serialNumber)                        
-                        {
-                            MessageBox.Show("¡La configuración del equipo no está terminada!", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                            return;
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("¡La configuración del equipo no está terminada!", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
+            //    ManagementObjectSearcher searcher = new ManagementObjectSearcher("SELECT * FROM Win32_DiskDrive");
+            //    foreach (ManagementObject disk in searcher.Get())
+            //    {
+            //        string serialNumber = disk["SerialNumber"].ToString();
+            //        if (!string.IsNullOrEmpty(serialNumber))
+            //        {
+            //            if (loadedData.SerialNumber != serialNumber)//if ("0025_38E8_21B1_33B2." == serialNumber)                        
+            //            {
+            //                MessageBox.Show("¡La configuración del equipo no está terminada!", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            //                return;
+            //            }
+            //        }
+            //    }
+            //}
+            //catch (Exception ex)
+            //{
+            //    MessageBox.Show("¡La configuración del equipo no está terminada!", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            //    return;
+            //}
 
 
             IntPtr winHandle = System.Diagnostics.Process.GetCurrentProcess().MainWindowHandle;

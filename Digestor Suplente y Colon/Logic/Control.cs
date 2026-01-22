@@ -17,7 +17,7 @@ namespace Digestor_Suplente_y_Colon
         public static bool Start_Colon = false;
         public static bool Pause_Colon = false;
         public static bool Resume_Colon = false;
-        static bool Simulacion = true;
+        static bool Simulacion = false;//true;
 
         public static bool AdultoNiño = true;                          //Modo adulto=true. Modo niño=false;
         public static bool FastMode = false;                                //Modo rápido true. Modo normal false
@@ -41,6 +41,10 @@ namespace Digestor_Suplente_y_Colon
         static public DateTime timeFinCiclo;        
         static public System.Timers.Timer TimerT2 = new System.Timers.Timer(1000);
         static public System.Timers.Timer TimerCheck = new System.Timers.Timer(15000);
+
+        // Cliente TCP para el servidor PH
+        static PHServerClient cliente_ph = new PHServerClient();
+        static int phServerFailedAttempts = 0;
 
         //Logger Digestor Suplente
         static Logger LoggerDigestorSuplente;                     //Objeto logger digestor Suplente
@@ -98,7 +102,7 @@ namespace Digestor_Suplente_y_Colon
 
         public static PHMeterController MiControlPH0;             //Thread de control PH del tanque0 Colon Ascendente
         public static PHMeterController MiControlPH1;             //Thread de control PH del tanque1 Colon transversal
-        public static PHMeterController MiControlPH2;             //Thread de control PH del tanque2 colon descendente
+        public static PHMeterController MiControlPH2;             //Thread de control PH del tanque2 Colon descendente
 
         public static NIDI SensorNivel0;                       //Sensor nivel 0 Colon Ascendente
         public static NIDI SensorNivel1;                       //Sensor nivel 1 Colon tranversal
@@ -238,7 +242,7 @@ namespace Digestor_Suplente_y_Colon
             MiControlNivel1 = new LevelController(Bomba1_2, SensorNivel1, 1000);
             MiControlNivel2 = new LevelController(BombaSalida, SensorNivel2, 1000);
 
-            Console.WriteLine("3 Instanciamos Phmetros USB");
+            Console.WriteLine("3 Instanciamos Phmetros TCP");
             await InitializePHMeters();
 
             FieldsDigestorSuplente[0] = "Id";
@@ -336,11 +340,6 @@ namespace Digestor_Suplente_y_Colon
 
         public static async Task<bool> InitializePHMeters()
         {
-            IISManager mng = new IISManager();
-            mng.ReiniciarIIS();
-
-            await Portavo.Init();
-
             PHmetroEstomago = new PortavoDevice(Properties.Settings.Default.ControlPHE.ToString());
             await PHmetroEstomago.Conectar();
 
@@ -366,6 +365,86 @@ namespace Digestor_Suplente_y_Colon
             return true;
         }
 
+        // Método para leer datos del servidor PH y actualizar los dispositivos
+        private static void PH_reader_Tick()
+        {
+            if (!cliente_ph.is_connected) // Solo intenta reconectar si no está conectado
+            {
+                if (phServerFailedAttempts < 5)
+                {
+                    cliente_ph.connect();
+                    if (!cliente_ph.is_connected)
+                    {
+                        phServerFailedAttempts++;
+                    }
+                }
+                // Si ya ha fallado 5 veces, no intenta más
+            }
+            if (cliente_ph.is_connected) // Si estaba conectado o ha conseguido conectar
+            {
+                try
+                {
+                    phServerFailedAttempts = 0; // Reset si está conectado
+                    Dictionary<string, (float temp, float ph)> ph_data = cliente_ph.read_all();
+                    update_portavo_devices_values(ph_data);
+                }
+                catch
+                {
+                    cliente_ph.close();
+                }
+                
+            }
+        }
+
+        private static void update_portavo_devices_values(Dictionary<string, (float temp, float ph)> ph_data)
+        {
+            // Estómago
+            var serial = PHmetroEstomago.SerialNumber;
+            if (!string.IsNullOrEmpty(serial) && ph_data.TryGetValue(serial, out var values))
+            {
+                PHmetroEstomago.Temperature = (values.temp > 10 && values.temp < 80) ? values.temp : -1;
+                PHmetroEstomago.TemperaturaPhmetro = PHmetroEstomago.Temperature;
+                PHmetroEstomago.PH = (values.ph >= 0 && values.ph <= 14) ? values.ph : -1;
+            }
+
+            // Intestino
+            serial = PHmetroIntestino.SerialNumber;
+            if (!string.IsNullOrEmpty(serial) && ph_data.TryGetValue(serial, out values))
+            {
+                PHmetroIntestino.Temperature = (values.temp > 10 && values.temp < 80) ? values.temp : -1;
+                PHmetroIntestino.TemperaturaPhmetro = PHmetroIntestino.Temperature;
+                PHmetroIntestino.PH = (values.ph >= 0 && values.ph <= 14) ? values.ph : -1;
+            }
+
+            // Colon Ascendente
+            serial = PHmetro0.SerialNumber;
+            if (!string.IsNullOrEmpty(serial) && ph_data.TryGetValue(serial, out values))
+            {
+                PHmetro0.Temperature = (values.temp > 10 && values.temp < 80) ? values.temp : -1;
+                PHmetro0.TemperaturaPhmetro = PHmetro0.Temperature;
+                PHmetro0.PH = (values.ph >= 0 && values.ph <= 14) ? values.ph : -1;
+            }
+
+            // Colon Transversal
+            serial = PHmetro1.SerialNumber;
+            if (!string.IsNullOrEmpty(serial) && ph_data.TryGetValue(serial, out values))
+            {
+                PHmetro1.Temperature = (values.temp > 10 && values.temp < 80) ? values.temp : -1;
+                PHmetro1.TemperaturaPhmetro = PHmetro1.Temperature;
+                PHmetro1.PH = (values.ph >= 0 && values.ph <= 14) ? values.ph : -1;
+            }
+
+            // Colon Descendente
+            serial = PHmetro2.SerialNumber;
+            if (!string.IsNullOrEmpty(serial) && ph_data.TryGetValue(serial, out values))
+            {
+                PHmetro2.Temperature = (values.temp > 10 && values.temp < 80) ? values.temp : -1;
+                PHmetro2.TemperaturaPhmetro = PHmetro2.Temperature;
+                PHmetro2.PH = (values.ph >= 0 && values.ph <= 14) ? values.ph : -1;
+            }
+        }
+
+        // Métodos Restart simplificados - no necesitan reconexión individual
         public static async void RestartStomachPHMeter()
         {
             PHmetroEstomago.SN = Properties.Settings.Default.ControlPHE.ToString();
@@ -586,25 +665,41 @@ namespace Digestor_Suplente_y_Colon
             _CheckPHStatus(PHmetro2);
         }
 
+        // Simplificado: ya no necesitamos reiniciar todo el sistema
         private static async void _CheckPHStatus(PortavoDevice pDevice)
         {
-
             if (pDevice.ResetAllPortavo)
             {
                 TimerT2.Stop();
-                System.Threading.Thread.Sleep(2000);
-                pDevice.LogToDevice("Critical error found: restarting the whole system...");
-                await StopPhmeters();
-                System.Threading.Thread.Sleep(2000);
-                await InitializePHMeters();
+                try
+                {
+                    System.Threading.Thread.Sleep(2000);
+                    pDevice.LogToDevice("Critical error found: restarting PH meters...");
+                    Console.WriteLine("Reiniciando phmetros");
+                    await InitializePHMeters();
+                    pDevice.LogToDevice("phmetros reset");
+                }
+                catch(Exception ex)
+                {
+                    Console.WriteLine("Error reiniciando phmetros: " + ex.Message);
+                }
                 TimerT2.Start();
             }
             else if (pDevice.FailingPortavo)
             {
                 TimerT2.Stop();
-                System.Threading.Thread.Sleep(2000);
-                pDevice.LogToDevice("Error: device failing for more than 15 times, reconnecting...");
-                await pDevice.Conectar();
+                try
+                {
+                    System.Threading.Thread.Sleep(2000);
+                    pDevice.LogToDevice("Error: device failing for more than 15 times, reconnecting...");
+                    Console.WriteLine("Reconectando device");
+                    await pDevice.Conectar();
+                    pDevice.LogToDevice("reconectado");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Error reconectando device: " + ex.Message);
+                }
                 TimerT2.Start();
             }
         }
@@ -697,6 +792,10 @@ namespace Digestor_Suplente_y_Colon
 
 #region LECTURA DE PHMETROS Y SENSORES DE NIVEL
 
+            // Leer datos del servidor PH
+            PH_reader_Tick();
+
+            // Actualizar los valores de PH en los dispositivos
             await PHmetroEstomago.ReadSensorPH();
             await PHmetroIntestino.ReadSensorPH();
             await PHmetro0.ReadSensorPH();
@@ -834,7 +933,9 @@ namespace Digestor_Suplente_y_Colon
             }
         }
 
-        public async static Task<bool> StopPhmeters()                     //Cierra conexións serie con Phmetros
+        // Simplificado - ya no cierra conexiones individuales
+        public async static Task<bool> StopPhmeters()                    
+
         {
             bool a = await PHmetroEstomago.Desconectar();
             bool b = await PHmetroIntestino.Desconectar();
@@ -941,6 +1042,9 @@ namespace Digestor_Suplente_y_Colon
             DisposeIntestino();                        //Dispose objetos intestino
             DisposeColon();                            //Dispose objetos colon
             DisposePhmeters();                         //Dispose objetos phmetros serie
+
+            // Cerrar conexión TCP
+            cliente_ph?.close();
 
             TimerT2.Enabled = false;
             executionAction = 0;

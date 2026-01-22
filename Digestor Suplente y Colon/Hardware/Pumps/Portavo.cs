@@ -5,79 +5,40 @@ using System.Threading.Tasks;
 
 namespace Digestor_Suplente_y_Colon
 {
-    public static class Portavo
-    {
-        private static byte handledevs = 0;
-        private static byte[] sernoList = new byte[85];
-
-        public static async Task<bool> Init()
-        {
-            var res = await RestHelper.GetAsync<bool>("init?to=100&trial=1");
-            return res;
-        }
-
-        public static async Task<string[]> DetectSensors()
-        {
-            string texto = "";
-            handledevs = await RestHelper.GetAsync<byte>("detectSensors");
-            for (int i = 1; i <= handledevs / 17; i++)
-            {
-                texto += Encoding.UTF8.GetString(sernoList, (i - 1) * 17, 7);
-                if (i <= handledevs / 17 - 1)
-                    texto += "\n";
-            }
-            return texto.Split('\n');
-        }
-
-        public static async Task<int> GetNumDevices()
-        {
-            var res = await RestHelper.GetAsync<int>("getNumDevices");
-            return res;
-        }
-    }
-
     public class PortavoDevice
     {
-        public string SN { get; set; }
-        public double PH { get; set; }                                       //Último PH leido
-        public double TemperaturaPhmetro { get; set; }                       //Última Temperaturaleida
+        public string SN { get; set; }              // Serial Number del dispositivo
+        public string SerialNumber => SN;          // Compatibilidad con código existente
+        public double PH { get; set; }             // Último PH leído
+        public double TemperaturaPhmetro { get; set; } // Última Temperatura leída
+        public float Temperature { get; set; }      // Temperatura en float para compatibilidad
         public bool FailingPortavo { get; set; } = false;
         public bool ResetAllPortavo { get; set; } = false;
 
-
-        private byte handledev = 0;
-        private byte statusReading = 0;
-        private byte[] reading = new byte[8];
         private string[] Fields = new string[] { "Fecha", "Serial Number", "Excepcion" };
         private Logger PHMetroLogger;
-
-        private byte sizeout = 0;
-        private bool reconnect = false;
         private int failedTimes = 0;
 
         public PortavoDevice(string SerialNumber)
         {
             SN = SerialNumber;
+            PH = -1;
+            TemperaturaPhmetro = -1;
+            Temperature = -1;
             PHMetroLogger = new Logger(@"C:\AINIA\Logs", "PHMetro_" + SN, Fields);
         }
 
+        // Métodos vacíos para compatibilidad con código existente
         public async Task<int> Conectar()
         {
-            handledev = await RestHelper.GetAsync<byte>("connect?serialNumber=" + SN);
-            if (handledev < 101)
-            {
-                reconnect = false;
-                return 1;
-            }
-            else
-            {
-                return 0;
-            }
+            // Ya no se conecta individualmente, se maneja por el cliente TCP
+            return 1;
         }
 
         public async Task<bool> Desconectar()
         {
-            return await RestHelper.GetAsync<bool>("disconnect?handledev=" + handledev);
+            // Ya no se desconecta individualmente, se maneja por el cliente TCP
+            return true;
         }
 
         public void LogToDevice(string msg)
@@ -87,68 +48,70 @@ namespace Digestor_Suplente_y_Colon
 
         public async Task<double> ReadSensorPH()
         {
-            try
+            // Este método ya no lee directamente, los valores se actualizan desde el cliente TCP
+            // Validamos si el valor es válido
+            if (PH >= 0 && PH <= 14)
             {
-                var response = await RestHelper.GetAsync<SensorResponse>("readSensorPH?handledev=" + handledev);
-                if (response.StatusReading == 0)
-                {
-                    PH = response.Value;
-                    failedTimes = 0;
-                    FailingPortavo = false;
-                    ResetAllPortavo = false;
-                    return PH;
-                }
-                else
-                {
-                    string errorMessage = "No se puede leer el PHmetro " + SN.ToString();
-                    PHMetroLogger.AppendLineaRegistro(new string[] { DateTime.Now.ToString(), SN, errorMessage });
-                    Console.WriteLine(errorMessage);
-                    if (failedTimes > 15)
-                        FailingPortavo = true;
-                    if (failedTimes > 30)
-                        ResetAllPortavo = true;
-                    failedTimes++;
-                    PH = -1;
-                    return PH;
-                }
+                failedTimes = 0;
+                FailingPortavo = false;
+                ResetAllPortavo = false;
+                return PH;
             }
-            catch(Exception ex)
+            else
             {
-                LogToDevice("Exception while reading pHmeter: " + ex.Message);
+                string errorMessage = "No se puede leer el PHmetro " + SN.ToString();
+                PHMetroLogger.AppendLineaRegistro(new string[] { DateTime.Now.ToString(), SN, errorMessage });
+                Console.WriteLine(errorMessage);
+                if (failedTimes > 15)
+                    FailingPortavo = true;
+                failedTimes++;
                 return -1;
             }
         }
 
         public async Task<double> ReadSensorTemperature()
         {
-            try
+            // Este método ya no lee directamente, los valores se actualizan desde el cliente TCP
+            if (TemperaturaPhmetro > 10 && TemperaturaPhmetro < 80)
             {
-                var response = await RestHelper.GetAsync<SensorResponse>("readSensorTemperature?handledev=" + handledev);
-                if (response.StatusReading == 0)
-                {
-                    TemperaturaPhmetro = response.Value;
-                    return TemperaturaPhmetro;
-                }
-                else
-                {
-                    //Si no se puede leer el método nos devolverá -1
-                    Console.WriteLine("No se pueder leer el Phmetro {0}", SN);
-                    TemperaturaPhmetro = -1;
-                    return TemperaturaPhmetro;
-                }
+                return TemperaturaPhmetro;
             }
-            catch
+            else
             {
+                Console.WriteLine("No se puede leer el Phmetro {0}", SN);
                 return -1;
             }
         }
 
         public void Dispose()
         {
-            Desconectar();
+            // Ya no hay conexiones individuales que cerrar
         }
     }
 
+    // Clase estática Portavo simplificada para compatibilidad
+    public static class Portavo
+    {
+        public static async Task<bool> Init()
+        {
+            // Ya no se inicializa el webservice
+            return true;
+        }
+
+        public static async Task<string[]> DetectSensors()
+        {
+            // Esta funcionalidad se maneja ahora por el cliente TCP
+            return new string[0];
+        }
+
+        public static async Task<int> GetNumDevices()
+        {
+            // Esta funcionalidad se maneja ahora por el cliente TCP
+            return 0;
+        }
+    }
+
+    // Clase SensorResponse para compatibilidad
     public class SensorResponse
     {
         public byte StatusReading { get; set; }
