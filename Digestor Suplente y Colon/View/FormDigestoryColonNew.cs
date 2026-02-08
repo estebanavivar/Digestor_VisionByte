@@ -1,4 +1,4 @@
-Ôªøusing System;
+using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -13,12 +13,12 @@ namespace Digestor_Suplente_y_Colon
         // SE DECLARAN Y ACTUALIZAN EN EL FORM
 
         //Digestor
-        ZedGraphManager GraficaPHE;                          //Gr√°fica para mostrar el PH del est√≥mago
-        ZedGraphManager GraficaPHI;                          //Gr√°fica para mostrar el PH del intestino
+        ZedGraphManager GraficaPHE;                          //Gr·fica para mostrar el PH del estÛmago
+        ZedGraphManager GraficaPHI;                          //Gr·fica para mostrar el PH del intestino
         //Colon
-        ZedGraphManager GraficaPH0;                          //Gr√°fica para mostrar el PH0 Colon Ascendente
-        ZedGraphManager GraficaPH1;                          //Gr√°fica para mostrar el PH1 Colon transversal
-        ZedGraphManager GraficaPH2;                          //Gr√°fica para mostrar el PH2 Colon Descendente
+        ZedGraphManager GraficaPH0;                          //Gr·fica para mostrar el PH0 Colon Ascendente
+        ZedGraphManager GraficaPH1;                          //Gr·fica para mostrar el PH1 Colon transversal
+        ZedGraphManager GraficaPH2;                          //Gr·fica para mostrar el PH2 Colon Descendente
 
         private readonly string Time = "time";
         private readonly string PH = "PH";
@@ -29,65 +29,73 @@ namespace Digestor_Suplente_y_Colon
 
         public frmDigestoryColonNew()
         {
-            InitializeComponent();
-            StartPosition = FormStartPosition.CenterScreen;
-            WindowState = FormWindowState.Maximized;
+            try
+            {
+                InitializeComponent();
+                StartPosition = FormStartPosition.CenterScreen;
+                WindowState = FormWindowState.Maximized;
 
 #if !FULL_INST
-            tableLayoutPanel15.ColumnStyles.RemoveAt(11);
-            tableLayoutPanel15.ColumnCount--;
-            tableLayoutPanel15.ColumnStyles.RemoveAt(8);
-            tableLayoutPanel15.ColumnCount--;
-            tableLayoutPanel15.ColumnStyles.RemoveAt(9);
-            tableLayoutPanel15.ColumnCount--;
+                tableLayoutPanel15.ColumnStyles.RemoveAt(11);
+                tableLayoutPanel15.ColumnCount--;
+                tableLayoutPanel15.ColumnStyles.RemoveAt(8);
+                tableLayoutPanel15.ColumnCount--;
+                tableLayoutPanel15.ColumnStyles.RemoveAt(9);
+                tableLayoutPanel15.ColumnCount--;
 
-            tableLayoutPanel15.Controls.Clear();
+                tableLayoutPanel15.Controls.Clear();
 
-            tableLayoutPanel15.Controls.Add(cultivoPictureBox,1,0);
-            tableLayoutPanel15.Controls.Add(cultivoLabel, 1, 1);
-            tableLayoutPanel15.Controls.Add(HclPictureBox, 3, 0);
-            tableLayoutPanel15.Controls.Add(hclLabel, 3, 1);
-            tableLayoutPanel15.Controls.Add(pepsinaPictureBox, 5, 0);
-            tableLayoutPanel15.Controls.Add(pepsinaLabel, 5, 1);
-            tableLayoutPanel15.Controls.Add(trasvasePictureBox, 7, 0);
-            tableLayoutPanel15.Controls.Add(trasvaseLabel, 7, 1);
+                tableLayoutPanel15.Controls.Add(cultivoPictureBox,1,0);
+                tableLayoutPanel15.Controls.Add(cultivoLabel, 1, 1);
+                tableLayoutPanel15.Controls.Add(HclPictureBox, 3, 0);
+                tableLayoutPanel15.Controls.Add(hclLabel, 3, 1);
+                tableLayoutPanel15.Controls.Add(pepsinaPictureBox, 5, 0);
+                tableLayoutPanel15.Controls.Add(pepsinaLabel, 5, 1);
+                tableLayoutPanel15.Controls.Add(trasvasePictureBox, 7, 0);
+                tableLayoutPanel15.Controls.Add(trasvaseLabel, 7, 1);
 
 
-            tableLayoutPanel9.ColumnStyles.RemoveAt(10);
-            tableLayoutPanel9.ColumnCount--;
-            tableLayoutPanel9.ColumnStyles.RemoveAt(0);
-            tableLayoutPanel9.ColumnCount--;
-            tableLayoutPanel9.ColumnStyles.RemoveAt(1);
-            tableLayoutPanel9.ColumnCount--;
-            tableLayoutPanel9.ColumnStyles.RemoveAt(2);
-            tableLayoutPanel9.ColumnCount--;
-            tableLayoutPanel9.ColumnStyles.RemoveAt(3);
-            tableLayoutPanel9.ColumnCount--;
-            tableLayoutPanel9.ColumnStyles.RemoveAt(4);
-            tableLayoutPanel9.ColumnCount--;
-                            
-            tableLayoutPanel9.Controls.Clear();
-                            
-            tableLayoutPanel9.Controls.Add(pancreatinaPictureBox, 0, 0);
-            tableLayoutPanel9.Controls.Add(pancreatinaLabel, 0, 1);
-            tableLayoutPanel9.Controls.Add(NaOHPictureBox, 2, 0);
-            tableLayoutPanel9.Controls.Add(NaOHLabel, 2, 1);
-            tableLayoutPanel9.Controls.Add(trasvaseIntestinoPictureBox, 4, 0);
-            tableLayoutPanel9.Controls.Add(trasvaseIntestinoLabel, 4, 1);
+                tableLayoutPanel9.ColumnStyles.RemoveAt(10);
+                tableLayoutPanel9.ColumnCount--;
+                tableLayoutPanel9.ColumnStyles.RemoveAt(0);
+                tableLayoutPanel9.ColumnCount--;
+                tableLayoutPanel9.ColumnStyles.RemoveAt(1);
+                tableLayoutPanel9.ColumnCount--;
+                tableLayoutPanel9.ColumnStyles.RemoveAt(2);
+                tableLayoutPanel9.ColumnCount--;
+                tableLayoutPanel9.ColumnStyles.RemoveAt(3);
+                tableLayoutPanel9.ColumnCount--;
+                tableLayoutPanel9.ColumnStyles.RemoveAt(4);
+                tableLayoutPanel9.ColumnCount--;
+                                
+                tableLayoutPanel9.Controls.Clear();
+                                
+                tableLayoutPanel9.Controls.Add(pancreatinaPictureBox, 0, 0);
+                tableLayoutPanel9.Controls.Add(pancreatinaLabel, 0, 1);
+                tableLayoutPanel9.Controls.Add(NaOHPictureBox, 2, 0);
+                tableLayoutPanel9.Controls.Add(NaOHLabel, 2, 1);
+                tableLayoutPanel9.Controls.Add(trasvaseIntestinoPictureBox, 4, 0);
+                tableLayoutPanel9.Controls.Add(trasvaseIntestinoLabel, 4, 1);
 
-            tableLayoutPanel2.Hide();
-            tableLayoutPanel3.Hide();
+                tableLayoutPanel2.Hide();
+                tableLayoutPanel3.Hide();
 #endif
 
-            Config.LoadConfig();
-            Control.InitControl(this);
+                Config.LoadConfig();
+                Control.InitControl(this);
 
-            GraficaPHE = new ZedGraphManager(zedGraphControlPHE, "PHE", Time, PH);
-            GraficaPHI = new ZedGraphManager(zedGraphControlPHI, "PHI", Time, PH);
-            
-            GraficaPH0 = new ZedGraphManager(zedGraphControlPH0, "PHA", Time, PH);
-            GraficaPH1 = new ZedGraphManager(zedGraphControlPH1, "PHT", Time, PH);
-            GraficaPH2 = new ZedGraphManager(zedGraphControlPH2, "PHD", Time, PH);
+                GraficaPHE = new ZedGraphManager(zedGraphControlPHE, "PHE", Time, PH);
+                GraficaPHI = new ZedGraphManager(zedGraphControlPHI, "PHI", Time, PH);
+                
+                GraficaPH0 = new ZedGraphManager(zedGraphControlPH0, "PHA", Time, PH);
+                GraficaPH1 = new ZedGraphManager(zedGraphControlPH1, "PHT", Time, PH);
+                GraficaPH2 = new ZedGraphManager(zedGraphControlPH2, "PHD", Time, PH);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error en constructor frmDigestoryColonNew: " + ex.ToString());
+                MessageBox.Show($"Error inicializando formulario principal: {ex.Message}", "Error crÌtico", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         public void RefreshButton(Button button, bool active)
@@ -102,14 +110,43 @@ namespace Digestor_Suplente_y_Colon
 
         public void RefreshGuiGeneral()
         {
-            BeginInvoke((MethodInvoker)(() =>
+            try
+            {
+                if (InvokeRequired)
+                {
+                    BeginInvoke((MethodInvoker)(() =>
+                    {
+                        try
+                        {
+                            RefreshGuiGeneralInternal();
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine("Error en RefreshGuiGeneral (BeginInvoke): " + ex.ToString());
+                        }
+                    }));
+                }
+                else
+                {
+                    RefreshGuiGeneralInternal();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error en RefreshGuiGeneral: " + ex.ToString());
+            }
+        }
+
+        private void RefreshGuiGeneralInternal()
+        {
+            try
             {
                 if(Control.Start_Colon)
-                    labelProgSelccionado.Text = "Ejecutando: " + Control.recipeTitle;
+                    labelProgSelccionado.Text = "Ejecutando: " + (Control.recipeTitle ?? "Sin tÌtulo");
                 else
-                    labelProgSelccionado.Text = "Programa: " + Control.recipeTitle;
+                    labelProgSelccionado.Text = "Programa: " + (Control.recipeTitle ?? "Sin tÌtulo");
 
-                labelAcciones.Text = Control.Acciones;
+                labelAcciones.Text = Control.Acciones ?? "";
                 labelCiclo.Text = Control.NumeroCiclo.ToString();
                 labelT.Text = Control.NumeroPeriodo.ToString();
                 labelminutes.Text = (Convert.ToDouble(Control.NumeroPeriodo) / 60).ToString("0.00");
@@ -133,104 +170,226 @@ namespace Digestor_Suplente_y_Colon
                 {
                     pictureBoxMODO.Image = Properties.Resources.icons8_snail_80;
                 }
-            }));
+
+                // Mostrar informaciÛn del modo actual
+                string modeText = Control.FastMode ? "R¡PIDO" : "NORMAL";
+                Console.WriteLine($"Modo actual: {modeText}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error en RefreshGuiGeneralInternal: " + ex.ToString());
+            }
         }
 
         public void RefreshDigestorSuplenteGui()     //Refresca indicadores Digestor Suplente
         {
-            BeginInvoke((MethodInvoker)(() =>
+            try
             {
+                if (InvokeRequired)
+                {
+                    BeginInvoke((MethodInvoker)(() =>
+                    {
+                        try
+                        {
+                            RefreshDigestorSuplenteGuiInternal();
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine("Error en RefreshDigestorSuplenteGui (BeginInvoke): " + ex.ToString());
+                        }
+                    }));
+                }
+                else
+                {
+                    RefreshDigestorSuplenteGuiInternal();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error en RefreshDigestorSuplenteGui: " + ex.ToString());
+            }
+        }
 
-                labelPHE.Text = Control.PHmetroEstomago.PH.ToString("0.00");
-                labelPHEref.Text = Control.PHE.ToString();
+        private void RefreshDigestorSuplenteGuiInternal()
+        {
+            try
+            {
+                if (Control.PHmetroEstomago != null)
+                {
+                    labelPHE.Text = Control.PHmetroEstomago.PH.ToString("0.00");
+                    labelPHEref.Text = Control.PHE.ToString();
+                }
 
-                labelVaciadoE_V.Text = Control.Bomba_Vaciado_Estomago.GetVoltage().ToString("0.00");
-                labelVaciadoE_RPM.Text = Control.Bomba_Vaciado_Estomago.GetRpm().ToString("0.00");
-                labelVaciadoE_Q.Text = Control.Bomba_Vaciado_Estomago.GetCaudal().ToString("0.00");
-
+                if (Control.Bomba_Vaciado_Estomago != null)
+                {
+                    labelVaciadoE_V.Text = Control.Bomba_Vaciado_Estomago.GetVoltage().ToString("0.00");
+                    labelVaciadoE_RPM.Text = Control.Bomba_Vaciado_Estomago.GetRpm().ToString("0.00");
+                    labelVaciadoE_Q.Text = Control.Bomba_Vaciado_Estomago.GetCaudal().ToString("0.00");
+                }
 
                 try
                 {
-                    labelControlActivoE.Text = Control.MiControlPHEstomago.ControlActivo ? "Activado" : "Desactivado";
+                    if (Control.MiControlPHEstomago != null)
+                        labelControlActivoE.Text = Control.MiControlPHEstomago.ControlActivo ? "Activado" : "Desactivado";
+                    else
+                        labelControlActivoE.Text = "No inicializado";
                 }
-                catch
+                catch (Exception ex)
                 {
                     labelControlActivoE.Text = "Error";
+                    Console.WriteLine("Error actualizando control activo estÛmago: " + ex.ToString());
                 }
 
                 try
                 {
-                    if (Control.MiControlPHEstomago.ControlAcido)
-                        labelTipoControlE.Text = "√ÅCIDO";
+                    if (Control.MiControlPHEstomago != null)
+                    {
+                        if (Control.MiControlPHEstomago.ControlAcido)
+                            labelTipoControlE.Text = "¡CIDO";
+                        else
+                            labelTipoControlE.Text = "B¡SICO";
+                    }
                     else
-                        labelTipoControlE.Text = "B√ÅSICO";
+                    {
+                        labelTipoControlE.Text = "No inicializado";
+                    }
                 }
-                catch
+                catch (Exception ex)
                 {
-                    labelTipoControlE.Text = "false";
+                    labelTipoControlE.Text = "Error";
+                    Console.WriteLine("Error actualizando tipo control estÛmago: " + ex.ToString());
                 }
 
-                RefreshPump(cultivoPictureBox, Control.BombaCultivo.Status);
-                RefreshPump(HclPictureBox, Control.BombaHClEstomago.Status);
-                RefreshPump(pepsinaPictureBox, Control.BombaPepsina.Status);
+                if (Control.BombaCultivo != null)
+                    RefreshPump(cultivoPictureBox, Control.BombaCultivo.Status);
+                if (Control.BombaHClEstomago != null)
+                    RefreshPump(HclPictureBox, Control.BombaHClEstomago.Status);
+                if (Control.BombaPepsina != null)
+                    RefreshPump(pepsinaPictureBox, Control.BombaPepsina.Status);
 #if FULL_INST
-                if (Control.Bomba_Lipasa != null && Control.Bomba_Lipasa.Status)
-                    RefreshPump(lipasaPictureBox, true);
+                if (Control.Bomba_Lipasa != null)
+                    RefreshPump(lipasaPictureBox, Control.Bomba_Lipasa.Status);
                 else
                     RefreshPump(lipasaPictureBox, false);
 #endif
-                RefreshPump(trasvasePictureBox, Control.BombaTrasvaseE_I.Status);
+                if (Control.BombaTrasvaseE_I != null)
+                    RefreshPump(trasvasePictureBox, Control.BombaTrasvaseE_I.Status);
 
+                if (Control.PHmetroIntestino != null)
+                {
+                    labelPHI.Text = Control.PHmetroIntestino.PH.ToString("0.00");
+                    labelPHIref.Text = Control.PHI.ToString();
+                }
 
-                labelPHI.Text = Control.PHmetroIntestino.PH.ToString("0.00");
-                labelPHIref.Text = Control.PHI.ToString();
-
-                labelVaciadoI_V.Text = Control.Bomba_Vaciado_Intestino.GetVoltage().ToString("0.00");
-                labelVaciadoI_RPM.Text = Control.Bomba_Vaciado_Intestino.GetRpm().ToString("0.00");
-                labelVaciadoI_Q.Text = Control.Bomba_Vaciado_Intestino.GetCaudal().ToString("0.00");
-
+                if (Control.Bomba_Vaciado_Intestino != null)
+                {
+                    labelVaciadoI_V.Text = Control.Bomba_Vaciado_Intestino.GetVoltage().ToString("0.00");
+                    labelVaciadoI_RPM.Text = Control.Bomba_Vaciado_Intestino.GetRpm().ToString("0.00");
+                    labelVaciadoI_Q.Text = Control.Bomba_Vaciado_Intestino.GetCaudal().ToString("0.00");
+                }
 
                 UpdateActiveControl(labelControlActivoI, Control.MiControlPHIntestino);
                 RefreshPHControl(labelTipoControlI, Control.MiControlPHIntestino);
 
 #if FULL_INST
-                RefreshPump(biliar2PictureBox, Control.Bomba_Extracto_Biliar2.Status);
-                RefreshPump(biliar4PictureBox, Control.Bomba_Extracto_Biliar4.Status);
+                if (Control.Bomba_Extracto_Biliar2 != null)
+                    RefreshPump(biliar2PictureBox, Control.Bomba_Extracto_Biliar2.Status);
+                if (Control.Bomba_Extracto_Biliar4 != null)
+                    RefreshPump(biliar4PictureBox, Control.Bomba_Extracto_Biliar4.Status);
 #endif
-                RefreshPump(pancreatinaPictureBox, Control.BombaPancreatinaIntestino.Status);
-                RefreshPump(NaOHPictureBox, Control.BombaNaOHIntestino.Status);
-                RefreshPump(trasvaseIntestinoPictureBox, Control.BombaEntrada.Status);
-                RefreshPump(entradaPictureBox, Control.BombaEntrada.Status);
+                if (Control.BombaPancreatinaIntestino != null)
+                    RefreshPump(pancreatinaPictureBox, Control.BombaPancreatinaIntestino.Status);
+                if (Control.BombaNaOHIntestino != null)
+                    RefreshPump(NaOHPictureBox, Control.BombaNaOHIntestino.Status);
+                if (Control.BombaEntrada != null)
+                {
+                    RefreshPump(trasvaseIntestinoPictureBox, Control.BombaEntrada.Status);
+                    RefreshPump(entradaPictureBox, Control.BombaEntrada.Status);
+                }
 
-                GraficaPHE.AddPoint(Convert.ToDouble(Control.MuestrasRefresco), Control.PHmetroEstomago.PH);
-                GraficaPHI.AddPoint(Convert.ToDouble(Control.MuestrasRefresco), Control.PHmetroIntestino.PH);
-            }));
+                if (Control.PHmetroEstomago != null && GraficaPHE != null)
+                    GraficaPHE.AddPoint(Convert.ToDouble(Control.MuestrasRefresco), Control.PHmetroEstomago.PH);
+                if (Control.PHmetroIntestino != null && GraficaPHI != null)
+                    GraficaPHI.AddPoint(Convert.ToDouble(Control.MuestrasRefresco), Control.PHmetroIntestino.PH);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error en RefreshDigestorSuplenteGuiInternal: " + ex.ToString());
+            }
         }
 
         public void RefreshColonGui()                 //Refresca indicadores del Colon
         {
-            BeginInvoke((MethodInvoker)(() =>
+            try
             {
-                RefreshPump(trasvaseIntestinoPictureBox, Control.BombaEntrada.Status);
-                RefreshPump(entradaPictureBox, Control.BombaEntrada.Status);
-                RefreshPump(ph0PictureBox, Control.BombaPH0.Status);
-                RefreshPump(ph1PictureBox, Control.BombaPH1.Status);
-                RefreshPump(ph2PictureBox, Control.BombaPH2.Status);
-                RefreshPump(to1PictureBox, Control.Bomba0_1.Status);
-                RefreshPump(to2PictureBox, Control.Bomba1_2.Status);
-                RefreshPump(salidaPictureBox, Control.BombaSalida.Status);
+                if (InvokeRequired)
+                {
+                    BeginInvoke((MethodInvoker)(() =>
+                    {
+                        try
+                        {
+                            RefreshColonGuiInternal();
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine("Error en RefreshColonGui (BeginInvoke): " + ex.ToString());
+                        }
+                    }));
+                }
+                else
+                {
+                    RefreshColonGuiInternal();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error en RefreshColonGui: " + ex.ToString());
+            }
+        }
 
-                RefreshButton(buttonNivel0, Control.SensorNivel0.Status);
-                RefreshButton(buttonNivel1, Control.SensorNivel1.Status);
-                RefreshButton(buttonNivel2, Control.SensorNivel2.Status);
+        private void RefreshColonGuiInternal()
+        {
+            try
+            {
+                if (Control.BombaEntrada != null)
+                {
+                    RefreshPump(trasvaseIntestinoPictureBox, Control.BombaEntrada.Status);
+                    RefreshPump(entradaPictureBox, Control.BombaEntrada.Status);
+                }
+                
+                if (Control.BombaPH0 != null)
+                    RefreshPump(ph0PictureBox, Control.BombaPH0.Status);
+                if (Control.BombaPH1 != null)
+                    RefreshPump(ph1PictureBox, Control.BombaPH1.Status);
+                if (Control.BombaPH2 != null)
+                    RefreshPump(ph2PictureBox, Control.BombaPH2.Status);
+                if (Control.Bomba0_1 != null)
+                    RefreshPump(to1PictureBox, Control.Bomba0_1.Status);
+                if (Control.Bomba1_2 != null)
+                    RefreshPump(to2PictureBox, Control.Bomba1_2.Status);
+                if (Control.BombaSalida != null)
+                    RefreshPump(salidaPictureBox, Control.BombaSalida.Status);
 
-                GraficaPH0.AddPoint(Convert.ToDouble(Control.MuestrasRefresco), Control.PHmetro0.PH);
-                GraficaPH1.AddPoint(Convert.ToDouble(Control.MuestrasRefresco), Control.PHmetro1.PH);
-                GraficaPH2.AddPoint(Convert.ToDouble(Control.MuestrasRefresco), Control.PHmetro2.PH);
+                if (Control.SensorNivel0 != null)
+                    RefreshButton(buttonNivel0, Control.SensorNivel0.Status);
+                if (Control.SensorNivel1 != null)
+                    RefreshButton(buttonNivel1, Control.SensorNivel1.Status);
+                if (Control.SensorNivel2 != null)
+                    RefreshButton(buttonNivel2, Control.SensorNivel2.Status);
 
-                labelPH0.Text = Control.PHmetro0.PH.ToString("0.00");
-                labelPH1.Text = Control.PHmetro1.PH.ToString("0.00");
-                labelPH2.Text = Control.PHmetro2.PH.ToString("0.00");
+                if (Control.PHmetro0 != null && GraficaPH0 != null)
+                    GraficaPH0.AddPoint(Convert.ToDouble(Control.MuestrasRefresco), Control.PHmetro0.PH);
+                if (Control.PHmetro1 != null && GraficaPH1 != null)
+                    GraficaPH1.AddPoint(Convert.ToDouble(Control.MuestrasRefresco), Control.PHmetro1.PH);
+                if (Control.PHmetro2 != null && GraficaPH2 != null)
+                    GraficaPH2.AddPoint(Convert.ToDouble(Control.MuestrasRefresco), Control.PHmetro2.PH);
+
+                if (Control.PHmetro0 != null)
+                    labelPH0.Text = Control.PHmetro0.PH.ToString("0.00");
+                if (Control.PHmetro1 != null)
+                    labelPH1.Text = Control.PHmetro1.PH.ToString("0.00");
+                if (Control.PHmetro2 != null)
+                    labelPH2.Text = Control.PHmetro2.PH.ToString("0.00");
 
                 labelPH0ref.Text = Control.PHC0.ToString();
                 labelPH1ref.Text = Control.PHC1.ToString();
@@ -244,28 +403,50 @@ namespace Digestor_Suplente_y_Colon
                 RefreshPHControl(labelTipoControl0, Control.MiControlPH0);
                 RefreshPHControl(labelTipoControl1, Control.MiControlPH1);
                 RefreshPHControl(labelTipoControl2, Control.MiControlPH2);
-            }));
-
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error en RefreshColonGuiInternal: " + ex.ToString());
+            }
         }
 
         public void ClearGraphs()
         {
-            //Digestor
-            GraficaPHE.ClearCurve();
-            GraficaPHI.ClearCurve();
-            //Colon
-            GraficaPH0.ClearCurve();
-            GraficaPH1.ClearCurve();
-            GraficaPH2.ClearCurve();
+            try
+            {
+                //Digestor
+                if (GraficaPHE != null)
+                    GraficaPHE.ClearCurve();
+                if (GraficaPHI != null)
+                    GraficaPHI.ClearCurve();
+                //Colon
+                if (GraficaPH0 != null)
+                    GraficaPH0.ClearCurve();
+                if (GraficaPH1 != null)
+                    GraficaPH1.ClearCurve();
+                if (GraficaPH2 != null)
+                    GraficaPH2.ClearCurve();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error en ClearGraphs: " + ex.ToString());
+            }
         }
 
         private void UTCToLocalTime()
         {
-            labelhora.Text = Control.TimeNow.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
-            labelHoraInicio.Text = Control.timeStart.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
-            labelInicioCiclo.Text = Control.timeStartCiclo.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
-            labelNextAccion.Text = Control.timeNextAction.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
-            labelFinCiclo.Text = Control.timeFinCiclo.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+            try
+            {
+                labelhora.Text = Control.TimeNow.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+                labelHoraInicio.Text = Control.timeStart.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+                labelInicioCiclo.Text = Control.timeStartCiclo.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+                labelNextAccion.Text = Control.timeNextAction.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+                labelFinCiclo.Text = Control.timeFinCiclo.ToLocalTime().ToString("HH:mm:ss").Substring(0, 8);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error en UTCToLocalTime: " + ex.ToString());
+            }
         }
 
         private void frmDigestoryColonNew_FormClosing(object sender, FormClosingEventArgs e)
@@ -333,9 +514,9 @@ namespace Digestor_Suplente_y_Colon
             try
             {
                 if (controlPH.ControlAcido)
-                    labelControl.Text = "√ÅCIDO";
+                    labelControl.Text = "¡CIDO";
                 else
-                    labelControl.Text = "B√ÅSICO";
+                    labelControl.Text = "B¡SICO";
             }
             catch
             {
@@ -468,7 +649,7 @@ namespace Digestor_Suplente_y_Colon
         {
             if (Control.Start_Colon || Control.Pause_Colon)
             {
-                if (MessageBox.Show("¬øEst√° seguro de querer parar el proceso completamente?", "Advertencia", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                if (MessageBox.Show("øEst· seguro de querer parar el proceso completamente?", "Advertencia", MessageBoxButtons.YesNo) == DialogResult.Yes)
                 {
                     Control.buttonSTOP_Click();
                     pictureBoxSTARTSTOP.Image = Properties.Resources.icons8_play_80;
@@ -478,7 +659,7 @@ namespace Digestor_Suplente_y_Colon
 
         private void label15_Click(object sender, EventArgs e)
         {
-            FormPHMeterConfiguration formPHMeterConfiguration = new FormPHMeterConfiguration("PH Est√≥mago", Properties.Settings.Default.ControlPHE);
+            FormPHMeterConfiguration formPHMeterConfiguration = new FormPHMeterConfiguration("PH EstÛmago", Properties.Settings.Default.ControlPHE);
             Control.TimerT2.Stop();
             if (formPHMeterConfiguration.ShowDialog() == DialogResult.OK)
             {
@@ -568,6 +749,66 @@ namespace Digestor_Suplente_y_Colon
             }
 
             lastClick = now;
+        }
+
+        private void UpdateActiveControl(Label label, object controller)
+        {
+            try
+            {
+                if (controller != null)
+                {
+                    // Usar reflexiÛn para obtener la propiedad ControlActivo si existe
+                    var controlActivoProperty = controller.GetType().GetProperty("ControlActivo");
+                    if (controlActivoProperty != null)
+                    {
+                        bool isActive = (bool)controlActivoProperty.GetValue(controller);
+                        label.Text = isActive ? "Activado" : "Desactivado";
+                    }
+                    else
+                    {
+                        label.Text = "N/A";
+                    }
+                }
+                else
+                {
+                    label.Text = "No inicializado";
+                }
+            }
+            catch (Exception ex)
+            {
+                label.Text = "Error";
+                Console.WriteLine("Error en UpdateActiveControl: " + ex.ToString());
+            }
+        }
+
+        private void RefreshPHControl(Label label, object controller)
+        {
+            try
+            {
+                if (controller != null)
+                {
+                    // Usar reflexiÛn para obtener la propiedad ControlAcido si existe
+                    var controlAcidoProperty = controller.GetType().GetProperty("ControlAcido");
+                    if (controlAcidoProperty != null)
+                    {
+                        bool isAcido = (bool)controlAcidoProperty.GetValue(controller);
+                        label.Text = isAcido ? "¡CIDO" : "B¡SICO";
+                    }
+                    else
+                    {
+                        label.Text = "N/A";
+                    }
+                }
+                else
+                {
+                    label.Text = "No inicializado";
+                }
+            }
+            catch (Exception ex)
+            {
+                label.Text = "Error";
+                Console.WriteLine("Error en RefreshPHControl: " + ex.ToString());
+            }
         }
     }
 }

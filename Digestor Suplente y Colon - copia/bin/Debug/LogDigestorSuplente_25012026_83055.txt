@@ -1,0 +1,1 @@
+Id	Bomba cultivo	Bomba HCl estómago	Bomba trasvase E-I	Bomba pancreatina I	Bomba NaOH I	PHmetroEstomago	PHmetroIntestino	PHEref	PHIref	Ciclo	Hora	Bomba pepsina	Fecha	

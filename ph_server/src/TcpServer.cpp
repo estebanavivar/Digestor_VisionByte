@@ -78,7 +78,7 @@ void TcpServer::stop() {
 
 void TcpServer::acceptClients() {
     while (running_) {
-        std::cout << "Esperando conexión de un cliente..." << std::endl;
+        std::cout << "Esperando conexion de un cliente..." << std::endl;
 
         fd_set readfds;
         FD_ZERO(&readfds);
@@ -134,27 +134,35 @@ void TcpServer::handleClient(SOCKET clientSocket) {
             if (msg == "read_all") {
                 json j = readAllSensors();
                 std::string respStr = j.dump();
-                send(clientSocket, respStr.c_str(), static_cast<int>(respStr.size()), 0);
-                continue;
+				try
+				{
+					send(clientSocket, respStr.c_str(), static_cast<int>(respStr.size()), 0);
+					continue;
+				}
+				catch (const std::exception&)
+				{
+					std::cerr << "Error al enviar datos al cliente." << std::endl;
+					break;
+				}
+                
             }
-
-            if (send(clientSocket, buffer, bytes_received, 0) == SOCKET_ERROR) {
-                std::cerr << "Error al enviar datos al cliente." << std::endl;
+            else if (msg == "close") {
+                std::cout << "Cliente solicito cierre de conexion." << std::endl;
                 break;
             }
-            if (msg == "close") {
-                std::cout << "Cliente solicitó cierre de conexión." << std::endl;
-                break;
-            }
-            if (msg == "shutdown") {
-                std::cout << "Cliente solicitó cierre de servidor." << std::endl;
+            else if (msg == "shutdown") {
+                std::cout << "Cliente solicito cierre de servidor." << std::endl;
                 running_ = false;
                 closesocket(serverSocket_);
                 serverSocket_ = INVALID_SOCKET;
                 break;
             }
+			else
+			{
+				std::cout << "msg no aceptado:" << msg << std::endl;
+			}
         } else if (bytes_received == 0) {
-            std::cout << "Cliente cerró la conexión." << std::endl;
+            std::cout << "Cliente cerro la conexión." << std::endl;
             break;
         } else {
             std::cerr << "Error en recv(): " << WSAGetLastError() << std::endl;

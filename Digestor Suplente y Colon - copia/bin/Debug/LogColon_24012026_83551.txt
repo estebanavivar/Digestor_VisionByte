@@ -1,0 +1,1 @@
+Id	Bomba entrada	Bomba 0-1	Bomba 1-2	Bomba salida	Bomba PH0	Bomba PH1	Bomba PH2	Control nivel 0	Control nivel 1	Control nivel 2	Phmetro0	Phmetro1	Phmetro2	PH0ref	PH1ref	PH2ref	Ciclo	Hora	Fecha	

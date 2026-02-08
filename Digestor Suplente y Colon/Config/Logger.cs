@@ -75,5 +75,51 @@ namespace Digestor_Suplente_y_Colon
                 Console.WriteLine("Error");
             }
         }
+
+        private static readonly object lockObject = new object();
+        private static string errorLogPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs");
+        private static string errorLogFileName = "ErrorLog_" + DateTime.Now.ToString("yyyyMMdd") + ".txt";
+
+        public static void LogError(string message)
+        {
+            try
+            {
+                lock (lockObject)
+                {
+                    Directory.CreateDirectory(errorLogPath);
+                    string fullPath = Path.Combine(errorLogPath, errorLogFileName);
+
+                    string logEntry = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " - ERROR: " + message;
+
+                    File.AppendAllText(fullPath, logEntry + Environment.NewLine);
+                    Console.WriteLine(logEntry);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error escribiendo al log de errores: " + ex.Message);
+            }
+        }
+
+        public static void LogInfo(string message)
+        {
+            try
+            {
+                lock (lockObject)
+                {
+                    Directory.CreateDirectory(errorLogPath);
+                    string fullPath = Path.Combine(errorLogPath, errorLogFileName);
+
+                    string logEntry = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " - INFO: " + message;
+
+                    File.AppendAllText(fullPath, logEntry + Environment.NewLine);
+                    Console.WriteLine(logEntry);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error escribiendo al log: " + ex.Message);
+            }
+        }
     }
 }

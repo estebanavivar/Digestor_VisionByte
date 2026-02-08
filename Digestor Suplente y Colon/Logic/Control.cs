@@ -285,7 +285,7 @@ namespace Digestor_Suplente_y_Colon
             return true;
         }
 
-        public static async void InitControl(frmDigestoryColonNew main)
+        public static async Task InitControlAsync(frmDigestoryColonNew main)
         {
             frmDigestoryColonNew = main;
 
@@ -299,6 +299,18 @@ namespace Digestor_Suplente_y_Colon
             TimerT2.Interval = 1000; // Check the action each 700 ms (dont lose any second)
             TimerT2.Start();
             TimerCheck.Elapsed += new ElapsedEventHandler(CheckPHStatus);
+        }
+
+        public static async void InitControl(frmDigestoryColonNew main)
+        {
+            try
+            {
+                await InitControlAsync(main);
+            }
+            catch (Exception ex)
+            {
+                //MessageBox.Show($"Error inicializando control: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         public static void controlBombaONOFF(NIDO bombaONOFF, Instruction instruction)
@@ -625,9 +637,19 @@ namespace Digestor_Suplente_y_Colon
         {
             if (executionAction >= listActions.Count)
             {
-                // Fin del programa
-                Start_Colon = false;
-                MessageBox.Show("Fin del programa", "Alerta");
+                // Verificar si la última acción contiene un Restart
+                if (listActions.Count > 0 && HasRestartInstruction(listActions[listActions.Count - 1]))
+                {
+                    // Si la última acción es Restart, reiniciar automáticamente
+                    Console.WriteLine("Última acción contiene Restart - Reiniciando automáticamente el ciclo " + (NumeroCiclo + 1));
+                    Restart();
+                }
+                else
+                {
+                    // Comportamiento normal: finalizar el programa
+                    Start_Colon = false;
+                    MessageBox.Show("Fin del programa", "Alerta");
+                }
             }
             else
             {
@@ -656,181 +678,374 @@ namespace Digestor_Suplente_y_Colon
 
         }
 
+        // Método auxiliar para verificar si una acción contiene una instrucción de Restart
+        private static bool HasRestartInstruction(Action action)
+        {
+            if (action?.instructions != null)
+            {
+                foreach (var instruction in action.instructions)
+                {
+                    if (instruction.action == Config.Actions.Restart)
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
         private static void CheckPHStatus(object source, ElapsedEventArgs e)
         {
-            _CheckPHStatus(PHmetroEstomago);
-            _CheckPHStatus(PHmetroIntestino);
-            _CheckPHStatus(PHmetro0);
-            _CheckPHStatus(PHmetro1);
-            _CheckPHStatus(PHmetro2);
+            try
+            {
+                if (PHmetroEstomago != null)
+                    _CheckPHStatus(PHmetroEstomago);
+                if (PHmetroIntestino != null)
+                    _CheckPHStatus(PHmetroIntestino);
+                if (PHmetro0 != null)
+                    _CheckPHStatus(PHmetro0);
+                if (PHmetro1 != null)
+                    _CheckPHStatus(PHmetro1);
+                if (PHmetro2 != null)
+                    _CheckPHStatus(PHmetro2);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error en CheckPHStatus: " + ex.ToString());
+            }
         }
 
         // Simplificado: ya no necesitamos reiniciar todo el sistema
         private static async void _CheckPHStatus(PortavoDevice pDevice)
         {
-            if (pDevice.ResetAllPortavo)
+            try
             {
-                TimerT2.Stop();
-                try
+                if (pDevice == null)
+                    return;
+
+                if (pDevice.ResetAllPortavo)
                 {
-                    System.Threading.Thread.Sleep(2000);
-                    pDevice.LogToDevice("Critical error found: restarting PH meters...");
-                    Console.WriteLine("Reiniciando phmetros");
-                    await InitializePHMeters();
-                    pDevice.LogToDevice("phmetros reset");
+                    TimerT2.Stop();
+                    try
+                    {
+                        System.Threading.Thread.Sleep(2000);
+                        pDevice.LogToDevice("Critical error found: restarting PH meters...");
+                        Console.WriteLine("Reiniciando phmetros");
+                        await InitializePHMeters();
+                        pDevice.LogToDevice("phmetros reset");
+                    }
+                    catch(Exception ex)
+                    {
+                        Console.WriteLine("Error reiniciando phmetros: " + ex.Message);
+                        Console.WriteLine("Error reiniciando phmetros: " + ex.ToString());
+                    }
+                    TimerT2.Start();
                 }
-                catch(Exception ex)
+                else if (pDevice.FailingPortavo)
                 {
-                    Console.WriteLine("Error reiniciando phmetros: " + ex.Message);
+                    TimerT2.Stop();
+                    try
+                    {
+                        System.Threading.Thread.Sleep(2000);
+                        pDevice.LogToDevice("Error: device failing for more than 15 times, reconnecting...");
+                        Console.WriteLine("Reconectando device");
+                        await pDevice.Conectar();
+                        pDevice.LogToDevice("reconectado");
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine("Error reconectando device: " + ex.Message);
+                        Console.WriteLine("Error reconectando device: " + ex.ToString());
+                    }
+                    TimerT2.Start();
                 }
-                TimerT2.Start();
             }
-            else if (pDevice.FailingPortavo)
+            catch (Exception ex)
             {
-                TimerT2.Stop();
-                try
-                {
-                    System.Threading.Thread.Sleep(2000);
-                    pDevice.LogToDevice("Error: device failing for more than 15 times, reconnecting...");
-                    Console.WriteLine("Reconectando device");
-                    await pDevice.Conectar();
-                    pDevice.LogToDevice("reconectado");
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine("Error reconectando device: " + ex.Message);
-                }
-                TimerT2.Start();
+                Console.WriteLine("Error en _CheckPHStatus: " + ex.ToString());
             }
         }
 
         public static async void OnTimedEvent(object source, ElapsedEventArgs e)
         {
-            TimeNow = DateTime.UtcNow;           //Leemos la hora en este momento
-
-            if (Start_Colon == true)
+            try
             {
-                CTCTimerT.Start();
-                NumeroPeriodo = (int)(TimeNow - timeStartCiclo).TotalSeconds - (int)timePaused.Elapsed.TotalSeconds;
+                TimeNow = DateTime.UtcNow;           //Leemos la hora en este momento
 
-                checkTimeChange();
+                if (Start_Colon == true)
+                {
+                    CTCTimerT.Start();
+                    NumeroPeriodo = (int)(TimeNow - timeStartCiclo).TotalSeconds - (int)timePaused.Elapsed.TotalSeconds;
+
+                    checkTimeChange();
 
 #region REGISTRO DEL DIGESTOR
 
-                RegistroDigestorSuplenteT[0] = NumeroPeriodo.ToString();
-                RegistroDigestorSuplenteT[1] = Convert.ToInt16(BombaCultivo.GetDO()).ToString();
-                RegistroDigestorSuplenteT[2] = Convert.ToInt16(BombaHClEstomago.GetDO()).ToString();
-                RegistroDigestorSuplenteT[3] = Convert.ToInt16(BombaTrasvaseE_I.GetDO()).ToString();
-                RegistroDigestorSuplenteT[4] = Convert.ToInt16(BombaPancreatinaIntestino.GetDO()).ToString();
-                RegistroDigestorSuplenteT[5] = Convert.ToInt16(BombaNaOHIntestino.GetDO()).ToString();
-                RegistroDigestorSuplenteT[6] = PHmetroEstomago.PH.ToString();
-                RegistroDigestorSuplenteT[7] = PHmetroIntestino.PH.ToString();
-                RegistroDigestorSuplenteT[8] = PHE.ToString();//Esto hay que cambiarlo
-                RegistroDigestorSuplenteT[9] = PHI.ToString();
-                RegistroDigestorSuplenteT[10] = NumeroCiclo.ToString();
-                RegistroDigestorSuplenteT[11] = TimeNow.ToString();
-                RegistroDigestorSuplenteT[12] = Convert.ToInt16(BombaPepsina.GetDO()).ToString();
-                RegistroDigestorSuplenteT[13] = DateTime.Now.Date.ToShortDateString();
+                    try
+                    {
+                        if (BombaCultivo != null && BombaHClEstomago != null && BombaTrasvaseE_I != null && 
+                            BombaPancreatinaIntestino != null && BombaNaOHIntestino != null && PHmetroEstomago != null && 
+                            PHmetroIntestino != null && BombaPepsina != null)
+                        {
+                            RegistroDigestorSuplenteT[0] = NumeroPeriodo.ToString();
+                            RegistroDigestorSuplenteT[1] = Convert.ToInt16(BombaCultivo.GetDO()).ToString();
+                            RegistroDigestorSuplenteT[2] = Convert.ToInt16(BombaHClEstomago.GetDO()).ToString();
+                            RegistroDigestorSuplenteT[3] = Convert.ToInt16(BombaTrasvaseE_I.GetDO()).ToString();
+                            RegistroDigestorSuplenteT[4] = Convert.ToInt16(BombaPancreatinaIntestino.GetDO()).ToString();
+                            RegistroDigestorSuplenteT[5] = Convert.ToInt16(BombaNaOHIntestino.GetDO()).ToString();
+                            RegistroDigestorSuplenteT[6] = PHmetroEstomago.PH.ToString();
+                            RegistroDigestorSuplenteT[7] = PHmetroIntestino.PH.ToString();
+                            RegistroDigestorSuplenteT[8] = PHE.ToString();//Esto hay que cambiarlo
+                            RegistroDigestorSuplenteT[9] = PHI.ToString();
+                            RegistroDigestorSuplenteT[10] = NumeroCiclo.ToString();
+                            RegistroDigestorSuplenteT[11] = TimeNow.ToString();
+                            RegistroDigestorSuplenteT[12] = Convert.ToInt16(BombaPepsina.GetDO()).ToString();
+                            RegistroDigestorSuplenteT[13] = DateTime.Now.Date.ToShortDateString();
 
-                try
-                {
-                    LoggerDigestorSuplente.AppendLineaRegistro(RegistroDigestorSuplenteT);
-                }
-                catch
-                {
-                    Console.WriteLine("LoggerDigestorSuplente NO instanciado aún");
-                }
+                            if (LoggerDigestorSuplente != null)
+                            {
+                                LoggerDigestorSuplente.AppendLineaRegistro(RegistroDigestorSuplenteT);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine("Error en registro digestor suplente: " + ex.ToString());
+                    }
 
 #endregion
 
 #region REGISTRO DEL COLON
 
-                RegistroColonT[0] = NumeroPeriodo.ToString();
-                RegistroColonT[1] = Convert.ToInt16(BombaEntrada.GetDO()).ToString();
-                RegistroColonT[2] = Convert.ToInt16(Bomba0_1.GetDO()).ToString();
-                RegistroColonT[3] = Convert.ToInt16(Bomba1_2.GetDO()).ToString();
-                RegistroColonT[4] = Convert.ToInt16(BombaSalida.GetDO()).ToString();
-                RegistroColonT[5] = Convert.ToInt16(BombaPH0.GetDO()).ToString();
-                RegistroColonT[6] = Convert.ToInt16(BombaPH1.GetDO()).ToString();
-                RegistroColonT[7] = Convert.ToInt16(BombaPH2.GetDO()).ToString();
-                RegistroColonT[8] = Convert.ToInt16(SensorNivel0.GetDI()).ToString();
-                RegistroColonT[9] = Convert.ToInt16(SensorNivel1.GetDI()).ToString();
-                RegistroColonT[10] = Convert.ToInt16(SensorNivel2.GetDI()).ToString();
-                RegistroColonT[11] = PHmetro0.PH.ToString();
-                RegistroColonT[12] = PHmetro1.PH.ToString();
-                RegistroColonT[13] = PHmetro2.PH.ToString();
-                RegistroColonT[14] = PHC0.ToString();
-                RegistroColonT[15] = PHC1.ToString();
-                RegistroColonT[16] = PHC2.ToString();
-                RegistroColonT[17] = NumeroCiclo.ToString();
-                RegistroColonT[18] = TimeNow.ToString();
-                RegistroColonT[19] = DateTime.Now.Date.ToShortDateString();
+                    try
+                    {
+                        if (BombaEntrada != null && Bomba0_1 != null && Bomba1_2 != null && BombaSalida != null &&
+                            BombaPH0 != null && BombaPH1 != null && BombaPH2 != null && SensorNivel0 != null &&
+                            SensorNivel1 != null && SensorNivel2 != null && PHmetro0 != null && PHmetro1 != null && PHmetro2 != null)
+                        {
+                            RegistroColonT[0] = NumeroPeriodo.ToString();
+                            RegistroColonT[1] = Convert.ToInt16(BombaEntrada.GetDO()).ToString();
+                            RegistroColonT[2] = Convert.ToInt16(Bomba0_1.GetDO()).ToString();
+                            RegistroColonT[3] = Convert.ToInt16(Bomba1_2.GetDO()).ToString();
+                            RegistroColonT[4] = Convert.ToInt16(BombaSalida.GetDO()).ToString();
+                            RegistroColonT[5] = Convert.ToInt16(BombaPH0.GetDO()).ToString();
+                            RegistroColonT[6] = Convert.ToInt16(BombaPH1.GetDO()).ToString();
+                            RegistroColonT[7] = Convert.ToInt16(BombaPH2.GetDO()).ToString();
+                            RegistroColonT[8] = Convert.ToInt16(SensorNivel0.GetDI()).ToString();
+                            RegistroColonT[9] = Convert.ToInt16(SensorNivel1.GetDI()).ToString();
+                            RegistroColonT[10] = Convert.ToInt16(SensorNivel2.GetDI()).ToString();
+                            RegistroColonT[11] = PHmetro0.PH.ToString();
+                            RegistroColonT[12] = PHmetro1.PH.ToString();
+                            RegistroColonT[13] = PHmetro2.PH.ToString();
+                            RegistroColonT[14] = PHC0.ToString();
+                            RegistroColonT[15] = PHC1.ToString();
+                            RegistroColonT[16] = PHC2.ToString();
+                            RegistroColonT[17] = NumeroCiclo.ToString();
+                            RegistroColonT[18] = TimeNow.ToString();
+                            RegistroColonT[19] = DateTime.Now.Date.ToShortDateString();
 
-                try
-                {
-                    LoggerColon.AppendLineaRegistro(RegistroColonT);
-                }
-                catch
-                {
-                    Console.WriteLine("LoggerColon NO instanciado aún");
-                }
+                            if (LoggerColon != null)
+                            {
+                                LoggerColon.AppendLineaRegistro(RegistroColonT);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine("Error en registro colon: " + ex.ToString());
+                    }
 
 #endregion
 
-                Console.WriteLine();
-                Console.WriteLine();
-                Console.WriteLine("/////////////////////TIMER PROCESO/////////////////////////");
-                Console.WriteLine("/////////////////////Hora Actual= {0}/////////////////////////", TimeNow);
+                    Console.WriteLine();
+                    Console.WriteLine();
+                    Console.WriteLine("/////////////////////TIMER PROCESO/////////////////////////");
+                    Console.WriteLine("/////////////////////Hora Actual= {0}/////////////////////////", TimeNow);
 
-                CTCTimerT.Stop();
-                CTCTimerT.GetElapsedMilliseconds();
-                CTCTimerT.Reset();
-            }
+                    CTCTimerT.Stop();
+                    CTCTimerT.GetElapsedMilliseconds();
+                    CTCTimerT.Reset();
+                }
 
-            MuestrasRefresco = MuestrasRefresco + 1;
-            Console.WriteLine("TIMER REFRESCO");
+                MuestrasRefresco = MuestrasRefresco + 1;
+                Console.WriteLine("TIMER REFRESCO");
 
 #region LECTURA DE PHMETROS Y SENSORES DE NIVEL
 
-            // Leer datos del servidor PH
-            PH_reader_Tick();
+                try
+                {
+                    // Leer datos del servidor PH
+                    PH_reader_Tick();
 
-            // Actualizar los valores de PH en los dispositivos
-            await PHmetroEstomago.ReadSensorPH();
-            await PHmetroIntestino.ReadSensorPH();
-            await PHmetro0.ReadSensorPH();
-            await PHmetro1.ReadSensorPH();
-            await PHmetro2.ReadSensorPH();
+                    // Actualizar los valores de PH en los dispositivos con verificación null
+                    if (PHmetroEstomago != null)
+                        await PHmetroEstomago.ReadSensorPH();
+                    if (PHmetroIntestino != null)
+                        await PHmetroIntestino.ReadSensorPH();
+                    if (PHmetro0 != null)
+                        await PHmetro0.ReadSensorPH();
+                    if (PHmetro1 != null)
+                        await PHmetro1.ReadSensorPH();
+                    if (PHmetro2 != null)
+                        await PHmetro2.ReadSensorPH();
 
-            SensorNivel0.ReadDI();
-            SensorNivel1.ReadDI();
-            SensorNivel2.ReadDI();
+                    if (SensorNivel0 != null)
+                        SensorNivel0.ReadDI();
+                    if (SensorNivel1 != null)
+                        SensorNivel1.ReadDI();
+                    if (SensorNivel2 != null)
+                        SensorNivel2.ReadDI();
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Error leyendo sensores PH y nivel: " + ex.ToString());
+                }
 
 #endregion
 
-            RefreshGuiGeneral();
-            RefreshGuiColon();
-            RefreshGuiDigestorSuplente();
+                try
+                {
+                    RefreshGuiGeneral();
+                    RefreshGuiColon();
+                    RefreshGuiDigestorSuplente();
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Error actualizando GUI: " + ex.ToString());
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error crítico en OnTimedEvent: " + ex.ToString());
+            }
         }
 
         public static void ClearGraphs()
         {
-            frmDigestoryColonNew.ClearGraphs();
+            try
+            {
+                if (frmDigestoryColonNew != null && !frmDigestoryColonNew.IsDisposed)
+                {
+                    if (frmDigestoryColonNew.InvokeRequired)
+                    {
+                        frmDigestoryColonNew.BeginInvoke(new MethodInvoker(() =>
+                        {
+                            try
+                            {
+                                frmDigestoryColonNew.ClearGraphs();
+                            }
+                            catch (Exception ex)
+                            {
+                                Console.WriteLine("Error en ClearGraphs (BeginInvoke): " + ex.ToString());
+                            }
+                        }));
+                    }
+                    else
+                    {
+                        frmDigestoryColonNew.ClearGraphs();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error en ClearGraphs: " + ex.ToString());
+            }
         }
 
         public static void RefreshGuiGeneral()
         {
-            frmDigestoryColonNew.RefreshGuiGeneral();
+            try
+            {
+                if (frmDigestoryColonNew != null && !frmDigestoryColonNew.IsDisposed)
+                {
+                    if (frmDigestoryColonNew.InvokeRequired)
+                    {
+                        frmDigestoryColonNew.BeginInvoke(new MethodInvoker(() =>
+                        {
+                            try
+                            {
+                                frmDigestoryColonNew.RefreshGuiGeneral();
+                            }
+                            catch (Exception ex)
+                            {
+                                Console.WriteLine("Error en RefreshGuiGeneral (BeginInvoke): " + ex.ToString());
+                            }
+                        }));
+                    }
+                    else
+                    {
+                        frmDigestoryColonNew.RefreshGuiGeneral();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error en RefreshGuiGeneral: " + ex.ToString());
+            }
         }
 
         public static void RefreshGuiDigestorSuplente()     //Refresca indicadores Digestor Suplente
         {
-            frmDigestoryColonNew.RefreshDigestorSuplenteGui();
+            try
+            {
+                if (frmDigestoryColonNew != null && !frmDigestoryColonNew.IsDisposed)
+                {
+                    if (frmDigestoryColonNew.InvokeRequired)
+                    {
+                        frmDigestoryColonNew.BeginInvoke(new MethodInvoker(() =>
+                        {
+                            try
+                            {
+                                frmDigestoryColonNew.RefreshDigestorSuplenteGui();
+                            }
+                            catch (Exception ex)
+                            {
+                                Console.WriteLine("Error en RefreshDigestorSuplenteGui (BeginInvoke): " + ex.ToString());
+                            }
+                        }));
+                    }
+                    else
+                    {
+                        frmDigestoryColonNew.RefreshDigestorSuplenteGui();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error en RefreshGuiDigestorSuplente: " + ex.ToString());
+            }
         }
 
         public static void RefreshGuiColon()                 //Refresca indicadores del Colon
         {
-            frmDigestoryColonNew.RefreshColonGui();
+            try
+            {
+                if (frmDigestoryColonNew != null && !frmDigestoryColonNew.IsDisposed)
+                {
+                    if (frmDigestoryColonNew.InvokeRequired)
+                    {
+                        frmDigestoryColonNew.BeginInvoke(new MethodInvoker(() =>
+                        {
+                            try
+                            {
+                                frmDigestoryColonNew.RefreshColonGui();
+                            }
+                            catch (Exception ex)
+                            {
+                                Console.WriteLine("Error en RefreshColonGui (BeginInvoke): " + ex.ToString());
+                            }
+                        }));
+                    }
+                    else
+                    {
+                        frmDigestoryColonNew.RefreshColonGui();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error en RefreshGuiColon: " + ex.ToString());
+            }
         }
 
         public static void Restart()                           //Restart de ciclo
